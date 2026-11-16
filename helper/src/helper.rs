@@ -108,6 +108,18 @@ fn unreal_runner(program: &str) -> bool {
     program.starts_with("ue4game") || program.starts_with("unrealgame")
 }
 
+/// An Unreal game's project from its program's name ("TUE_WitchCabin-Win64-Shipping.exe" is
+/// "TUE_WitchCabin"): only that exact shape, <project>-<platform>-<build>, so no other
+/// game's name is cut. For the games list only; the profile keeps the program's name.
+fn unreal_project(exe: &str) -> Option<String> {
+    let stem = exe.strip_suffix(".exe").or_else(|| exe.strip_suffix(".EXE")).unwrap_or(exe);
+    let (rest, build) = stem.rsplit_once('-')?;
+    let (project, platform) = rest.rsplit_once('-')?;
+    let is = |word: &str, list: &[&str]| list.iter().any(|l| l.eq_ignore_ascii_case(word));
+    let fits = is(build, &["Shipping", "Test", "DebugGame", "Development"]) && is(platform, &["Win64", "Win32", "WinGDK", "Linux", "LinuxArm64"]);
+    (fits && !project.is_empty() && !unreal_runner(&project.to_ascii_lowercase())).then(|| project.to_owned())
+}
+
 /// The game a player program was started with (`game_name`): the game file it was given, a
 /// LÖVE game's folder, a Python game's script (its folder when the script has a name every game
 /// uses, like main.py). LÖVE, Java and Python run many games each with the same code: values
@@ -2336,6 +2348,13 @@ fn cmd_games(out: &mut impl Write) -> io::Result<()> {
         let extras = dash(Some(extras.join(",").as_str()));
         let regions = maps(pid).unwrap_or_default();
         let program = program_path(pid, &regions);
+        // Else its app-menu entry's (gamefix, Lobby, by hand), else an Unreal game's project.
+        // Never for a player of many games (Java, Ruffle...): the entry is one game's.
+        let own = name_now == exe;
+        let stub = program.as_deref().and_then(unreal_stub_folder);
+        let name = name
+            .or_else(|| program.as_deref().filter(|_| own).and_then(|p| launchers::menu_name(p, stub)))
+            .or_else(|| unreal_project(&exe).filter(|_| own));
         let name = dash(name.as_deref());
         let draws = !nwjs && (regions.iter().any(|r| gpu_driver(r.path.rsplit('/').next().unwrap_or_default())) || !windows && draws_like_a_game(pid));
         let size: u64 = regions.iter().filter(|r| scannable(r)).map(|r| r.end - r.start).sum();
@@ -5316,7 +5335,18 @@ fn exit_untraced() -> ! {
 
 #[cfg(test)]
 mod tests {
-    use super::{dosbox_game, heap_block, parse_pattern, run_game, udk_game, wine_launcher, Kind, Patterns};
+    use super::{dosbox_game, heap_block, parse_pattern, run_game, udk_game, unreal_project, wine_launcher, Kind, Patterns};
+
+    #[test]
+    fn unreal_project_names() {
+        assert_eq!(unreal_project("TUE_WitchCabin-Win64-Shipping.exe").as_deref(), Some("TUE_WitchCabin"));
+        assert_eq!(unreal_project("Pal-Linux-Shipping").as_deref(), Some("Pal"));
+        assert_eq!(unreal_project("My-Game-Win64-Shipping.exe").as_deref(), Some("My-Game"));
+        // The engine's own program runs many games; other dashes aren't Unreal's.
+        assert_eq!(unreal_project("UE4Game-Win64-Shipping.exe"), None);
+        assert_eq!(unreal_project("Half-Life-2.exe"), None);
+        assert_eq!(unreal_project("Game-Win64.exe"), None);
+    }
 
     #[test]
     fn flags() {
