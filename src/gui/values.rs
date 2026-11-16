@@ -73,6 +73,8 @@ pub struct ValuesView {
     scroll: gtk::ScrolledWindow,
     rows: RefCell<HashMap<String, ValueWidgets>>,
     worker: Worker,
+    /// The cards' order as last laid out (the profile's; drag and drop changes it).
+    order: RefCell<Vec<String>>,
     /// A value just saved: its card is scrolled to once the list has it (new cards go at the
     /// end, out of sight below a few others: a save from Browse looked like it did nothing).
     show_next: RefCell<Option<String>>,
@@ -175,6 +177,16 @@ pub fn ask_rename(worker: &Worker, name: &str, parent: &impl IsA<gtk::Widget>) {
     dialog.present(Some(parent));
 }
 
+/// Moves a saved value's card before or after another's (drag and drop, the D-Bus `move`
+/// action).
+pub fn move_value(worker: &Worker, name: &str, to: &str, after: bool) {
+    let (name, to) = (name.to_owned(), to.to_owned());
+    worker.run_now(move |core| match core.move_value(&name, &to, after) {
+        Ok(()) => Event::Values(core.values()),
+        Err(e) => Event::Done(Err(e)),
+    });
+}
+
 /// Renames a saved value (the rename dialog, the D-Bus `rename` action).
 pub fn rename(worker: &Worker, name: &str, to: &str) {
     let (name, to) = (name.to_owned(), to.to_owned());
@@ -233,7 +245,7 @@ impl ValuesView {
         let root = gtk::Stack::new();
         root.add_named(&empty, Some("empty"));
         root.add_named(&scroll, Some("list"));
-        Rc::new(Self { root, list, scroll, rows: RefCell::default(), worker, show_next: RefCell::default() })
+        Rc::new(Self { root, list, scroll, rows: RefCell::default(), worker, order: RefCell::default(), show_next: RefCell::default() })
     }
 
     /// Scrolls to this value's card when the list next has it.
@@ -267,6 +279,19 @@ impl ValuesView {
                 self.list.append(&w.group);
                 rows.insert(v.name.clone(), w);
             }
+        }
+        // The cards in the list's order (a card dragged elsewhere, a value saved again).
+        let order: Vec<String> = values.iter().map(|v| v.name.clone()).collect();
+        if *self.order.borrow() != order {
+            let mut last: Option<adw::PreferencesGroup> = None;
+            for name in &order {
+                let group = &rows[name].group;
+                self.list.reorder_child_after(group, last.as_ref());
+                last = Some(group.clone());
+            }
+            self.order.replace(order);
+        }
+        for v in &values {
             let w = &rows[&v.name];
             // One sentence each, in this order.
             let kind = super::kind_text(v.kind);
@@ -377,7 +402,47 @@ impl ValuesView {
             let (worker, name) = (self.worker.clone(), name.clone());
             rename.connect_clicked(move |button| ask_rename(&worker, &name, button));
         }
+        // Dragged by its name (anywhere on the card outside its rows and buttons) onto another
+        // card: dropped on its upper half it goes before it, on its lower half after it. The
+        // handle only shows that it can be dragged (the user's ask: "a simple drag and drop
+        // from their name").
+        let handle = gtk::Image::builder()
+            .icon_name("list-drag-handle-symbolic")
+            .tooltip_text(tr!("Drag to change the order"))
+            .valign(gtk::Align::Center)
+            .margin_end(6)
+            .css_classes(["dim-label"])
+            .build();
+        let drag = gtk::DragSource::builder().actions(gtk::gdk::DragAction::MOVE).build();
+        {
+            let (group, name) = (group.clone(), name.clone());
+            drag.connect_prepare(move |drag, x, y| {
+                let mut under = group.pick(x, y, gtk::PickFlags::DEFAULT);
+                while let Some(w) = under {
+                    if w.is::<gtk::ListBox>() || w.is::<gtk::Button>() {
+                        return None;
+                    }
+                    under = w.parent().filter(|_| w != *group.upcast_ref::<gtk::Widget>());
+                }
+                drag.set_icon(Some(&gtk::WidgetPaintable::new(Some(&group))), x as i32, y as i32);
+                Some(gtk::gdk::ContentProvider::for_value(&name.to_value()))
+            });
+        }
+        group.add_controller(drag);
+        let drop = gtk::DropTarget::new(glib::Type::STRING, gtk::gdk::DragAction::MOVE);
+        {
+            let (worker, group, name) = (self.worker.clone(), group.clone(), name.clone());
+            drop.connect_drop(move |_, value, _, y| {
+                let Ok(dragged) = value.get::<String>() else { return false };
+                if dragged != name {
+                    move_value(&worker, &dragged, &name, y > group.height() as f64 / 2.0);
+                }
+                true
+            });
+        }
+        group.add_controller(drop);
         let header = gtk::Box::builder().spacing(4).build();
+        header.append(&handle);
         header.append(&rename);
         header.append(&remove);
         group.set_header_suffix(Some(&header));

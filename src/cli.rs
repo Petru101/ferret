@@ -274,6 +274,14 @@ fn run_command(core: &mut Core, line: &str) -> Result<(), String> {
             let (name, to) = arg.split_once(' ').ok_or("usage: rename <name> <new name>")?;
             println!("renamed {name} to {}", core.rename(name, to)?);
         }
+        "move" => {
+            let mut words = arg.split_whitespace();
+            let (Some(name), Some(how), Some(to)) = (words.next(), words.next(), words.next()) else {
+                return Err("usage: move <name> before|after <other name>".into());
+            };
+            core.move_value(name, to, how == "after")?;
+            println!("moved {name} {how} {to}");
+        }
         "remove" => {
             core.remove(arg)?;
             println!("removed {arg}");

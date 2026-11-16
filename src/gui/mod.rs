@@ -1188,6 +1188,16 @@ fn add_debug_actions(app: &adw::Application, ui: &Rc<Ui>) {
     action("undo", Box::new(|ui, _| ui.find.undo()));
     action("redo", Box::new(|ui, _| ui.find.redo()));
     action("name", Box::new(|ui, name| ui.find.type_name(&name)));
+    // "<name>,before|after,<other name>": a card dragged onto another.
+    action(
+        "move",
+        Box::new(|ui, arg| {
+            let parts: Vec<&str> = arg.split(',').map(str::trim).collect();
+            if let [name, how, to] = parts[..] {
+                values::move_value(&ui.worker, name, to, how == "after");
+            }
+        }),
+    );
     action("confirm-value", Box::new(|ui, name| values::confirm_value(&ui.worker, &name)));
     // "<name>" = Don't Drop, as the old Keep It; "<name>,<off|lock|drop|custom>" picks one.
     action(

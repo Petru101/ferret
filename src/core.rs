@@ -3041,6 +3041,32 @@ impl Core {
     /// Gives a saved value another name (More Like This names what it finds `jellify_2`,
     /// `jellify_3`...: the player knows them as Engulf and Amplify). Everything Ferret keeps
     /// about it goes along, its limit too.
+    /// Moves a saved value next to another in the list (the Values tab's drag and drop):
+    /// before it, or `after` it. The order is the profile's, so it stays.
+    pub fn move_value(&mut self, name: &str, to: &str, after: bool) -> Result<(), String> {
+        let (name, to) = (one_word(name), one_word(to));
+        if name == to {
+            return Ok(());
+        }
+        let exe = self.game()?.exe.clone();
+        let mut entries = read_profile(&exe);
+        let from = entries.iter().position(|e| e.name == name).ok_or_else(|| tr!("no saved value called {name}", name = name.clone()))?;
+        let entry = entries.remove(from);
+        let at = entries.iter().position(|e| e.name == to).ok_or_else(|| tr!("no saved value called {name}", name = to.clone()))?;
+        entries.insert(at + after as usize, entry);
+        write_profile(&exe, &entries)?;
+        // This run's list follows.
+        let game = self.game()?;
+        if let Some(from) = game.entries.iter().position(|(n, _)| *n == name) {
+            let shown = game.entries.remove(from);
+            match game.entries.iter().position(|(n, _)| *n == to) {
+                Some(at) => game.entries.insert(at + after as usize, shown),
+                None => game.entries.push(shown),
+            }
+        }
+        Ok(())
+    }
+
     pub fn rename(&mut self, name: &str, to: &str) -> Result<String, String> {
         let (name, to) = (one_word(name), one_word(to).chars().take(MAX_NAME).collect::<String>());
         if to.is_empty() {

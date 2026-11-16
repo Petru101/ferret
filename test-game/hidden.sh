@@ -9,6 +9,8 @@
 #   hidden.sh hold <name> <key> <s>  hold a key for s seconds
 #   hidden.sh click <name> <x> <y> [button] [s]   click at a spot of the game's picture
 #                                                  (held down for s seconds)
+#   hidden.sh drag <name> <x1> <y1> <x2> <y2>   drag with the left button (a window as big as
+#                                                the picture)
 #   hidden.sh shot <name> <out.png>  save the current frame
 #   hidden.sh stop <name>
 # The mouse works for Wine/Proton games (they take the X pointer's position); native games
@@ -84,6 +86,20 @@ click)
     else
         DISPLAY=$d xdotool click "${5:-1}"
     fi
+    ;;
+drag)
+    # A drag in the window's own coordinates (a window as big as the picture), in small steps:
+    # GTK starts a drag only after the pointer has moved a little with the button down.
+    d=$(display)
+    DISPLAY=$d xdotool mousemove "$3" "$4"
+    sleep 0.3
+    DISPLAY=$d xdotool mousedown 1
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        DISPLAY=$d xdotool mousemove $(( $3 + ($5 - $3) * i / 10 )) $(( $4 + ($6 - $4) * i / 10 ))
+        sleep 0.15
+    done
+    sleep 0.3
+    DISPLAY=$d xdotool mouseup 1
     ;;
 shot)
     out=$(realpath -m "$3")
