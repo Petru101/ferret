@@ -6044,7 +6044,7 @@ impl Core {
     pub fn phase_step(&mut self, motion: Motion) -> Result<usize, String> {
         self.game()?;
         if self.search.is_none() && !self.phase_copy {
-            return Err(tr!("Nothing to compare with yet. Click No Number? first."));
+            return Err(tr!("Nothing to compare with yet. Choose Something with no number first."));
         }
         let left = |core: &Self| core.search.map_or(0, |(n, _)| n);
         if self.phase_last.is_some_and(|m| m != motion) {
@@ -6061,7 +6061,7 @@ impl Core {
         if let Some(e) = first_error(&reply) {
             if e.contains("no copy") {
                 self.phase_copy = false;
-                return Err(tr!("The copy of the game's memory is gone. Click No Number? to make a new one."));
+                return Err(tr!("The copy of the game's memory is gone. Start Over to make a new one."));
             }
             return Err(e);
         }
@@ -6085,7 +6085,7 @@ impl Core {
     pub fn compare_step(&mut self, how: Compare) -> Result<usize, String> {
         self.game()?;
         if self.search.is_none() && !self.phase_copy {
-            return Err(tr!("Nothing to compare with yet. Click No Number? first."));
+            return Err(tr!("Nothing to compare with yet. Choose Something with no number first."));
         }
         self.phase_last = None;
         let reply = self.helper.call(&format!("compare {}", how.word()));
@@ -6093,7 +6093,7 @@ impl Core {
         if let Some(e) = first_error(&reply) {
             if e.contains("no copy") {
                 self.phase_copy = false;
-                return Err(tr!("The copy of the game's memory is gone. Click No Number? to make a new one."));
+                return Err(tr!("The copy of the game's memory is gone. Start Over to make a new one."));
             }
             return Err(e);
         }

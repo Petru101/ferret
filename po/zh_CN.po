@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 12:19+0000\n"
+"POT-Creation-Date: 2026-11-16 04:12+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
@@ -769,13 +769,12 @@ msgid "Can't read the number now (is it on screen?). Type it below instead."
 msgstr "现在无法读取数字(它在屏幕上吗?)。请在下方输入它。"
 
 #: src/core.rs:6047 src/core.rs:6088
-msgid "Nothing to compare with yet. Click No Number? first."
-msgstr "还没有可比较的内容。请先点击“没有数字?”。"
+msgid "Nothing to compare with yet. Choose Something with no number first."
+msgstr "还没有可比较的内容。请先选择“没有数字的东西”。"
 
 #: src/core.rs:6064 src/core.rs:6096
-msgid ""
-"The copy of the game's memory is gone. Click No Number? to make a new one."
-msgstr "游戏内存的副本已经没有了。点击“没有数字?”重新复制一份。"
+msgid "The copy of the game's memory is gone. Start Over to make a new one."
+msgstr "游戏内存的副本已经没有了。点击“重新开始”重新复制一份。"
 
 #: src/core.rs:6151
 msgid ""
@@ -1208,7 +1207,7 @@ msgstr "调整已关闭：游戏恢复了自己的值"
 msgid "Ferret found no numbers in your character's objects."
 msgstr "Ferret 在你的角色的对象中没有找到数字。"
 
-#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:400
+#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:403
 #: src/gui/guide.rs:77
 msgid "Save"
 msgstr "保存"
@@ -1331,14 +1330,14 @@ msgstr "保存 {name}"
 msgid "Ferret finds it again by this name every time you open the game."
 msgstr "每次你打开游戏时，Ferret 都会按这个名称再次找到它。"
 
-#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:269
-#: src/gui/find.rs:2797 src/gui/guide.rs:165 src/gui/guide.rs:646
+#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:272
+#: src/gui/find.rs:2810 src/gui/guide.rs:165 src/gui/guide.rs:646
 #: src/gui/guide.rs:652 src/gui/share.rs:258 src/gui/share.rs:449
 #: src/gui/share.rs:477 src/gui/values.rs:145 src/gui/values.rs:176
 msgid "Cancel"
 msgstr "取消"
 
-#: src/gui/browse.rs:527 src/gui/find.rs:2762
+#: src/gui/browse.rs:527 src/gui/find.rs:2775
 #, rust-format
 msgid "Saved {name}. Ferret finds it again every time you attach."
 msgstr "已保存 {name}。每次连接时 Ferret 都会再找到它。"
@@ -1398,292 +1397,292 @@ msgid "What's Sent"
 msgstr "要发送的内容"
 
 #. Translators: the sign between groups of three digits in big numbers ("5,040,383").
-#: src/gui/find.rs:184
+#: src/gui/find.rs:187
 msgid ","
 msgstr ","
 
 #. Translators: the value types a search looks for, named as in Cheat Engine.
-#: src/gui/find.rs:237
+#: src/gui/find.rs:240
 msgid "All Types"
 msgstr "所有类型"
 
-#: src/gui/find.rs:238 src/gui/mod.rs:1655
+#: src/gui/find.rs:241 src/gui/mod.rs:1655
 msgid "2 Bytes"
 msgstr "2 字节"
 
-#: src/gui/find.rs:239 src/gui/mod.rs:1651
+#: src/gui/find.rs:242 src/gui/mod.rs:1651
 msgid "4 Bytes"
 msgstr "4 字节"
 
-#: src/gui/find.rs:240 src/gui/mod.rs:1652
+#: src/gui/find.rs:243 src/gui/mod.rs:1652
 msgid "Float"
 msgstr "单浮点"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1653
+#: src/gui/find.rs:244 src/gui/mod.rs:1653
 msgid "Double"
 msgstr "双浮点"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1654
+#: src/gui/find.rs:245 src/gui/mod.rs:1654
 msgid "Encoded 4 Bytes"
 msgstr "编码的 4 字节"
 
-#: src/gui/find.rs:253
+#: src/gui/find.rs:256
 #, rust-format
 msgid "Forgot {places}: searches look everywhere"
 msgstr "已忘记{places}:搜索会查找所有位置"
 
-#: src/gui/find.rs:261
+#: src/gui/find.rs:264
 msgid "Rule Out This Place?"
 msgstr "排除这个位置?"
 
-#: src/gui/find.rs:263
+#: src/gui/find.rs:266
 #, rust-format
 msgid ""
 "{place} ({kind}, now {value}) is dropped from the matches. Undo brings it "
 "back."
 msgstr "{place}({kind},当前为 {value})会从匹配结果中移除。“撤销”可以恢复。"
 
-#: src/gui/find.rs:269
+#: src/gui/find.rs:272
 msgid "Rule Out"
 msgstr "排除"
 
-#: src/gui/find.rs:310
+#: src/gui/find.rs:313
 msgid "Watch the Game's Next Window"
 msgstr "观察游戏的下一个窗口"
 
-#: src/gui/find.rs:311
+#: src/gui/find.rs:314
 msgid "Pick Another Window…"
 msgstr "选择另一个窗口……"
 
-#: src/gui/find.rs:317
+#: src/gui/find.rs:320
 msgid "Capture again"
 msgstr "重新截取"
 
-#: src/gui/find.rs:318
+#: src/gui/find.rs:321
 msgid "Watch another window"
 msgstr "观察另一个窗口"
 
-#: src/gui/find.rs:323
+#: src/gui/find.rs:326
 msgid ""
 "Fit the picture in the window (scroll over it to zoom, drag with the right "
 "button to move it)"
 msgstr "让画面适应窗口(在画面上滚动可缩放,按住右键拖动可移动)"
 
-#: src/gui/find.rs:329
+#: src/gui/find.rs:332
 msgid "What Ferret reads"
 msgstr "Ferret 读到的内容"
 
-#: src/gui/find.rs:341
+#: src/gui/find.rs:344
 msgid ""
 "Forget the picked box, to search for a number the game doesn't show by "
 "typing it"
 msgstr "忘记已选择的框,以便输入游戏不显示的数字来搜索"
 
-#: src/gui/find.rs:347 src/gui/find.rs:1596 src/gui/find.rs:1619
-#: src/gui/find.rs:1834 src/gui/find.rs:1890 src/gui/find.rs:1910
-#: src/gui/find.rs:2031
+#: src/gui/find.rs:350 src/gui/find.rs:1611 src/gui/find.rs:1634
+#: src/gui/find.rs:1849 src/gui/find.rs:1905 src/gui/find.rs:1925
+#: src/gui/find.rs:2046
 msgid "Stop"
 msgstr "停止"
 
-#: src/gui/find.rs:348
+#: src/gui/find.rs:351
 msgid "Start"
 msgstr "开始"
 
-#: src/gui/find.rs:350 src/gui/find.rs:1553 src/gui/find.rs:1577
+#: src/gui/find.rs:353 src/gui/find.rs:1568 src/gui/find.rs:1592
 msgid "Start Over"
 msgstr "重新开始"
 
-#: src/gui/find.rs:351
+#: src/gui/find.rs:354
 msgid "Forget the matches so far and search from scratch"
 msgstr "忘记目前的匹配结果,从头搜索"
 
-#: src/gui/find.rs:354
+#: src/gui/find.rs:357
 msgid "Still the Same"
 msgstr "还是没变"
 
-#: src/gui/find.rs:355
+#: src/gui/find.rs:358
 msgid ""
 "Keep only the places that hold the number the game shows now, even if it "
 "didn't change"
 msgstr "只保留存有游戏当前显示数字的位置,即使它没有变化"
 
-#: src/gui/find.rs:360
+#: src/gui/find.rs:363
 msgid ""
 "Undo the last step of the search: a number, a ruled-out place or Start Over"
 msgstr "撤销上一步搜索:一个数字、一个被排除的位置或“重新开始”"
 
-#: src/gui/find.rs:364
+#: src/gui/find.rs:367
 msgid "Redo the last step Undo took back"
 msgstr "重做被撤销的上一步"
 
-#: src/gui/find.rs:369
+#: src/gui/find.rs:372
 msgid ""
 "What new searches look for. Fewer types leave fewer places to narrow down."
 msgstr "新搜索要查找的类型。类型越少,需要缩小的位置就越少。"
 
-#: src/gui/find.rs:389
+#: src/gui/find.rs:392
 msgid "What Ferret is doing"
 msgstr "Ferret 正在做什么"
 
-#: src/gui/find.rs:399
+#: src/gui/find.rs:402
 msgid "Name it, for example gems"
 msgstr "给它起个名字,比如 gems"
 
-#: src/gui/find.rs:417 src/gui/find.rs:457
+#: src/gui/find.rs:420 src/gui/find.rs:460
 msgid "Try Them One by One"
 msgstr "逐个尝试"
 
-#: src/gui/find.rs:419
+#: src/gui/find.rs:422
 msgid "Keep Going"
 msgstr "继续"
 
-#: src/gui/find.rs:420
+#: src/gui/find.rs:423
 msgid "Change the number in the game again: often the quicker way"
 msgstr "在游戏中再改变一次数字:通常更快"
 
-#: src/gui/find.rs:423
+#: src/gui/find.rs:426
 msgid "Show the List"
 msgstr "显示列表"
 
-#: src/gui/find.rs:434
+#: src/gui/find.rs:437
 msgid "The number to write there"
 msgstr "要写到那里的数字"
 
-#: src/gui/find.rs:436
+#: src/gui/find.rs:439
 msgid "Try It"
 msgstr "试一试"
 
-#: src/gui/find.rs:437
+#: src/gui/find.rs:440
 msgid "Skip"
 msgstr "跳过"
 
-#: src/gui/find.rs:438
+#: src/gui/find.rs:441
 msgid "Stop Trying"
 msgstr "停止尝试"
 
-#: src/gui/find.rs:446
+#: src/gui/find.rs:449
 msgid "No, Next Place"
 msgstr "不是,下一个位置"
 
-#: src/gui/find.rs:447
+#: src/gui/find.rs:450
 msgid "Yes, That's It"
 msgstr "是,就是这个"
 
-#: src/gui/find.rs:455
+#: src/gui/find.rs:458
 msgid "It's Still"
 msgstr "静止"
 
-#: src/gui/find.rs:456
+#: src/gui/find.rs:459
 msgid "It's Moving"
 msgstr "在变化"
 
-#: src/gui/find.rs:461
+#: src/gui/find.rs:464
 msgid "Went Down"
 msgstr "变小了"
 
-#: src/gui/find.rs:462
+#: src/gui/find.rs:465
 msgid "Went Up"
 msgstr "变大了"
 
-#: src/gui/find.rs:463
+#: src/gui/find.rs:466
 msgid "Same"
 msgstr "没变"
 
-#: src/gui/find.rs:464
+#: src/gui/find.rs:467
 msgid "Changed"
 msgstr "变了"
 
-#: src/gui/find.rs:480
+#: src/gui/find.rs:483
 msgid "It Changes on Its Own"
 msgstr "它会自己变"
 
-#: src/gui/find.rs:481
+#: src/gui/find.rs:484
 msgid "Only When I Use It"
 msgstr "只在我使用时变"
 
-#: src/gui/find.rs:490
+#: src/gui/find.rs:493
 msgid "Ferret can't read it?"
 msgstr "Ferret 读不出来?"
 
-#: src/gui/find.rs:491
+#: src/gui/find.rs:494
 msgid "Type It Instead"
 msgstr "改为输入"
 
-#: src/gui/find.rs:493 src/gui/guide.rs:306
+#: src/gui/find.rs:496 src/gui/guide.rs:306
 msgid "Type the number"
 msgstr "输入数字"
 
-#: src/gui/find.rs:498
+#: src/gui/find.rs:501
 msgid "Search"
 msgstr "搜索"
 
-#: src/gui/find.rs:507
+#: src/gui/find.rs:510
 msgid "The number now"
 msgstr "现在的数字"
 
-#: src/gui/find.rs:514
+#: src/gui/find.rs:517
 msgid "Type it as the game shows it: 1,250 or 1.5 or 3:17 all work."
 msgstr "按游戏显示的样子输入:1,250、1.5 或 3:17 都可以。"
 
-#: src/gui/find.rs:521
+#: src/gui/find.rs:524
 msgid "So far"
 msgstr "到目前为止"
 
-#: src/gui/find.rs:525
+#: src/gui/find.rs:528
 msgid "Advanced"
 msgstr "高级"
 
-#: src/gui/find.rs:526
+#: src/gui/find.rs:529
 msgid "Value types, the game's learned digits and the places of earlier finds"
 msgstr "数值类型、学到的游戏数字字形和以前找到的位置"
 
-#: src/gui/find.rs:552
+#: src/gui/find.rs:555
 msgid "Value types new searches look for:"
 msgstr "新搜索要查找的数值类型:"
 
-#: src/gui/find.rs:558
+#: src/gui/find.rs:561
 msgid "Learned digits:"
 msgstr "已学会的数字:"
 
-#: src/gui/find.rs:564
+#: src/gui/find.rs:567
 msgid "Forget Them"
 msgstr "忘记它们"
 
-#: src/gui/find.rs:565
+#: src/gui/find.rs:568
 msgid "Search everywhere instead, until the next value found"
 msgstr "改为在所有位置搜索,直到找到下一个数值"
 
-#: src/gui/find.rs:585
+#: src/gui/find.rs:588
 msgid "Details"
 msgstr "详情"
 
-#: src/gui/find.rs:586
+#: src/gui/find.rs:589
 msgid "Everything Ferret did, step by step, as a bug report sends it"
 msgstr "Ferret 做过的每一步,和错误报告发送的内容一样"
 
-#: src/gui/find.rs:609
+#: src/gui/find.rs:612
 msgid "Already saved for this game:"
 msgstr "这个游戏已保存的:"
 
-#: src/gui/find.rs:631
+#: src/gui/find.rs:634
 msgid "A number on screen"
 msgstr "屏幕上的数字"
 
-#: src/gui/find.rs:632
+#: src/gui/find.rs:635
 msgid ""
 "Gold, ammo, health as a number. You click it in a picture of the game and "
 "Ferret reads it for you."
 msgstr "金币、弹药、以数字显示的生命值。你在游戏画面里点它,Ferret 替你读出来。"
 
-#: src/gui/find.rs:633
+#: src/gui/find.rs:636
 msgid "Most games: start here"
 msgstr "大多数游戏:从这里开始"
 
-#: src/gui/find.rs:638
+#: src/gui/find.rs:641
 msgid "A number I'll type"
 msgstr "我自己输入的数字"
 
-#: src/gui/find.rs:639
+#: src/gui/find.rs:642
 msgid ""
 "You know the number but Ferret can't read it: a fancy font, a tiny counter, "
 "a number on another screen."
@@ -1691,28 +1690,28 @@ msgstr ""
 "你知道数字,但 Ferret 读不出来:花哨的字体、很小的计数器、在另一个界面上的数"
 "字。"
 
-#: src/gui/find.rs:640
+#: src/gui/find.rs:643
 msgid "No picture needed"
 msgstr "不需要画面"
 
-#: src/gui/find.rs:645
+#: src/gui/find.rs:648
 msgid "Something with no number"
 msgstr "没有数字的东西"
 
-#: src/gui/find.rs:646
+#: src/gui/find.rs:649
 msgid ""
 "A health bar, a row of hearts, a nitrous tank, a timer behind a ring, hunger."
 msgstr "血条、一排心、氮气罐、圆环后面的计时器、饥饿度。"
 
-#: src/gui/find.rs:647
+#: src/gui/find.rs:650
 msgid "Takes a few more steps"
 msgstr "需要多几步"
 
-#: src/gui/find.rs:655
+#: src/gui/find.rs:658
 msgid "Open Browse"
 msgstr "打开浏览"
 
-#: src/gui/find.rs:660
+#: src/gui/find.rs:663
 msgid ""
 "This game lists its numbers by name. Look in Browse first: finding a name in "
 "a list is often faster than any search."
@@ -1720,21 +1719,21 @@ msgstr ""
 "这个游戏按名称列出它的数字。先看看“浏览”:在列表里找一个名字往往比任何搜索都"
 "快。"
 
-#: src/gui/find.rs:679
+#: src/gui/find.rs:682
 msgid "A bar or a row of icons I can see"
 msgstr "我能看到的一条进度条或一排图标"
 
-#: src/gui/find.rs:680
+#: src/gui/find.rs:683
 msgid ""
 "Health bar, stamina, hearts, shields. You draw a box around it in a picture "
 "of the game, and Ferret watches how full it is."
 msgstr "血条、体力、心、护盾。你在游戏画面里框住它,Ferret 观察它有多满。"
 
-#: src/gui/find.rs:686
+#: src/gui/find.rs:689
 msgid "It changes on its own for a while"
 msgstr "它会自己变化一阵子"
 
-#: src/gui/find.rs:687
+#: src/gui/find.rs:690
 msgid ""
 "A timer behind a ring, a power running out, hunger. You tell Ferret when "
 "it's moving and when it's still."
@@ -1742,22 +1741,22 @@ msgstr ""
 "圆环后面的计时器、正在耗尽的能力、饥饿度。你告诉 Ferret 它什么时候在变、什么"
 "时候静止。"
 
-#: src/gui/find.rs:693
+#: src/gui/find.rs:696
 msgid "It changes only when I use it"
 msgstr "它只在我使用时才变"
 
-#: src/gui/find.rs:694
+#: src/gui/find.rs:697
 msgid ""
 "Nitrous, a charge, something you spend. You use it, then say whether it went "
 "down, went up or stayed the same."
 msgstr ""
 "氮气、一次充能、你会消耗的东西。你用一下,然后说它变小了、变大了还是没变。"
 
-#: src/gui/find.rs:698 src/gui/find.rs:1063
+#: src/gui/find.rs:701 src/gui/find.rs:1070
 msgid "Back"
 msgstr "返回"
 
-#: src/gui/find.rs:721
+#: src/gui/find.rs:724
 msgid ""
 "Ferret can't tell which of these is the value. Type a new value into one and "
 "press Try, then look at the game: if it shows that value, press Use This One."
@@ -1765,113 +1764,117 @@ msgstr ""
 "Ferret 无法判断这些中哪个是那个数值。在其中一个中输入新值并点击“试一试”,然后"
 "看游戏:如果显示了这个值,就点击“就是这个”。"
 
-#: src/gui/find.rs:1015
+#: src/gui/find.rs:1018
+msgid "Ready."
+msgstr "就绪。"
+
+#: src/gui/find.rs:1022
 msgid "What do you want to find?"
 msgstr "你想找什么?"
 
-#: src/gui/find.rs:1015
+#: src/gui/find.rs:1022
 msgid "Pick what fits the value in your game. Start Over brings you back here."
 msgstr "选择符合你游戏里那个数值的一项。“重新开始”会带你回到这里。"
 
-#: src/gui/find.rs:1028
+#: src/gui/find.rs:1035
 msgid "What is it like?"
 msgstr "它是什么样的?"
 
-#: src/gui/find.rs:1028
+#: src/gui/find.rs:1035
 msgid ""
 "This is the last question. After it you only see the buttons for the way you "
 "picked."
 msgstr "这是最后一个问题。之后你只会看到所选方式的按钮。"
 
-#: src/gui/find.rs:1039
+#: src/gui/find.rs:1046
 msgid "Type the number the game shows now"
 msgstr "输入游戏现在显示的数字"
 
-#: src/gui/find.rs:1040
+#: src/gui/find.rs:1047
 msgid ""
 "Then change it in the game and type the new number. Two or three times is "
 "usually enough."
 msgstr "然后在游戏里改变它,再输入新的数字。通常两三次就够了。"
 
-#: src/gui/find.rs:1111 src/gui/find.rs:1367
+#: src/gui/find.rs:1126 src/gui/find.rs:1382
 msgid "Click the number in the picture"
 msgstr "点击画面里的数字"
 
-#: src/gui/find.rs:1112 src/gui/find.rs:1368
+#: src/gui/find.rs:1127 src/gui/find.rs:1383
 msgid ""
 "No box around it? Drag a rectangle over it yourself. Ferret reads it, then "
 "asks you to change it in the game."
 msgstr ""
 "它周围没有框?自己在上面拖出一个矩形。Ferret 读出它,然后请你在游戏里改变它。"
 
-#: src/gui/find.rs:1204
+#: src/gui/find.rs:1219
 msgid "no number"
 msgstr "没有数字"
 
-#: src/gui/find.rs:1204
+#: src/gui/find.rs:1219
 #, rust-format
 msgid "reads {n}"
 msgstr "读到 {n}"
 
-#: src/gui/find.rs:1314
+#: src/gui/find.rs:1329
 #, rust-format
 msgid "{before} → {n} place matches"
 msgid_plural "{before} → {n} places match"
 msgstr[0] "{before} → {n} 个位置匹配"
 
-#: src/gui/find.rs:1320
+#: src/gui/find.rs:1335
 #, rust-format
 msgid "Still {n} place matches"
 msgid_plural "Still {n} places match"
 msgstr[0] "仍有 {n} 个位置匹配"
 
-#: src/gui/find.rs:1321 src/gui/find.rs:1849 src/gui/find.rs:1850
+#: src/gui/find.rs:1336 src/gui/find.rs:1864 src/gui/find.rs:1865
 #: src/gui/guide.rs:139
 #, rust-format
 msgid "{n} place matches"
 msgid_plural "{n} places match"
 msgstr[0] "{n} 个位置匹配"
 
-#: src/gui/find.rs:1344
+#: src/gui/find.rs:1359
 msgid "The first time, your desktop asks which window to share."
 msgstr "第一次时,你的桌面会询问要共享哪个窗口。"
 
-#: src/gui/find.rs:1346
+#: src/gui/find.rs:1361
 msgid "Capturing the game window…"
 msgstr "正在截取游戏窗口……"
 
-#: src/gui/find.rs:1363
+#: src/gui/find.rs:1378
 msgid "Drag a box around the bar or the icons"
 msgstr "在进度条或图标周围拖出一个框"
 
-#: src/gui/find.rs:1364
+#: src/gui/find.rs:1379
 msgid ""
 "In the picture of your game below. Ferret watches how full the bar is, or "
 "how many icons are full."
 msgstr "在下面的游戏画面里。Ferret 观察进度条有多满,或有多少图标是满的。"
 
-#: src/gui/find.rs:1374
+#: src/gui/find.rs:1389
 msgid "Could not capture the game window"
 msgstr "无法截取游戏窗口"
 
-#: src/gui/find.rs:1387
+#: src/gui/find.rs:1402
 msgid "Reading the number…"
 msgstr "正在读取数字……"
 
-#: src/gui/find.rs:1424
+#: src/gui/find.rs:1439
 #, rust-format
 msgid "Reads {n}?"
 msgstr "读到的是 {n} 吗?"
 
-#: src/gui/find.rs:1424
+#: src/gui/find.rs:1439
 msgid "Answer the question first."
 msgstr "请先回答问题。"
 
-#: src/gui/find.rs:1433
+#: src/gui/find.rs:1448
 msgid "Those are icons: click Start when you're ready"
 msgstr "这些是图标:准备好后点击“开始”"
 
-#: src/gui/find.rs:1434
+#: src/gui/find.rs:1449
 msgid ""
 "Ferret counts the full ones (halves too). Leave them alone until this turns "
 "green, then play until the count goes down or up a couple of times."
@@ -1879,27 +1882,27 @@ msgstr ""
 "Ferret 会数满的图标(半个也算)。在这里变绿之前不要动它们,然后玩到数量减少或增"
 "加几次。"
 
-#: src/gui/find.rs:1437
+#: src/gui/find.rs:1452
 msgid "That's a bar: click Start when you're ready"
 msgstr "这是一个进度条:准备好后点击“开始”"
 
-#: src/gui/find.rs:1438
+#: src/gui/find.rs:1453
 msgid ""
 "Ferret goes by how full it is. Leave it alone until this turns green, then "
 "play until it goes down or up a couple of times."
 msgstr ""
 "Ferret 根据它有多满来判断。在这里变绿之前不要动它,然后玩到它减少或增加几次。"
 
-#: src/gui/find.rs:1447 src/gui/find.rs:1454
+#: src/gui/find.rs:1462 src/gui/find.rs:1469
 msgid "Can't read a number there"
 msgstr "那里读不出数字"
 
-#: src/gui/find.rs:1448
+#: src/gui/find.rs:1463
 #, rust-format
 msgid "Can't measure it as a bar either: {why}"
 msgstr "也无法按进度条来测量:{why}"
 
-#: src/gui/find.rs:1455
+#: src/gui/find.rs:1470
 msgid ""
 "Type the number the game shows below; Ferret learns the game's digits from "
 "it. Or try a tighter box."
@@ -1907,26 +1910,26 @@ msgstr ""
 "请在下方输入游戏显示的数字;Ferret 会借此学习游戏的数字字形。或者试试更紧的"
 "框。"
 
-#: src/gui/find.rs:1460
+#: src/gui/find.rs:1475
 msgid "Can't read it"
 msgstr "读不出来"
 
-#: src/gui/find.rs:1470
+#: src/gui/find.rs:1485
 #, rust-format
 msgid "Reads {n}: click Start when you're ready"
 msgstr "读到 {n}:准备好后点击“开始”"
 
-#: src/gui/find.rs:1471
+#: src/gui/find.rs:1486
 msgid ""
 "Leave the number alone until this turns green. Then play until it changes a "
 "couple of times."
 msgstr "在这里变绿之前不要动这个数字。然后玩到它变化几次。"
 
-#: src/gui/find.rs:1480
+#: src/gui/find.rs:1495
 msgid "Is This the Number?"
 msgstr "是这个数字吗?"
 
-#: src/gui/find.rs:1481
+#: src/gui/find.rs:1496
 msgid ""
 "Compare the picture of your box with what Ferret read. Ferret learns how the "
 "game draws its digits from your answer."
@@ -1934,38 +1937,38 @@ msgstr ""
 "比较你框选的画面和 Ferret 读到的结果。Ferret 会根据你的回答学习游戏如何绘制数"
 "字。"
 
-#: src/gui/find.rs:1499
+#: src/gui/find.rs:1514
 msgid "Your box in the game"
 msgstr "你在游戏中的框"
 
-#: src/gui/find.rs:1500
+#: src/gui/find.rs:1515
 msgid "Ferret reads"
 msgstr "Ferret 读到"
 
-#: src/gui/find.rs:1502
+#: src/gui/find.rs:1517
 msgid "No, I'll Type It"
 msgstr "不是,我来输入"
 
-#: src/gui/find.rs:1502 src/gui/values.rs:318
+#: src/gui/find.rs:1517 src/gui/values.rs:318
 #, rust-format
 msgid "Yes, It Shows {n}"
 msgstr "是,显示的是 {n}"
 
-#: src/gui/find.rs:1532 src/gui/find.rs:1880
+#: src/gui/find.rs:1547 src/gui/find.rs:1895
 msgid "Type the number the game shows"
 msgstr "输入游戏显示的数字"
 
-#: src/gui/find.rs:1533
+#: src/gui/find.rs:1548
 msgid ""
 "Below the picture; Ferret learns the game's digits from it. Or try a tighter "
 "box."
 msgstr "在画面下方;Ferret 会借此学习游戏的数字字形。或者试试更紧的框。"
 
-#: src/gui/find.rs:1543
+#: src/gui/find.rs:1558
 msgid "Keep the Matches?"
 msgstr "保留匹配结果?"
 
-#: src/gui/find.rs:1545
+#: src/gui/find.rs:1560
 #, rust-format
 msgid ""
 "You picked a different number while {n} place still matches the last one. "
@@ -1979,68 +1982,68 @@ msgstr[0] ""
 "你选择了另一个数字,而还有 {n} 个位置与上一个匹配。如果这个数字显示的是同一个"
 "数值(比如总数和其中一堆),就保留它们;如果是另一个数值,就重新开始。"
 
-#: src/gui/find.rs:1553
+#: src/gui/find.rs:1568
 msgid "Keep the Match"
 msgid_plural "Keep the Matches"
 msgstr[0] "保留匹配结果"
 
-#: src/gui/find.rs:1603
+#: src/gui/find.rs:1618
 msgid "Reading the number on screen…"
 msgstr "正在读取屏幕上的数字……"
 
-#: src/gui/find.rs:1604 src/gui/find.rs:1840 src/gui/guide.rs:390
+#: src/gui/find.rs:1619 src/gui/find.rs:1855 src/gui/guide.rs:390
 msgid ""
 "Don't change the number in the game yet. This turns green when it's your "
 "turn."
 msgstr "先不要在游戏中改变这个数字。轮到你时这里会变绿。"
 
-#: src/gui/find.rs:1633
+#: src/gui/find.rs:1648
 #, rust-format
 msgid "{count}: Ferret can't tell which one it is"
 msgstr "{count}:Ferret 无法判断是哪一个"
 
-#: src/gui/find.rs:1634 src/gui/find.rs:2668
+#: src/gui/find.rs:1649 src/gui/find.rs:2681
 msgid ""
 "Try them one by one, or Keep Going: let the number change in the game again."
 msgstr "逐个尝试,或者继续:让数字在游戏中再变化一次。"
 
-#: src/gui/find.rs:1635
+#: src/gui/find.rs:1650
 msgid ""
 "Switch to Ferret to try them, or press Start there and let the number change "
 "again."
 msgstr "切换到 Ferret 来尝试它们,或者在那里点击“开始”并让数字再变化一次。"
 
-#: src/gui/find.rs:1643
+#: src/gui/find.rs:1658
 msgid "Click Start to go on, and let the number change a few more times."
 msgstr "点击“开始”继续,并让数字再变化几次。"
 
-#: src/gui/find.rs:1644
+#: src/gui/find.rs:1659
 msgid ""
 "Press Start in Ferret to go on, and let the number change a few more times."
 msgstr "在 Ferret 中点击“开始”继续,并让数字再变化几次。"
 
-#: src/gui/find.rs:1662
+#: src/gui/find.rs:1677
 msgid "One place left, but Ferret isn't sure"
 msgstr "只剩一个位置,但 Ferret 不确定"
 
-#: src/gui/find.rs:1663
+#: src/gui/find.rs:1678
 #, rust-format
 msgid ""
 "{why} Try it: Ferret writes a number there and asks whether the game shows "
 "it."
 msgstr "{why}试试看:Ferret 会往那里写一个数字,并问你游戏是否显示了它。"
 
-#: src/gui/find.rs:1664
+#: src/gui/find.rs:1679
 #, rust-format
 msgid "{why} Switch to Ferret to try it."
 msgstr "{why}切换到 Ferret 来尝试。"
 
-#: src/gui/find.rs:1683
+#: src/gui/find.rs:1698
 #, rust-format
 msgid "It's {name}, saved already"
 msgstr "这是 {name},已经保存过了"
 
-#: src/gui/find.rs:1685
+#: src/gui/find.rs:1700
 #, rust-format
 msgid ""
 "The place Ferret found is the value you saved as {name}: set it or keep it "
@@ -2050,12 +2053,12 @@ msgstr ""
 "Ferret 找到的位置就是你保存为 {name} 的数值:可以在“数值”标签页中设置它或让它"
 "保持在范围内。只有在重启后 Ferret 找不到它时才需要重新保存。"
 
-#: src/gui/find.rs:1688
+#: src/gui/find.rs:1703
 #, rust-format
 msgid "It's {name}, which you saved already."
 msgstr "这是你已经保存过的 {name}。"
 
-#: src/gui/find.rs:1699
+#: src/gui/find.rs:1714
 msgid ""
 "Ferret changed every place that follows it, and the game changed each one "
 "back at once. It probably works this number out from other things (like a "
@@ -2067,113 +2070,113 @@ msgstr ""
 "根据其他东西(比如每秒速率)计算出这个数字的,所以修改它不会持久。请改选游戏会保"
 "存的数字,比如库存数量。如果这个数字已经是最大值,用掉一些再尝试这些位置。"
 
-#: src/gui/find.rs:1707
+#: src/gui/find.rs:1722
 msgid "The game puts this number back"
 msgstr "游戏会把这个数字改回去"
 
-#: src/gui/find.rs:1709
+#: src/gui/find.rs:1724
 msgid "Changing this number probably won't last. Switch to Ferret to see why."
 msgstr "修改这个数字可能不会持久。切换到 Ferret 查看原因。"
 
-#: src/gui/find.rs:1722
+#: src/gui/find.rs:1737
 msgid "The search stopped"
 msgstr "搜索已停止"
 
-#: src/gui/find.rs:1748 src/gui/guide.rs:621
+#: src/gui/find.rs:1763 src/gui/guide.rs:621
 msgid "Stop Waiting"
 msgstr "停止等待"
 
-#: src/gui/find.rs:1764
+#: src/gui/find.rs:1779
 msgid "The box keeps changing"
 msgstr "框里的内容一直在变"
 
-#: src/gui/find.rs:1765 src/gui/find.rs:1766
+#: src/gui/find.rs:1780 src/gui/find.rs:1781
 msgid ""
 "It may take in something that moves or blinks. Pick the number again with a "
 "box around its digits only."
 msgstr "可能包含了会动或闪烁的东西。请重新选择数字,框只框住数字本身。"
 
-#: src/gui/find.rs:1777
+#: src/gui/find.rs:1792
 msgid "Ferret hit a bug"
 msgstr "Ferret 遇到了一个错误"
 
-#: src/gui/find.rs:1781 src/gui/find.rs:1797
+#: src/gui/find.rs:1796 src/gui/find.rs:1812
 msgid "Found it!"
 msgstr "找到了!"
 
-#: src/gui/find.rs:1798
+#: src/gui/find.rs:1813
 #, rust-format
 msgid ""
 "It's at {place}. Give it a name and save it, so Ferret finds it again next "
 "time."
 msgstr "它在 {place}。给它起个名字并保存,这样 Ferret 下次就能再找到它。"
 
-#: src/gui/find.rs:1799
+#: src/gui/find.rs:1814
 msgid "Switch to Ferret to give it a name and keep it."
 msgstr "切换到 Ferret 给它起名并保存。"
 
-#: src/gui/find.rs:1817
+#: src/gui/find.rs:1832
 msgid "Type the number as the game shows it"
 msgstr "按游戏显示的样子输入数字"
 
-#: src/gui/find.rs:1817
+#: src/gui/find.rs:1832
 msgid "For example 1250, 1.5 or 3:17."
 msgstr "例如 1250、1.5 或 3:17。"
 
-#: src/gui/find.rs:1839
+#: src/gui/find.rs:1854
 #, rust-format
 msgid "Looking for {n}…"
 msgstr "正在查找 {n}……"
 
-#: src/gui/find.rs:1848
+#: src/gui/find.rs:1863
 msgid "found it"
 msgstr "找到了"
 
-#: src/gui/find.rs:1859
+#: src/gui/find.rs:1874
 msgid "Change the number in the game, then type the new one."
 msgstr "在游戏中改变这个数字,然后输入新的数字。"
 
-#: src/gui/find.rs:1871
+#: src/gui/find.rs:1886
 msgid "Scanning again with the number on screen…"
 msgstr "正在用屏幕上的数字再次扫描……"
 
-#: src/gui/find.rs:1880
+#: src/gui/find.rs:1895
 msgid "No number is picked in the picture, so Ferret can't read it."
 msgstr "画面中没有选择数字,所以 Ferret 无法读取。"
 
-#: src/gui/find.rs:1894
+#: src/gui/find.rs:1909
 msgid "Scanning again…"
 msgstr "正在再次扫描……"
 
-#: src/gui/find.rs:1895
+#: src/gui/find.rs:1910
 msgid ""
 "Ferret keeps the places that hold the number on screen now. Don't change it "
 "in the game yet."
 msgstr "Ferret 会保留存有屏幕上当前数字的位置。先不要在游戏中改变它。"
 
-#: src/gui/find.rs:1902
+#: src/gui/find.rs:1917
 msgid ""
 "Press Scan Again whenever the number stays the same, or Start to follow its "
 "changes."
 msgstr "每当数字保持不变时点击“再次扫描”,或点击“开始”跟踪它的变化。"
 
-#: src/gui/find.rs:1967 src/gui/guide.rs:405
+#: src/gui/find.rs:1982 src/gui/guide.rs:405
 msgid "Copying the game's memory"
 msgstr "正在复制游戏内存"
 
-#: src/gui/find.rs:1967
+#: src/gui/find.rs:1982
 msgid "A few seconds."
 msgstr "几秒钟。"
 
-#: src/gui/find.rs:1978
+#: src/gui/find.rs:1993
 msgid "Ferret has a copy of the game's memory to compare with."
 msgstr "Ferret 有一份游戏内存的副本可以比较。"
 
-#: src/gui/find.rs:1984
+#: src/gui/find.rs:1999
 msgid "How does it change?"
 msgstr "它是怎么变的?"
 
-#: src/gui/find.rs:1986
+#: src/gui/find.rs:2001
 msgid ""
 "On its own for a while, like a ring counting or a bar filling? Or only when "
 "you use it, like nitrous or a charge? Ferret looks for it differently."
@@ -2181,11 +2184,11 @@ msgstr ""
 "会自己变化一阵子,比如圆环在计数、进度条在填充?还是只在你使用时才变,比如氮气或"
 "一次充能?Ferret 的找法不一样。"
 
-#: src/gui/find.rs:2047
+#: src/gui/find.rs:2062
 msgid "Is it moving now?"
 msgstr "它现在在变化吗?"
 
-#: src/gui/find.rs:2049
+#: src/gui/find.rs:2064
 msgid ""
 "Press It's Moving while it changes on its own (a ring counting, a bar "
 "filling or draining), and It's Still while it doesn't. Ferret reads the game "
@@ -2195,11 +2198,11 @@ msgstr ""
 "在它自己变化时(圆环在计时、进度条在增减)按“在变化”,不变时按“静止”。Ferret 每 "
 "2 秒读取一次游戏。快捷键在游戏中也能用(顶部的键盘按钮列出了它们)。"
 
-#: src/gui/find.rs:2055
+#: src/gui/find.rs:2070
 msgid "Use it, then say what it did"
 msgstr "用一下,然后说它怎么变了"
 
-#: src/gui/find.rs:2057
+#: src/gui/find.rs:2072
 msgid ""
 "Use it in the game, then press Went Down or Went Up. Press Same while it "
 "hasn't changed: that rules out more too. The hotkeys work from inside the "
@@ -2208,35 +2211,35 @@ msgstr ""
 "在游戏里用一下,然后按“变小了”或“变大了”。没变化时按“没变”:这也能排除更多。快"
 "捷键在游戏里也能用(顶部的键盘按钮会列出它们)。"
 
-#: src/gui/find.rs:2077
+#: src/gui/find.rs:2092
 msgid "Looking for what went down"
 msgstr "正在找变小的"
 
-#: src/gui/find.rs:2078
+#: src/gui/find.rs:2093
 msgid "Looking for what went up"
 msgstr "正在找变大的"
 
-#: src/gui/find.rs:2079
+#: src/gui/find.rs:2094
 msgid "Looking for what stayed the same"
 msgstr "正在找没变的"
 
-#: src/gui/find.rs:2080
+#: src/gui/find.rs:2095
 msgid "Looking for what changed"
 msgstr "正在找变了的"
 
-#: src/gui/find.rs:2082
+#: src/gui/find.rs:2097
 msgid "A moment."
 msgstr "稍等。"
 
-#: src/gui/find.rs:2102
+#: src/gui/find.rs:2117
 msgid "Nothing to rule out yet"
 msgstr "还没有可排除的"
 
-#: src/gui/find.rs:2103
+#: src/gui/find.rs:2118
 msgid "Use it in the game first, then press Went Down or Went Up."
 msgstr "先在游戏里用一下,然后按“变小了”或“变大了”。"
 
-#: src/gui/find.rs:2113
+#: src/gui/find.rs:2128
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on: change it in the game and say what it did."
@@ -2244,12 +2247,12 @@ msgstr ""
 "试一试:Ferret 会在那里写入一个数字,你看游戏有没有变化。或者继续:在游戏里改变"
 "它,再说它怎么变了。"
 
-#: src/gui/find.rs:2114
+#: src/gui/find.rs:2129
 msgid ""
 "Try them one by one, or go on: change it in the game and say what it did."
 msgstr "逐个试试,或者继续:在游戏里改变它,再说它怎么变了。"
 
-#: src/gui/find.rs:2115
+#: src/gui/find.rs:2130
 msgid ""
 "Go on: change it in the game, then press Went Down or Went Up. Press Same "
 "while it hasn't changed: that rules out more too."
@@ -2257,22 +2260,21 @@ msgstr ""
 "继续:在游戏里改变它,然后按“变小了”或“变大了”。没变化时按“没变”:这也能排除更"
 "多。"
 
-#: src/gui/find.rs:2124 src/gui/find.rs:2189
-msgid "Click No Number? in Ferret's Find Value tab first."
-msgstr "请先在 Ferret 的“查找数值”标签页中点击“没有数字?”。"
+#: src/gui/find.rs:2139 src/gui/find.rs:2204
+msgid "Choose Something with no number in Ferret's Find Value tab first."
+msgstr "请先在 Ferret 的“查找数值”标签页中选择“没有数字的东西”。"
 
-#: src/gui/find.rs:2127
+#: src/gui/find.rs:2142
 msgid ""
-"This search goes by It's Moving and It's Still. Click No Number? again to "
+"This search goes by It's Moving and It's Still. Start Over in Ferret to "
 "search the other way."
-msgstr ""
-"这次搜索用的是“在变化”和“静止”。再点一次“没有数字?”可以换另一种方式找。"
+msgstr "这次搜索用的是“在变化”和“静止”。在 Ferret 中点击“重新开始”可以换另一种方式找。"
 
-#: src/gui/find.rs:2130 src/gui/find.rs:2195
+#: src/gui/find.rs:2145 src/gui/find.rs:2210
 msgid "Ferret is still busy with the last one. Try again in a moment."
 msgstr "Ferret 还在处理上一步。请稍后再试。"
 
-#: src/gui/find.rs:2178
+#: src/gui/find.rs:2193
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on with It's Moving and It's Still."
@@ -2280,41 +2282,39 @@ msgstr ""
 "试试它:Ferret 往那里写一个数字,你看游戏有没有变化。或者继续用“在变化”和“静"
 "止”。"
 
-#: src/gui/find.rs:2179
+#: src/gui/find.rs:2194
 msgid "Try them one by one, or go on with It's Moving and It's Still."
 msgstr "逐个试试,或者继续用“在变化”和“静止”。"
 
-#: src/gui/find.rs:2180
+#: src/gui/find.rs:2195
 msgid ""
 "Go on with It's Moving and It's Still: every time it starts or stops rules "
 "out more."
 msgstr "继续用“在变化”和“静止”:每次开始或停止都会排除更多位置。"
 
-#: src/gui/find.rs:2192
+#: src/gui/find.rs:2207
 msgid ""
-"This search goes by Went Down, Went Up and Same. Click No Number? again to "
+"This search goes by Went Down, Went Up and Same. Start Over in Ferret to "
 "search the other way."
-msgstr ""
-"这次搜索用的是“变小了”“变大了”和“没变”。再点一次“没有数字?”可以换另一种方式"
-"找。"
+msgstr "这次搜索用的是“变小了”“变大了”和“没变”。在 Ferret 中点击“重新开始”可以换另一种方式找。"
 
-#: src/gui/find.rs:2213
+#: src/gui/find.rs:2228
 #, rust-format
 msgid "{d} isn't learned yet"
 msgstr "还没有学会 {d}"
 
-#: src/gui/find.rs:2221
+#: src/gui/find.rs:2236
 #, rust-format
 msgid "{n} learned shape of {d}"
 msgid_plural "{n} learned shapes of {d}"
 msgstr[0] "{d} 已学会 {n} 种字形"
 
-#: src/gui/find.rs:2222
+#: src/gui/find.rs:2237
 #, rust-format
 msgid "Forget {d}"
 msgstr "忘记 {d}"
 
-#: src/gui/find.rs:2232
+#: src/gui/find.rs:2247
 #, rust-format
 msgid ""
 "{n} learned shape of {d}.\n"
@@ -2329,7 +2329,7 @@ msgstr[0] ""
 "如果读错了数字就忘掉它们,\n"
 "然后输入一个包含 {d} 的数字来重新学习。"
 
-#: src/gui/find.rs:2251
+#: src/gui/find.rs:2266
 msgid ""
 "None yet: the general reader reads the numbers. Confirming or typing the "
 "number the game shows teaches Ferret its digits."
@@ -2337,11 +2337,11 @@ msgstr ""
 "还没有:由通用识别器读取数字。确认或输入游戏显示的数字,可以教 Ferret 学会它的"
 "数字字形。"
 
-#: src/gui/find.rs:2252
+#: src/gui/find.rs:2267
 msgid "All ten: Ferret reads the game's numbers with these first."
 msgstr "全部十个:Ferret 会优先用这些读取游戏的数字。"
 
-#: src/gui/find.rs:2254
+#: src/gui/find.rs:2269
 #, rust-format
 msgid ""
 "Missing {digits}: the general reader fills in. Type a number that has it "
@@ -2351,87 +2351,83 @@ msgid_plural ""
 "once."
 msgstr[0] "缺少 {digits}:由通用识别器补上。输入一个各含一次这些数字的数。"
 
-#: src/gui/find.rs:2265
+#: src/gui/find.rs:2280
 msgid "Stopping…"
 msgstr "正在停止……"
 
-#: src/gui/find.rs:2265
+#: src/gui/find.rs:2280
 msgid "Ferret puts back any test values it wrote first."
 msgstr "Ferret 会先把它写入的测试值改回去。"
 
-#: src/gui/find.rs:2278
+#: src/gui/find.rs:2293
 msgid "Pick the number in Ferret's Find Value tab first."
 msgstr "请先在 Ferret 的“查找数值”标签页中选择数字。"
 
-#: src/gui/find.rs:2286
+#: src/gui/find.rs:2301
 msgid ""
 "Scan Again works once a search has places to check and a number is picked or "
 "typed."
 msgstr "当搜索有待检查的位置,并且已选择或输入了数字时,“再次扫描”才能使用。"
 
-#: src/gui/find.rs:2342
+#: src/gui/find.rs:2357
 msgid "No matches yet. Click Start, or type the number the game shows."
 msgstr "还没有匹配结果。点击“开始”,或输入游戏显示的数字。"
 
-#: src/gui/find.rs:2344
+#: src/gui/find.rs:2359
 #, rust-format
 msgid "{n} place matches. Click Start, or type the number the game shows."
 msgid_plural ""
 "{n} places match. Click Start, or type the number the game shows."
 msgstr[0] "{n} 个位置匹配。点击“开始”,或输入游戏显示的数字。"
 
-#: src/gui/find.rs:2351
+#: src/gui/find.rs:2366
 #, rust-format
 msgid "Redid {step}"
 msgstr "已重做:{step}"
 
-#: src/gui/find.rs:2352
+#: src/gui/find.rs:2367
 #, rust-format
 msgid "Undid {step}"
 msgstr "已撤销:{step}"
 
-#: src/gui/find.rs:2381
+#: src/gui/find.rs:2396
 msgid "Capturing the game's next window…"
 msgstr "正在截取游戏的下一个窗口……"
 
-#: src/gui/find.rs:2382
+#: src/gui/find.rs:2397
 msgid "Pick the game window in your desktop's window picker…"
 msgstr "请在桌面的窗口选择器中选择游戏窗口……"
 
-#: src/gui/find.rs:2399
+#: src/gui/find.rs:2414
 msgid "No box picked"
 msgstr "没有选择框"
 
-#: src/gui/find.rs:2399
+#: src/gui/find.rs:2414
 msgid "Type the number the game holds below, or click one in the picture."
 msgstr "请在下方输入游戏中的数字,或点击画面中的一个数字。"
 
-#: src/gui/find.rs:2426
-msgid "Ready."
-msgstr "就绪。"
-
-#: src/gui/find.rs:2472 src/gui/values.rs:483
+#: src/gui/find.rs:2485 src/gui/values.rs:483
 msgid "New value"
 msgstr "新值"
 
-#: src/gui/find.rs:2473
+#: src/gui/find.rs:2486
 msgid "Try"
 msgstr "试一试"
 
-#: src/gui/find.rs:2474
+#: src/gui/find.rs:2487
 msgid "Use This One"
 msgstr "就是这个"
 
-#: src/gui/find.rs:2495
+#: src/gui/find.rs:2508
 msgid "Not this one"
 msgstr "不是这个"
 
-#: src/gui/find.rs:2537
+#: src/gui/find.rs:2550
 #, rust-format
 msgid "Does the game show {v} now?"
 msgstr "游戏现在显示 {v} 了吗?"
 
-#: src/gui/find.rs:2539
+#: src/gui/find.rs:2552
 msgid ""
 "Look at it in the game. Some games only redraw a number when they change it "
 "themselves: if it still shows the old number, change it in the game once and "
@@ -2440,13 +2436,13 @@ msgstr ""
 "看看游戏。有些游戏只有自己修改数字时才会重绘:如果还显示旧数字,就在游戏中改变"
 "一次再看。"
 
-#: src/gui/find.rs:2578
+#: src/gui/find.rs:2591
 #, rust-format
 msgid "The place didn't show it"
 msgid_plural "None of the {n} places showed it"
 msgstr[0] "{n} 个位置都没有显示"
 
-#: src/gui/find.rs:2582
+#: src/gui/find.rs:2595
 #, rust-format
 msgid ""
 "{n} place still matches. Some games only redraw a number when they change it "
@@ -2460,12 +2456,12 @@ msgstr[0] ""
 "仍有 {n} 个位置匹配。有些游戏只有自己修改数字时才会重绘:再试一次,或者继续并让"
 "数字在游戏中再变化一次。"
 
-#: src/gui/find.rs:2598
+#: src/gui/find.rs:2611
 #, rust-format
 msgid "Place {i} of {n}: try a number there"
 msgstr "第 {i} 个位置(共 {n} 个):在那里试一个数字"
 
-#: src/gui/find.rs:2602
+#: src/gui/find.rs:2615
 #, rust-format
 msgid ""
 "It holds {value} now ({what}). Ferret writes the number you try there and "
@@ -2474,57 +2470,57 @@ msgstr ""
 "它现在是 {value}({what})。Ferret 会把你要试的数字写到那里,并问你游戏是否显示"
 "了它。"
 
-#: src/gui/find.rs:2626
+#: src/gui/find.rs:2639
 msgid "Type the number to write there, for example 500."
 msgstr "输入要写到那里的数字,例如 500。"
 
-#: src/gui/find.rs:2632
+#: src/gui/find.rs:2645
 #, rust-format
 msgid "Trying {v} at place {i}"
 msgstr "正在第 {i} 个位置试 {v}"
 
-#: src/gui/find.rs:2633
+#: src/gui/find.rs:2646
 msgid ""
 "Ferret checks that the game keeps it. If the game puts its own number back "
 "at once, that place isn't it."
 msgstr ""
 "Ferret 会检查游戏是否保留它。如果游戏立刻改回自己的数字,就不是那个位置。"
 
-#: src/gui/find.rs:2647
+#: src/gui/find.rs:2660
 msgid "Taking it…"
 msgstr "正在选取……"
 
-#: src/gui/find.rs:2652
+#: src/gui/find.rs:2665
 msgid "Putting its old number back…"
 msgstr "正在恢复原来的数字……"
 
-#: src/gui/find.rs:2667
+#: src/gui/find.rs:2680
 #, rust-format
 msgid "{n} place left: Ferret can't tell which one it is"
 msgid_plural "{n} places left: Ferret can't tell which one it is"
 msgstr[0] "剩下 {n} 个位置:Ferret 无法判断是哪一个"
 
-#: src/gui/find.rs:2693 src/gui/guide.rs:450 src/gui/guide.rs:693
+#: src/gui/find.rs:2706 src/gui/guide.rs:450 src/gui/guide.rs:693
 #: src/gui/guide.rs:698
 msgid "Now change the number in the game"
 msgstr "现在在游戏中改变这个数字"
 
-#: src/gui/find.rs:2693
+#: src/gui/find.rs:2706
 msgid "Then type the new number below."
 msgstr "然后在下方输入新的数字。"
 
-#: src/gui/find.rs:2753
+#: src/gui/find.rs:2766
 #, rust-format
 msgid "Saving {name}"
 msgstr "正在保存 {name}"
 
-#: src/gui/find.rs:2754
+#: src/gui/find.rs:2767
 msgid ""
 "Ferret is working out how the game gets to it (about 10 seconds). Don't "
 "change it in the game yet."
 msgstr "Ferret 正在弄清游戏是如何找到它的(大约 10 秒)。先不要在游戏中改变它。"
 
-#: src/gui/find.rs:2760
+#: src/gui/find.rs:2773
 #, rust-format
 msgid ""
 "Saved {name} for this run. Java game: Ferret only shows it, and can't find "
@@ -2532,19 +2528,19 @@ msgid ""
 msgstr ""
 "已为本次运行保存 {name}。Java 游戏:Ferret 只显示它,暂时无法在重启后再找到它。"
 
-#: src/gui/find.rs:2764
+#: src/gui/find.rs:2777
 #, rust-format
 msgid ""
 "Saved {name}. If it's wrong after restarting the game, find it again and "
 "save it as {name}."
 msgstr "已保存 {name}。如果重启游戏后它不对了,请重新找到它并保存为 {name}。"
 
-#: src/gui/find.rs:2776 src/gui/find.rs:2779
+#: src/gui/find.rs:2789 src/gui/find.rs:2792
 #, rust-format
 msgid "Saved {name}"
 msgstr "已保存 {name}"
 
-#: src/gui/find.rs:2780
+#: src/gui/find.rs:2793
 msgid ""
 "It's in the Values tab: set it or keep it in a range there. Click another "
 "number here to find more."
@@ -2552,7 +2548,7 @@ msgstr ""
 "它在“数值”标签页中:可以在那里设置它或让它保持在某个范围内。在这里点击另一个数"
 "字可以继续查找。"
 
-#: src/gui/find.rs:2787
+#: src/gui/find.rs:2800
 #, rust-format
 msgid ""
 "New searches look first in places shaped like earlier finds ({places}). If "
@@ -2561,11 +2557,11 @@ msgstr ""
 "新搜索会先查看与以前找到的位置相似的地方({places})。如果总是找到错误类型的位"
 "置,就忘掉它们。"
 
-#: src/gui/find.rs:2794
+#: src/gui/find.rs:2807
 msgid "Forget Where Earlier Finds Were?"
 msgstr "忘记以前找到的位置?"
 
-#: src/gui/find.rs:2795
+#: src/gui/find.rs:2808
 msgid ""
 "New searches then look everywhere. Ferret learns again from the next values "
 "it finds. Saved values aren't affected."
@@ -2573,53 +2569,53 @@ msgstr ""
 "之后新搜索会查找所有位置。Ferret 会从接下来找到的数值重新学习。已保存的数值不"
 "受影响。"
 
-#: src/gui/find.rs:2797
+#: src/gui/find.rs:2810
 msgid "Forget"
 msgstr "忘记"
 
-#: src/gui/find.rs:2816
+#: src/gui/find.rs:2829
 #, rust-format
 msgid "Your saved values are found again: {names}"
 msgstr "已重新找到你保存的数值:{names}"
 
-#: src/gui/find.rs:2822
+#: src/gui/find.rs:2835
 msgid "not found now"
 msgstr "现在找不到"
 
-#: src/gui/find.rs:2824
+#: src/gui/find.rs:2837
 msgid "kept on"
 msgstr "保持开启"
 
-#: src/gui/find.rs:2824
+#: src/gui/find.rs:2837
 msgid "kept off"
 msgstr "保持关闭"
 
-#: src/gui/find.rs:2825
+#: src/gui/find.rs:2838
 #, rust-format
 msgid "kept at {n}"
 msgstr "保持为 {n}"
 
-#: src/gui/find.rs:2826
+#: src/gui/find.rs:2839
 #, rust-format
 msgid "kept between {min} and {max}"
 msgstr "保持在 {min} 到 {max} 之间"
 
-#: src/gui/find.rs:2827
+#: src/gui/find.rs:2840
 #, rust-format
 msgid "kept at least {n}"
 msgstr "保持至少 {n}"
 
-#: src/gui/find.rs:2828
+#: src/gui/find.rs:2841
 #, rust-format
 msgid "kept at most {n}"
 msgstr "保持至多 {n}"
 
-#: src/gui/find.rs:2877
+#: src/gui/find.rs:2890
 #, rust-format
 msgid "“{name}” is already saved (now {value}): saving replaces it."
 msgstr "“{name}”已经保存过了(当前为 {value}):保存会替换它。"
 
-#: src/gui/find.rs:2879
+#: src/gui/find.rs:2892
 #, rust-format
 msgid ""
 "“{name}” is already saved (now {value}): saving replaces it. Its limit stays "
@@ -2628,11 +2624,11 @@ msgstr ""
 "“{name}”已经保存过了(当前为 {value}):保存会替换它。它的限制会保留并用于这个新"
 "的({limit})。"
 
-#: src/gui/find.rs:2890 src/gui/find.rs:2911 src/gui/find.rs:2913
+#: src/gui/find.rs:2903 src/gui/find.rs:2924 src/gui/find.rs:2926
 msgid "Not saved"
 msgstr "未保存"
 
-#: src/gui/find.rs:2909
+#: src/gui/find.rs:2922
 #, rust-format
 msgid "{why} The places it was picked from are listed again: try another one."
 msgstr "{why} 选出它的那些位置又列出来了:试试另一个。"
@@ -4238,6 +4234,9 @@ msgstr "无法读取更新列表的签名：{e}"
 #: src/update.rs:67
 msgid "the update list's signature doesn't match Ferret's key"
 msgstr "更新列表的签名与 Ferret 的密钥不匹配"
+
+#~ msgid "Click No Number? in Ferret's Find Value tab first."
+#~ msgstr "请先在 Ferret 的“查找数值”标签页中点击“没有数字?”。"
 
 #~ msgid "Click the number you want to change, or drag a box around it"
 #~ msgstr "点击你想修改的数字,或在它周围拖出一个框"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 12:19+0000\n"
+"POT-Creation-Date: 2026-11-16 04:12+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -853,15 +853,12 @@ msgstr ""
 "Impossibile leggere il numero ora (è sullo schermo?). Digitalo qui sotto."
 
 #: src/core.rs:6047 src/core.rs:6088
-msgid "Nothing to compare with yet. Click No Number? first."
-msgstr "Ancora niente da confrontare. Fai prima clic su Nessun numero?."
+msgid "Nothing to compare with yet. Choose Something with no number first."
+msgstr "Ancora niente da confrontare. Scegli prima Qualcosa senza numero."
 
 #: src/core.rs:6064 src/core.rs:6096
-msgid ""
-"The copy of the game's memory is gone. Click No Number? to make a new one."
-msgstr ""
-"La copia della memoria del gioco non c'è più. Fai clic su Nessun numero? per "
-"farne una nuova."
+msgid "The copy of the game's memory is gone. Start Over to make a new one."
+msgstr "La copia della memoria del gioco non c'è più. Fai clic su Ricomincia per farne una nuova."
 
 #: src/core.rs:6151
 msgid ""
@@ -1328,7 +1325,7 @@ msgstr "Modifica disattivata: il gioco ha di nuovo i suoi valori"
 msgid "Ferret found no numbers in your character's objects."
 msgstr "Ferret non ha trovato numeri negli oggetti del tuo personaggio."
 
-#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:400
+#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:403
 #: src/gui/guide.rs:77
 msgid "Save"
 msgstr "Salva"
@@ -1462,14 +1459,14 @@ msgstr "Salva {name}"
 msgid "Ferret finds it again by this name every time you open the game."
 msgstr "Ferret lo ritrova con questo nome ogni volta che apri il gioco."
 
-#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:269
-#: src/gui/find.rs:2797 src/gui/guide.rs:165 src/gui/guide.rs:646
+#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:272
+#: src/gui/find.rs:2810 src/gui/guide.rs:165 src/gui/guide.rs:646
 #: src/gui/guide.rs:652 src/gui/share.rs:258 src/gui/share.rs:449
 #: src/gui/share.rs:477 src/gui/values.rs:145 src/gui/values.rs:176
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/gui/browse.rs:527 src/gui/find.rs:2762
+#: src/gui/browse.rs:527 src/gui/find.rs:2775
 #, rust-format
 msgid "Saved {name}. Ferret finds it again every time you attach."
 msgstr "{name} salvato. Ferret lo ritrova ogni volta che ti colleghi."
@@ -1531,45 +1528,45 @@ msgid "What's Sent"
 msgstr "Cosa viene inviato"
 
 #. Translators: the sign between groups of three digits in big numbers ("5,040,383").
-#: src/gui/find.rs:184
+#: src/gui/find.rs:187
 msgid ","
 msgstr "."
 
 #. Translators: the value types a search looks for, named as in Cheat Engine.
-#: src/gui/find.rs:237
+#: src/gui/find.rs:240
 msgid "All Types"
 msgstr "Tutti i tipi"
 
-#: src/gui/find.rs:238 src/gui/mod.rs:1655
+#: src/gui/find.rs:241 src/gui/mod.rs:1655
 msgid "2 Bytes"
 msgstr "2 byte"
 
-#: src/gui/find.rs:239 src/gui/mod.rs:1651
+#: src/gui/find.rs:242 src/gui/mod.rs:1651
 msgid "4 Bytes"
 msgstr "4 byte"
 
-#: src/gui/find.rs:240 src/gui/mod.rs:1652
+#: src/gui/find.rs:243 src/gui/mod.rs:1652
 msgid "Float"
 msgstr "Float"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1653
+#: src/gui/find.rs:244 src/gui/mod.rs:1653
 msgid "Double"
 msgstr "Double"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1654
+#: src/gui/find.rs:245 src/gui/mod.rs:1654
 msgid "Encoded 4 Bytes"
 msgstr "4 byte codificati"
 
-#: src/gui/find.rs:253
+#: src/gui/find.rs:256
 #, rust-format
 msgid "Forgot {places}: searches look everywhere"
 msgstr "Dimenticati {places}: le ricerche guardano ovunque"
 
-#: src/gui/find.rs:261
+#: src/gui/find.rs:264
 msgid "Rule Out This Place?"
 msgstr "Escludere questa posizione?"
 
-#: src/gui/find.rs:263
+#: src/gui/find.rs:266
 #, rust-format
 msgid ""
 "{place} ({kind}, now {value}) is dropped from the matches. Undo brings it "
@@ -1578,27 +1575,27 @@ msgstr ""
 "{place} ({kind}, ora {value}) viene tolta dalle corrispondenze. Annulla la "
 "riporta indietro."
 
-#: src/gui/find.rs:269
+#: src/gui/find.rs:272
 msgid "Rule Out"
 msgstr "Escludi"
 
-#: src/gui/find.rs:310
+#: src/gui/find.rs:313
 msgid "Watch the Game's Next Window"
 msgstr "Osserva la finestra successiva del gioco"
 
-#: src/gui/find.rs:311
+#: src/gui/find.rs:314
 msgid "Pick Another Window…"
 msgstr "Scegli un'altra finestra…"
 
-#: src/gui/find.rs:317
+#: src/gui/find.rs:320
 msgid "Capture again"
 msgstr "Cattura di nuovo"
 
-#: src/gui/find.rs:318
+#: src/gui/find.rs:321
 msgid "Watch another window"
 msgstr "Osserva un'altra finestra"
 
-#: src/gui/find.rs:323
+#: src/gui/find.rs:326
 msgid ""
 "Fit the picture in the window (scroll over it to zoom, drag with the right "
 "button to move it)"
@@ -1606,11 +1603,11 @@ msgstr ""
 "Adatta l'immagine alla finestra (scorri sopra per lo zoom, trascina con il "
 "tasto destro per spostarla)"
 
-#: src/gui/find.rs:329
+#: src/gui/find.rs:332
 msgid "What Ferret reads"
 msgstr "Cosa legge Ferret"
 
-#: src/gui/find.rs:341
+#: src/gui/find.rs:344
 msgid ""
 "Forget the picked box, to search for a number the game doesn't show by "
 "typing it"
@@ -1618,29 +1615,29 @@ msgstr ""
 "Dimentica il riquadro scelto, per cercare digitandolo un numero che il gioco "
 "non mostra"
 
-#: src/gui/find.rs:347 src/gui/find.rs:1596 src/gui/find.rs:1619
-#: src/gui/find.rs:1834 src/gui/find.rs:1890 src/gui/find.rs:1910
-#: src/gui/find.rs:2031
+#: src/gui/find.rs:350 src/gui/find.rs:1611 src/gui/find.rs:1634
+#: src/gui/find.rs:1849 src/gui/find.rs:1905 src/gui/find.rs:1925
+#: src/gui/find.rs:2046
 msgid "Stop"
 msgstr "Ferma"
 
-#: src/gui/find.rs:348
+#: src/gui/find.rs:351
 msgid "Start"
 msgstr "Avvia"
 
-#: src/gui/find.rs:350 src/gui/find.rs:1553 src/gui/find.rs:1577
+#: src/gui/find.rs:353 src/gui/find.rs:1568 src/gui/find.rs:1592
 msgid "Start Over"
 msgstr "Ricomincia"
 
-#: src/gui/find.rs:351
+#: src/gui/find.rs:354
 msgid "Forget the matches so far and search from scratch"
 msgstr "Dimentica le corrispondenze finora e cerca da zero"
 
-#: src/gui/find.rs:354
+#: src/gui/find.rs:357
 msgid "Still the Same"
 msgstr "Sempre uguale"
 
-#: src/gui/find.rs:355
+#: src/gui/find.rs:358
 msgid ""
 "Keep only the places that hold the number the game shows now, even if it "
 "didn't change"
@@ -1648,177 +1645,177 @@ msgstr ""
 "Tieni solo le posizioni che contengono il numero che il gioco mostra ora, "
 "anche se non è cambiato"
 
-#: src/gui/find.rs:360
+#: src/gui/find.rs:363
 msgid ""
 "Undo the last step of the search: a number, a ruled-out place or Start Over"
 msgstr ""
 "Annulla l'ultimo passo della ricerca: un numero, una posizione esclusa o "
 "Ricomincia"
 
-#: src/gui/find.rs:364
+#: src/gui/find.rs:367
 msgid "Redo the last step Undo took back"
 msgstr "Ripeti l'ultimo passo annullato"
 
-#: src/gui/find.rs:369
+#: src/gui/find.rs:372
 msgid ""
 "What new searches look for. Fewer types leave fewer places to narrow down."
 msgstr ""
 "Cosa cercano le nuove ricerche. Meno tipi lasciano meno posizioni da "
 "restringere."
 
-#: src/gui/find.rs:389
+#: src/gui/find.rs:392
 msgid "What Ferret is doing"
 msgstr "Cosa sta facendo Ferret"
 
-#: src/gui/find.rs:399
+#: src/gui/find.rs:402
 msgid "Name it, for example gems"
 msgstr "Dagli un nome, per esempio gemme"
 
-#: src/gui/find.rs:417 src/gui/find.rs:457
+#: src/gui/find.rs:420 src/gui/find.rs:460
 msgid "Try Them One by One"
 msgstr "Provale una per una"
 
-#: src/gui/find.rs:419
+#: src/gui/find.rs:422
 msgid "Keep Going"
 msgstr "Continua"
 
-#: src/gui/find.rs:420
+#: src/gui/find.rs:423
 msgid "Change the number in the game again: often the quicker way"
 msgstr "Cambia di nuovo il numero nel gioco: spesso è il modo più rapido"
 
-#: src/gui/find.rs:423
+#: src/gui/find.rs:426
 msgid "Show the List"
 msgstr "Mostra l'elenco"
 
-#: src/gui/find.rs:434
+#: src/gui/find.rs:437
 msgid "The number to write there"
 msgstr "Il numero da scrivere lì"
 
-#: src/gui/find.rs:436
+#: src/gui/find.rs:439
 msgid "Try It"
 msgstr "Provalo"
 
-#: src/gui/find.rs:437
+#: src/gui/find.rs:440
 msgid "Skip"
 msgstr "Salta"
 
-#: src/gui/find.rs:438
+#: src/gui/find.rs:441
 msgid "Stop Trying"
 msgstr "Smetti di provare"
 
-#: src/gui/find.rs:446
+#: src/gui/find.rs:449
 msgid "No, Next Place"
 msgstr "No, posizione successiva"
 
-#: src/gui/find.rs:447
+#: src/gui/find.rs:450
 msgid "Yes, That's It"
 msgstr "Sì, è questa"
 
-#: src/gui/find.rs:455
+#: src/gui/find.rs:458
 msgid "It's Still"
 msgstr "È fermo"
 
-#: src/gui/find.rs:456
+#: src/gui/find.rs:459
 msgid "It's Moving"
 msgstr "Si muove"
 
-#: src/gui/find.rs:461
+#: src/gui/find.rs:464
 msgid "Went Down"
 msgstr "È sceso"
 
-#: src/gui/find.rs:462
+#: src/gui/find.rs:465
 msgid "Went Up"
 msgstr "È salito"
 
-#: src/gui/find.rs:463
+#: src/gui/find.rs:466
 msgid "Same"
 msgstr "Uguale"
 
-#: src/gui/find.rs:464
+#: src/gui/find.rs:467
 msgid "Changed"
 msgstr "È cambiato"
 
-#: src/gui/find.rs:480
+#: src/gui/find.rs:483
 msgid "It Changes on Its Own"
 msgstr "Cambia da solo"
 
-#: src/gui/find.rs:481
+#: src/gui/find.rs:484
 msgid "Only When I Use It"
 msgstr "Solo quando lo uso"
 
-#: src/gui/find.rs:490
+#: src/gui/find.rs:493
 msgid "Ferret can't read it?"
 msgstr "Ferret non riesce a leggerlo?"
 
-#: src/gui/find.rs:491
+#: src/gui/find.rs:494
 msgid "Type It Instead"
 msgstr "Scrivilo"
 
-#: src/gui/find.rs:493 src/gui/guide.rs:306
+#: src/gui/find.rs:496 src/gui/guide.rs:306
 msgid "Type the number"
 msgstr "Digita il numero"
 
-#: src/gui/find.rs:498
+#: src/gui/find.rs:501
 msgid "Search"
 msgstr "Cerca"
 
-#: src/gui/find.rs:507
+#: src/gui/find.rs:510
 msgid "The number now"
 msgstr "Il numero adesso"
 
-#: src/gui/find.rs:514
+#: src/gui/find.rs:517
 msgid "Type it as the game shows it: 1,250 or 1.5 or 3:17 all work."
 msgstr "Scrivilo come lo mostra il gioco: 1.250, 1,5 o 3:17 vanno tutti bene."
 
-#: src/gui/find.rs:521
+#: src/gui/find.rs:524
 msgid "So far"
 msgstr "Finora"
 
-#: src/gui/find.rs:525
+#: src/gui/find.rs:528
 msgid "Advanced"
 msgstr "Avanzate"
 
-#: src/gui/find.rs:526
+#: src/gui/find.rs:529
 msgid "Value types, the game's learned digits and the places of earlier finds"
 msgstr ""
 "Tipi di valore, le cifre imparate del gioco e le posizioni dei ritrovamenti "
 "precedenti"
 
-#: src/gui/find.rs:552
+#: src/gui/find.rs:555
 msgid "Value types new searches look for:"
 msgstr "Tipi di valore che cercano le nuove ricerche:"
 
-#: src/gui/find.rs:558
+#: src/gui/find.rs:561
 msgid "Learned digits:"
 msgstr "Cifre imparate:"
 
-#: src/gui/find.rs:564
+#: src/gui/find.rs:567
 msgid "Forget Them"
 msgstr "Dimenticale"
 
-#: src/gui/find.rs:565
+#: src/gui/find.rs:568
 msgid "Search everywhere instead, until the next value found"
 msgstr "Cerca invece ovunque, fino al prossimo valore trovato"
 
-#: src/gui/find.rs:585
+#: src/gui/find.rs:588
 msgid "Details"
 msgstr "Dettagli"
 
-#: src/gui/find.rs:586
+#: src/gui/find.rs:589
 msgid "Everything Ferret did, step by step, as a bug report sends it"
 msgstr ""
 "Tutto ciò che Ferret ha fatto, passo per passo, come lo invia una "
 "segnalazione di bug"
 
-#: src/gui/find.rs:609
+#: src/gui/find.rs:612
 msgid "Already saved for this game:"
 msgstr "Già salvato per questo gioco:"
 
-#: src/gui/find.rs:631
+#: src/gui/find.rs:634
 msgid "A number on screen"
 msgstr "Un numero sullo schermo"
 
-#: src/gui/find.rs:632
+#: src/gui/find.rs:635
 msgid ""
 "Gold, ammo, health as a number. You click it in a picture of the game and "
 "Ferret reads it for you."
@@ -1826,15 +1823,15 @@ msgstr ""
 "Oro, munizioni, vita come numero. Ci fai clic in un'immagine del gioco e "
 "Ferret lo legge per te."
 
-#: src/gui/find.rs:633
+#: src/gui/find.rs:636
 msgid "Most games: start here"
 msgstr "La maggior parte dei giochi: inizia qui"
 
-#: src/gui/find.rs:638
+#: src/gui/find.rs:641
 msgid "A number I'll type"
 msgstr "Un numero che scriverò"
 
-#: src/gui/find.rs:639
+#: src/gui/find.rs:642
 msgid ""
 "You know the number but Ferret can't read it: a fancy font, a tiny counter, "
 "a number on another screen."
@@ -1842,30 +1839,30 @@ msgstr ""
 "Conosci il numero ma Ferret non riesce a leggerlo: un carattere elaborato, "
 "un contatore minuscolo, un numero su un'altra schermata."
 
-#: src/gui/find.rs:640
+#: src/gui/find.rs:643
 msgid "No picture needed"
 msgstr "Non serve l'immagine"
 
-#: src/gui/find.rs:645
+#: src/gui/find.rs:648
 msgid "Something with no number"
 msgstr "Qualcosa senza numero"
 
-#: src/gui/find.rs:646
+#: src/gui/find.rs:649
 msgid ""
 "A health bar, a row of hearts, a nitrous tank, a timer behind a ring, hunger."
 msgstr ""
 "Una barra della vita, una fila di cuori, un serbatoio di nitro, un timer "
 "dietro un anello, la fame."
 
-#: src/gui/find.rs:647
+#: src/gui/find.rs:650
 msgid "Takes a few more steps"
 msgstr "Richiede qualche passo in più"
 
-#: src/gui/find.rs:655
+#: src/gui/find.rs:658
 msgid "Open Browse"
 msgstr "Apri Sfoglia"
 
-#: src/gui/find.rs:660
+#: src/gui/find.rs:663
 msgid ""
 "This game lists its numbers by name. Look in Browse first: finding a name in "
 "a list is often faster than any search."
@@ -1873,11 +1870,11 @@ msgstr ""
 "Questo gioco elenca i suoi numeri per nome. Guarda prima in Sfoglia: trovare "
 "un nome in un elenco è spesso più veloce di qualsiasi ricerca."
 
-#: src/gui/find.rs:679
+#: src/gui/find.rs:682
 msgid "A bar or a row of icons I can see"
 msgstr "Una barra o una fila di icone che vedo"
 
-#: src/gui/find.rs:680
+#: src/gui/find.rs:683
 msgid ""
 "Health bar, stamina, hearts, shields. You draw a box around it in a picture "
 "of the game, and Ferret watches how full it is."
@@ -1885,11 +1882,11 @@ msgstr ""
 "Barra della vita, resistenza, cuori, scudi. Disegni un riquadro attorno in "
 "un'immagine del gioco e Ferret osserva quanto è piena."
 
-#: src/gui/find.rs:686
+#: src/gui/find.rs:689
 msgid "It changes on its own for a while"
 msgstr "Cambia da solo per un po'"
 
-#: src/gui/find.rs:687
+#: src/gui/find.rs:690
 msgid ""
 "A timer behind a ring, a power running out, hunger. You tell Ferret when "
 "it's moving and when it's still."
@@ -1897,11 +1894,11 @@ msgstr ""
 "Un timer dietro un anello, un potere che si esaurisce, la fame. Dici a "
 "Ferret quando si muove e quando è fermo."
 
-#: src/gui/find.rs:693
+#: src/gui/find.rs:696
 msgid "It changes only when I use it"
 msgstr "Cambia solo quando lo uso"
 
-#: src/gui/find.rs:694
+#: src/gui/find.rs:697
 msgid ""
 "Nitrous, a charge, something you spend. You use it, then say whether it went "
 "down, went up or stayed the same."
@@ -1909,11 +1906,11 @@ msgstr ""
 "Nitro, una carica, qualcosa che consumi. Lo usi, poi dici se è sceso, salito "
 "o rimasto uguale."
 
-#: src/gui/find.rs:698 src/gui/find.rs:1063
+#: src/gui/find.rs:701 src/gui/find.rs:1070
 msgid "Back"
 msgstr "Indietro"
 
-#: src/gui/find.rs:721
+#: src/gui/find.rs:724
 msgid ""
 "Ferret can't tell which of these is the value. Type a new value into one and "
 "press Try, then look at the game: if it shows that value, press Use This One."
@@ -1921,21 +1918,25 @@ msgstr ""
 "Ferret non sa quale di queste sia il valore. Digita un nuovo valore in una e "
 "premi Prova, poi guarda il gioco: se mostra quel valore, premi Usa questa."
 
-#: src/gui/find.rs:1015
+#: src/gui/find.rs:1018
+msgid "Ready."
+msgstr "Pronto."
+
+#: src/gui/find.rs:1022
 msgid "What do you want to find?"
 msgstr "Che cosa vuoi trovare?"
 
-#: src/gui/find.rs:1015
+#: src/gui/find.rs:1022
 msgid "Pick what fits the value in your game. Start Over brings you back here."
 msgstr ""
 "Scegli ciò che corrisponde al valore nel tuo gioco. Ricomincia ti riporta "
 "qui."
 
-#: src/gui/find.rs:1028
+#: src/gui/find.rs:1035
 msgid "What is it like?"
 msgstr "Com'è?"
 
-#: src/gui/find.rs:1028
+#: src/gui/find.rs:1035
 msgid ""
 "This is the last question. After it you only see the buttons for the way you "
 "picked."
@@ -1943,11 +1944,11 @@ msgstr ""
 "Questa è l'ultima domanda. Dopo vedrai solo i pulsanti del modo che hai "
 "scelto."
 
-#: src/gui/find.rs:1039
+#: src/gui/find.rs:1046
 msgid "Type the number the game shows now"
 msgstr "Scrivi il numero che il gioco mostra adesso"
 
-#: src/gui/find.rs:1040
+#: src/gui/find.rs:1047
 msgid ""
 "Then change it in the game and type the new number. Two or three times is "
 "usually enough."
@@ -1955,11 +1956,11 @@ msgstr ""
 "Poi cambialo nel gioco e scrivi il nuovo numero. Di solito bastano due o tre "
 "volte."
 
-#: src/gui/find.rs:1111 src/gui/find.rs:1367
+#: src/gui/find.rs:1126 src/gui/find.rs:1382
 msgid "Click the number in the picture"
 msgstr "Fai clic sul numero nell'immagine"
 
-#: src/gui/find.rs:1112 src/gui/find.rs:1368
+#: src/gui/find.rs:1127 src/gui/find.rs:1383
 msgid ""
 "No box around it? Drag a rectangle over it yourself. Ferret reads it, then "
 "asks you to change it in the game."
@@ -1967,30 +1968,30 @@ msgstr ""
 "Nessun riquadro attorno? Trascina tu un rettangolo sopra. Ferret lo legge, "
 "poi ti chiede di cambiarlo nel gioco."
 
-#: src/gui/find.rs:1204
+#: src/gui/find.rs:1219
 msgid "no number"
 msgstr "nessun numero"
 
-#: src/gui/find.rs:1204
+#: src/gui/find.rs:1219
 #, rust-format
 msgid "reads {n}"
 msgstr "legge {n}"
 
-#: src/gui/find.rs:1314
+#: src/gui/find.rs:1329
 #, rust-format
 msgid "{before} → {n} place matches"
 msgid_plural "{before} → {n} places match"
 msgstr[0] "{before} → {n} posizione corrisponde"
 msgstr[1] "{before} → {n} posizioni corrispondono"
 
-#: src/gui/find.rs:1320
+#: src/gui/find.rs:1335
 #, rust-format
 msgid "Still {n} place matches"
 msgid_plural "Still {n} places match"
 msgstr[0] "Ancora {n} posizione corrisponde"
 msgstr[1] "Ancora {n} posizioni corrispondono"
 
-#: src/gui/find.rs:1321 src/gui/find.rs:1849 src/gui/find.rs:1850
+#: src/gui/find.rs:1336 src/gui/find.rs:1864 src/gui/find.rs:1865
 #: src/gui/guide.rs:139
 #, rust-format
 msgid "{n} place matches"
@@ -1998,19 +1999,19 @@ msgid_plural "{n} places match"
 msgstr[0] "{n} posizione corrisponde"
 msgstr[1] "{n} posizioni corrispondono"
 
-#: src/gui/find.rs:1344
+#: src/gui/find.rs:1359
 msgid "The first time, your desktop asks which window to share."
 msgstr "La prima volta il tuo desktop chiede quale finestra condividere."
 
-#: src/gui/find.rs:1346
+#: src/gui/find.rs:1361
 msgid "Capturing the game window…"
 msgstr "Cattura della finestra del gioco…"
 
-#: src/gui/find.rs:1363
+#: src/gui/find.rs:1378
 msgid "Drag a box around the bar or the icons"
 msgstr "Trascina un riquadro attorno alla barra o alle icone"
 
-#: src/gui/find.rs:1364
+#: src/gui/find.rs:1379
 msgid ""
 "In the picture of your game below. Ferret watches how full the bar is, or "
 "how many icons are full."
@@ -2018,28 +2019,28 @@ msgstr ""
 "Nell'immagine del tuo gioco qui sotto. Ferret osserva quanto è piena la "
 "barra o quante icone sono piene."
 
-#: src/gui/find.rs:1374
+#: src/gui/find.rs:1389
 msgid "Could not capture the game window"
 msgstr "Impossibile catturare la finestra del gioco"
 
-#: src/gui/find.rs:1387
+#: src/gui/find.rs:1402
 msgid "Reading the number…"
 msgstr "Lettura del numero…"
 
-#: src/gui/find.rs:1424
+#: src/gui/find.rs:1439
 #, rust-format
 msgid "Reads {n}?"
 msgstr "Legge {n}?"
 
-#: src/gui/find.rs:1424
+#: src/gui/find.rs:1439
 msgid "Answer the question first."
 msgstr "Rispondi prima alla domanda."
 
-#: src/gui/find.rs:1433
+#: src/gui/find.rs:1448
 msgid "Those are icons: click Start when you're ready"
 msgstr "Sono icone: fai clic su Avvia quando sei pronto"
 
-#: src/gui/find.rs:1434
+#: src/gui/find.rs:1449
 msgid ""
 "Ferret counts the full ones (halves too). Leave them alone until this turns "
 "green, then play until the count goes down or up a couple of times."
@@ -2047,11 +2048,11 @@ msgstr ""
 "Ferret conta quelle piene (anche le metà). Non toccarle finché questo non "
 "diventa verde, poi gioca finché il conteggio scende o sale un paio di volte."
 
-#: src/gui/find.rs:1437
+#: src/gui/find.rs:1452
 msgid "That's a bar: click Start when you're ready"
 msgstr "È una barra: fai clic su Avvia quando sei pronto"
 
-#: src/gui/find.rs:1438
+#: src/gui/find.rs:1453
 msgid ""
 "Ferret goes by how full it is. Leave it alone until this turns green, then "
 "play until it goes down or up a couple of times."
@@ -2059,16 +2060,16 @@ msgstr ""
 "Ferret si basa su quanto è piena. Non toccarla finché questo non diventa "
 "verde, poi gioca finché scende o sale un paio di volte."
 
-#: src/gui/find.rs:1447 src/gui/find.rs:1454
+#: src/gui/find.rs:1462 src/gui/find.rs:1469
 msgid "Can't read a number there"
 msgstr "Non si legge un numero lì"
 
-#: src/gui/find.rs:1448
+#: src/gui/find.rs:1463
 #, rust-format
 msgid "Can't measure it as a bar either: {why}"
 msgstr "Non si riesce nemmeno a misurarla come barra: {why}"
 
-#: src/gui/find.rs:1455
+#: src/gui/find.rs:1470
 msgid ""
 "Type the number the game shows below; Ferret learns the game's digits from "
 "it. Or try a tighter box."
@@ -2076,16 +2077,16 @@ msgstr ""
 "Digita qui sotto il numero che mostra il gioco; Ferret impara così le cifre "
 "del gioco. Oppure prova un riquadro più stretto."
 
-#: src/gui/find.rs:1460
+#: src/gui/find.rs:1475
 msgid "Can't read it"
 msgstr "Non si legge"
 
-#: src/gui/find.rs:1470
+#: src/gui/find.rs:1485
 #, rust-format
 msgid "Reads {n}: click Start when you're ready"
 msgstr "Legge {n}: fai clic su Avvia quando sei pronto"
 
-#: src/gui/find.rs:1471
+#: src/gui/find.rs:1486
 msgid ""
 "Leave the number alone until this turns green. Then play until it changes a "
 "couple of times."
@@ -2093,11 +2094,11 @@ msgstr ""
 "Non toccare il numero finché questo non diventa verde. Poi gioca finché "
 "cambia un paio di volte."
 
-#: src/gui/find.rs:1480
+#: src/gui/find.rs:1495
 msgid "Is This the Number?"
 msgstr "È questo il numero?"
 
-#: src/gui/find.rs:1481
+#: src/gui/find.rs:1496
 msgid ""
 "Compare the picture of your box with what Ferret read. Ferret learns how the "
 "game draws its digits from your answer."
@@ -2105,28 +2106,28 @@ msgstr ""
 "Confronta l'immagine del tuo riquadro con ciò che ha letto Ferret. Dalla tua "
 "risposta Ferret impara come il gioco disegna le sue cifre."
 
-#: src/gui/find.rs:1499
+#: src/gui/find.rs:1514
 msgid "Your box in the game"
 msgstr "Il tuo riquadro nel gioco"
 
-#: src/gui/find.rs:1500
+#: src/gui/find.rs:1515
 msgid "Ferret reads"
 msgstr "Ferret legge"
 
-#: src/gui/find.rs:1502
+#: src/gui/find.rs:1517
 msgid "No, I'll Type It"
 msgstr "No, lo digito io"
 
-#: src/gui/find.rs:1502 src/gui/values.rs:318
+#: src/gui/find.rs:1517 src/gui/values.rs:318
 #, rust-format
 msgid "Yes, It Shows {n}"
 msgstr "Sì, mostra {n}"
 
-#: src/gui/find.rs:1532 src/gui/find.rs:1880
+#: src/gui/find.rs:1547 src/gui/find.rs:1895
 msgid "Type the number the game shows"
 msgstr "Digita il numero che mostra il gioco"
 
-#: src/gui/find.rs:1533
+#: src/gui/find.rs:1548
 msgid ""
 "Below the picture; Ferret learns the game's digits from it. Or try a tighter "
 "box."
@@ -2134,11 +2135,11 @@ msgstr ""
 "Sotto l'immagine; Ferret impara così le cifre del gioco. Oppure prova un "
 "riquadro più stretto."
 
-#: src/gui/find.rs:1543
+#: src/gui/find.rs:1558
 msgid "Keep the Matches?"
 msgstr "Tenere le corrispondenze?"
 
-#: src/gui/find.rs:1545
+#: src/gui/find.rs:1560
 #, rust-format
 msgid ""
 "You picked a different number while {n} place still matches the last one. "
@@ -2157,17 +2158,17 @@ msgstr[1] ""
 "precedente. Tienile se questo numero mostra lo stesso valore (per esempio un "
 "totale e una pila); ricomincia se è un altro valore."
 
-#: src/gui/find.rs:1553
+#: src/gui/find.rs:1568
 msgid "Keep the Match"
 msgid_plural "Keep the Matches"
 msgstr[0] "Tieni la corrispondenza"
 msgstr[1] "Tieni le corrispondenze"
 
-#: src/gui/find.rs:1603
+#: src/gui/find.rs:1618
 msgid "Reading the number on screen…"
 msgstr "Lettura del numero sullo schermo…"
 
-#: src/gui/find.rs:1604 src/gui/find.rs:1840 src/gui/guide.rs:390
+#: src/gui/find.rs:1619 src/gui/find.rs:1855 src/gui/guide.rs:390
 msgid ""
 "Don't change the number in the game yet. This turns green when it's your "
 "turn."
@@ -2175,19 +2176,19 @@ msgstr ""
 "Non cambiare ancora il numero nel gioco. Questo diventa verde quando tocca a "
 "te."
 
-#: src/gui/find.rs:1633
+#: src/gui/find.rs:1648
 #, rust-format
 msgid "{count}: Ferret can't tell which one it is"
 msgstr "{count}: Ferret non sa quale sia"
 
-#: src/gui/find.rs:1634 src/gui/find.rs:2668
+#: src/gui/find.rs:1649 src/gui/find.rs:2681
 msgid ""
 "Try them one by one, or Keep Going: let the number change in the game again."
 msgstr ""
 "Provale una per una, oppure continua: lascia che il numero cambi di nuovo "
 "nel gioco."
 
-#: src/gui/find.rs:1635
+#: src/gui/find.rs:1650
 msgid ""
 "Switch to Ferret to try them, or press Start there and let the number change "
 "again."
@@ -2195,24 +2196,24 @@ msgstr ""
 "Passa a Ferret per provarle, oppure premi Avvia lì e lascia che il numero "
 "cambi di nuovo."
 
-#: src/gui/find.rs:1643
+#: src/gui/find.rs:1658
 msgid "Click Start to go on, and let the number change a few more times."
 msgstr ""
 "Fai clic su Avvia per continuare, e lascia che il numero cambi ancora "
 "qualche volta."
 
-#: src/gui/find.rs:1644
+#: src/gui/find.rs:1659
 msgid ""
 "Press Start in Ferret to go on, and let the number change a few more times."
 msgstr ""
 "Premi Avvia in Ferret per continuare, e lascia che il numero cambi ancora "
 "qualche volta."
 
-#: src/gui/find.rs:1662
+#: src/gui/find.rs:1677
 msgid "One place left, but Ferret isn't sure"
 msgstr "Resta una posizione, ma Ferret non è sicuro"
 
-#: src/gui/find.rs:1663
+#: src/gui/find.rs:1678
 #, rust-format
 msgid ""
 "{why} Try it: Ferret writes a number there and asks whether the game shows "
@@ -2220,17 +2221,17 @@ msgid ""
 msgstr ""
 "{why} Provala: Ferret ci scrive un numero e chiede se il gioco lo mostra."
 
-#: src/gui/find.rs:1664
+#: src/gui/find.rs:1679
 #, rust-format
 msgid "{why} Switch to Ferret to try it."
 msgstr "{why} Passa a Ferret per provarla."
 
-#: src/gui/find.rs:1683
+#: src/gui/find.rs:1698
 #, rust-format
 msgid "It's {name}, saved already"
 msgstr "È {name}, già salvato"
 
-#: src/gui/find.rs:1685
+#: src/gui/find.rs:1700
 #, rust-format
 msgid ""
 "The place Ferret found is the value you saved as {name}: set it or keep it "
@@ -2241,12 +2242,12 @@ msgstr ""
 "impostalo o mantienilo in un intervallo nella scheda Valori. Salvalo di "
 "nuovo solo se Ferret l'ha perso dopo un riavvio."
 
-#: src/gui/find.rs:1688
+#: src/gui/find.rs:1703
 #, rust-format
 msgid "It's {name}, which you saved already."
 msgstr "È {name}, che hai già salvato."
 
-#: src/gui/find.rs:1699
+#: src/gui/find.rs:1714
 msgid ""
 "Ferret changed every place that follows it, and the game changed each one "
 "back at once. It probably works this number out from other things (like a "
@@ -2260,29 +2261,29 @@ msgstr ""
 "che il gioco conserva, come una quantità immagazzinata. Se questo numero è "
 "al massimo, usane un po' e prova queste posizioni."
 
-#: src/gui/find.rs:1707
+#: src/gui/find.rs:1722
 msgid "The game puts this number back"
 msgstr "Il gioco rimette questo numero"
 
-#: src/gui/find.rs:1709
+#: src/gui/find.rs:1724
 msgid "Changing this number probably won't last. Switch to Ferret to see why."
 msgstr ""
 "Cambiare questo numero probabilmente non durerà. Passa a Ferret per vedere "
 "perché."
 
-#: src/gui/find.rs:1722
+#: src/gui/find.rs:1737
 msgid "The search stopped"
 msgstr "La ricerca si è fermata"
 
-#: src/gui/find.rs:1748 src/gui/guide.rs:621
+#: src/gui/find.rs:1763 src/gui/guide.rs:621
 msgid "Stop Waiting"
 msgstr "Smetti di aspettare"
 
-#: src/gui/find.rs:1764
+#: src/gui/find.rs:1779
 msgid "The box keeps changing"
 msgstr "Il riquadro continua a cambiare"
 
-#: src/gui/find.rs:1765 src/gui/find.rs:1766
+#: src/gui/find.rs:1780 src/gui/find.rs:1781
 msgid ""
 "It may take in something that moves or blinks. Pick the number again with a "
 "box around its digits only."
@@ -2290,15 +2291,15 @@ msgstr ""
 "Forse include qualcosa che si muove o lampeggia. Scegli di nuovo il numero "
 "con un riquadro solo attorno alle sue cifre."
 
-#: src/gui/find.rs:1777
+#: src/gui/find.rs:1792
 msgid "Ferret hit a bug"
 msgstr "Ferret ha trovato un bug"
 
-#: src/gui/find.rs:1781 src/gui/find.rs:1797
+#: src/gui/find.rs:1796 src/gui/find.rs:1812
 msgid "Found it!"
 msgstr "Trovato!"
 
-#: src/gui/find.rs:1798
+#: src/gui/find.rs:1813
 #, rust-format
 msgid ""
 "It's at {place}. Give it a name and save it, so Ferret finds it again next "
@@ -2307,44 +2308,44 @@ msgstr ""
 "È a {place}. Dagli un nome e salvalo, così Ferret lo ritrova la prossima "
 "volta."
 
-#: src/gui/find.rs:1799
+#: src/gui/find.rs:1814
 msgid "Switch to Ferret to give it a name and keep it."
 msgstr "Passa a Ferret per dargli un nome e tenerlo."
 
-#: src/gui/find.rs:1817
+#: src/gui/find.rs:1832
 msgid "Type the number as the game shows it"
 msgstr "Digita il numero come lo mostra il gioco"
 
-#: src/gui/find.rs:1817
+#: src/gui/find.rs:1832
 msgid "For example 1250, 1.5 or 3:17."
 msgstr "Per esempio 1250, 1.5 o 3:17."
 
-#: src/gui/find.rs:1839
+#: src/gui/find.rs:1854
 #, rust-format
 msgid "Looking for {n}…"
 msgstr "Ricerca di {n}…"
 
-#: src/gui/find.rs:1848
+#: src/gui/find.rs:1863
 msgid "found it"
 msgstr "trovato"
 
-#: src/gui/find.rs:1859
+#: src/gui/find.rs:1874
 msgid "Change the number in the game, then type the new one."
 msgstr "Cambia il numero nel gioco, poi digita quello nuovo."
 
-#: src/gui/find.rs:1871
+#: src/gui/find.rs:1886
 msgid "Scanning again with the number on screen…"
 msgstr "Nuova ricerca con il numero sullo schermo…"
 
-#: src/gui/find.rs:1880
+#: src/gui/find.rs:1895
 msgid "No number is picked in the picture, so Ferret can't read it."
 msgstr "Nessun numero è scelto nell'immagine, quindi Ferret non può leggerlo."
 
-#: src/gui/find.rs:1894
+#: src/gui/find.rs:1909
 msgid "Scanning again…"
 msgstr "Nuova ricerca…"
 
-#: src/gui/find.rs:1895
+#: src/gui/find.rs:1910
 msgid ""
 "Ferret keeps the places that hold the number on screen now. Don't change it "
 "in the game yet."
@@ -2352,7 +2353,7 @@ msgstr ""
 "Ferret tiene le posizioni che contengono il numero sullo schermo ora. Non "
 "cambiarlo ancora nel gioco."
 
-#: src/gui/find.rs:1902
+#: src/gui/find.rs:1917
 msgid ""
 "Press Scan Again whenever the number stays the same, or Start to follow its "
 "changes."
@@ -2360,23 +2361,23 @@ msgstr ""
 "Premi Cerca di nuovo ogni volta che il numero resta uguale, o Avvia per "
 "seguirne i cambiamenti."
 
-#: src/gui/find.rs:1967 src/gui/guide.rs:405
+#: src/gui/find.rs:1982 src/gui/guide.rs:405
 msgid "Copying the game's memory"
 msgstr "Copia della memoria del gioco"
 
-#: src/gui/find.rs:1967
+#: src/gui/find.rs:1982
 msgid "A few seconds."
 msgstr "Qualche secondo."
 
-#: src/gui/find.rs:1978
+#: src/gui/find.rs:1993
 msgid "Ferret has a copy of the game's memory to compare with."
 msgstr "Ferret ha una copia della memoria del gioco con cui confrontare."
 
-#: src/gui/find.rs:1984
+#: src/gui/find.rs:1999
 msgid "How does it change?"
 msgstr "Come cambia?"
 
-#: src/gui/find.rs:1986
+#: src/gui/find.rs:2001
 msgid ""
 "On its own for a while, like a ring counting or a bar filling? Or only when "
 "you use it, like nitrous or a charge? Ferret looks for it differently."
@@ -2385,11 +2386,11 @@ msgstr ""
 "Oppure solo quando lo usi, come il nitro o una carica? Ferret lo cerca in "
 "modo diverso."
 
-#: src/gui/find.rs:2047
+#: src/gui/find.rs:2062
 msgid "Is it moving now?"
 msgstr "Si muove adesso?"
 
-#: src/gui/find.rs:2049
+#: src/gui/find.rs:2064
 msgid ""
 "Press It's Moving while it changes on its own (a ring counting, a bar "
 "filling or draining), and It's Still while it doesn't. Ferret reads the game "
@@ -2401,11 +2402,11 @@ msgstr ""
 "secondi. Le scorciatoie funzionano dentro il gioco (il pulsante della "
 "tastiera in alto le elenca)."
 
-#: src/gui/find.rs:2055
+#: src/gui/find.rs:2070
 msgid "Use it, then say what it did"
 msgstr "Usalo, poi di' che cosa ha fatto"
 
-#: src/gui/find.rs:2057
+#: src/gui/find.rs:2072
 msgid ""
 "Use it in the game, then press Went Down or Went Up. Press Same while it "
 "hasn't changed: that rules out more too. The hotkeys work from inside the "
@@ -2415,35 +2416,35 @@ msgstr ""
 "cambiato: anche questo ne esclude altri. Le scorciatoie funzionano da dentro "
 "il gioco (il pulsante della tastiera in alto le elenca)."
 
-#: src/gui/find.rs:2077
+#: src/gui/find.rs:2092
 msgid "Looking for what went down"
 msgstr "Cerco ciò che è sceso"
 
-#: src/gui/find.rs:2078
+#: src/gui/find.rs:2093
 msgid "Looking for what went up"
 msgstr "Cerco ciò che è salito"
 
-#: src/gui/find.rs:2079
+#: src/gui/find.rs:2094
 msgid "Looking for what stayed the same"
 msgstr "Cerco ciò che è rimasto uguale"
 
-#: src/gui/find.rs:2080
+#: src/gui/find.rs:2095
 msgid "Looking for what changed"
 msgstr "Cerco ciò che è cambiato"
 
-#: src/gui/find.rs:2082
+#: src/gui/find.rs:2097
 msgid "A moment."
 msgstr "Un momento."
 
-#: src/gui/find.rs:2102
+#: src/gui/find.rs:2117
 msgid "Nothing to rule out yet"
 msgstr "Ancora niente da escludere"
 
-#: src/gui/find.rs:2103
+#: src/gui/find.rs:2118
 msgid "Use it in the game first, then press Went Down or Went Up."
 msgstr "Prima usalo nel gioco, poi premi È sceso o È salito."
 
-#: src/gui/find.rs:2113
+#: src/gui/find.rs:2128
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on: change it in the game and say what it did."
@@ -2451,14 +2452,14 @@ msgstr ""
 "Provalo: Ferret ci scrive un numero e vedi se il gioco cambia. Oppure "
 "continua: cambialo nel gioco e di' che cosa ha fatto."
 
-#: src/gui/find.rs:2114
+#: src/gui/find.rs:2129
 msgid ""
 "Try them one by one, or go on: change it in the game and say what it did."
 msgstr ""
 "Provali uno per uno, oppure continua: cambialo nel gioco e di' che cosa ha "
 "fatto."
 
-#: src/gui/find.rs:2115
+#: src/gui/find.rs:2130
 msgid ""
 "Go on: change it in the game, then press Went Down or Went Up. Press Same "
 "while it hasn't changed: that rules out more too."
@@ -2466,23 +2467,21 @@ msgstr ""
 "Continua: cambialo nel gioco, poi premi È sceso o È salito. Premi Uguale "
 "finché non è cambiato: anche questo ne esclude altri."
 
-#: src/gui/find.rs:2124 src/gui/find.rs:2189
-msgid "Click No Number? in Ferret's Find Value tab first."
-msgstr "Fai prima clic su Nessun numero? nella scheda Trova valore di Ferret."
+#: src/gui/find.rs:2139 src/gui/find.rs:2204
+msgid "Choose Something with no number in Ferret's Find Value tab first."
+msgstr "Scegli prima Qualcosa senza numero nella scheda Trova valore di Ferret."
 
-#: src/gui/find.rs:2127
+#: src/gui/find.rs:2142
 msgid ""
-"This search goes by It's Moving and It's Still. Click No Number? again to "
+"This search goes by It's Moving and It's Still. Start Over in Ferret to "
 "search the other way."
-msgstr ""
-"Questa ricerca va con Si muove ed È fermo. Fai di nuovo clic su Nessun "
-"numero? per cercare nell'altro modo."
+msgstr "Questa ricerca va con Si muove ed È fermo. Fai clic su Ricomincia in Ferret per cercare nell'altro modo."
 
-#: src/gui/find.rs:2130 src/gui/find.rs:2195
+#: src/gui/find.rs:2145 src/gui/find.rs:2210
 msgid "Ferret is still busy with the last one. Try again in a moment."
 msgstr "Ferret è ancora occupato col passo precedente. Riprova tra un attimo."
 
-#: src/gui/find.rs:2178
+#: src/gui/find.rs:2193
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on with It's Moving and It's Still."
@@ -2490,11 +2489,11 @@ msgstr ""
 "Provalo: Ferret ci scrive un numero e tu vedi se il gioco cambia. Oppure "
 "continua con Si muove ed È fermo."
 
-#: src/gui/find.rs:2179
+#: src/gui/find.rs:2194
 msgid "Try them one by one, or go on with It's Moving and It's Still."
 msgstr "Provali uno per uno, oppure continua con Si muove ed È fermo."
 
-#: src/gui/find.rs:2180
+#: src/gui/find.rs:2195
 msgid ""
 "Go on with It's Moving and It's Still: every time it starts or stops rules "
 "out more."
@@ -2502,32 +2501,30 @@ msgstr ""
 "Continua con Si muove ed È fermo: ogni volta che parte o si ferma ne esclude "
 "altri."
 
-#: src/gui/find.rs:2192
+#: src/gui/find.rs:2207
 msgid ""
-"This search goes by Went Down, Went Up and Same. Click No Number? again to "
+"This search goes by Went Down, Went Up and Same. Start Over in Ferret to "
 "search the other way."
-msgstr ""
-"Questa ricerca va con È sceso, È salito e Uguale. Fai di nuovo clic su "
-"Nessun numero? per cercare nell'altro modo."
+msgstr "Questa ricerca va con È sceso, È salito e Uguale. Fai clic su Ricomincia in Ferret per cercare nell'altro modo."
 
-#: src/gui/find.rs:2213
+#: src/gui/find.rs:2228
 #, rust-format
 msgid "{d} isn't learned yet"
 msgstr "Il {d} non è ancora imparato"
 
-#: src/gui/find.rs:2221
+#: src/gui/find.rs:2236
 #, rust-format
 msgid "{n} learned shape of {d}"
 msgid_plural "{n} learned shapes of {d}"
 msgstr[0] "{n} forma imparata del {d}"
 msgstr[1] "{n} forme imparate del {d}"
 
-#: src/gui/find.rs:2222
+#: src/gui/find.rs:2237
 #, rust-format
 msgid "Forget {d}"
 msgstr "Dimentica il {d}"
 
-#: src/gui/find.rs:2232
+#: src/gui/find.rs:2247
 #, rust-format
 msgid ""
 "{n} learned shape of {d}.\n"
@@ -2546,7 +2543,7 @@ msgstr[1] ""
 "Dimenticale se leggono male i numeri,\n"
 "poi digita un numero con un {d} per impararlo di nuovo."
 
-#: src/gui/find.rs:2251
+#: src/gui/find.rs:2266
 msgid ""
 "None yet: the general reader reads the numbers. Confirming or typing the "
 "number the game shows teaches Ferret its digits."
@@ -2554,11 +2551,11 @@ msgstr ""
 "Ancora nessuna: il lettore generico legge i numeri. Confermare o digitare il "
 "numero che mostra il gioco insegna a Ferret le sue cifre."
 
-#: src/gui/find.rs:2252
+#: src/gui/find.rs:2267
 msgid "All ten: Ferret reads the game's numbers with these first."
 msgstr "Tutte e dieci: Ferret legge prima i numeri del gioco con queste."
 
-#: src/gui/find.rs:2254
+#: src/gui/find.rs:2269
 #, rust-format
 msgid ""
 "Missing {digits}: the general reader fills in. Type a number that has it "
@@ -2573,19 +2570,19 @@ msgstr[1] ""
 "Mancano {digits}: il lettore generico li sostituisce. Digita un numero che "
 "li contenga una volta."
 
-#: src/gui/find.rs:2265
+#: src/gui/find.rs:2280
 msgid "Stopping…"
 msgstr "Arresto…"
 
-#: src/gui/find.rs:2265
+#: src/gui/find.rs:2280
 msgid "Ferret puts back any test values it wrote first."
 msgstr "Ferret rimette prima i valori di prova che ha scritto."
 
-#: src/gui/find.rs:2278
+#: src/gui/find.rs:2293
 msgid "Pick the number in Ferret's Find Value tab first."
 msgstr "Scegli prima il numero nella scheda Trova valore di Ferret."
 
-#: src/gui/find.rs:2286
+#: src/gui/find.rs:2301
 msgid ""
 "Scan Again works once a search has places to check and a number is picked or "
 "typed."
@@ -2593,13 +2590,13 @@ msgstr ""
 "Cerca di nuovo funziona quando una ricerca ha posizioni da controllare e c'è "
 "un numero scelto o digitato."
 
-#: src/gui/find.rs:2342
+#: src/gui/find.rs:2357
 msgid "No matches yet. Click Start, or type the number the game shows."
 msgstr ""
 "Ancora nessuna corrispondenza. Fai clic su Avvia, oppure digita il numero "
 "che mostra il gioco."
 
-#: src/gui/find.rs:2344
+#: src/gui/find.rs:2359
 #, rust-format
 msgid "{n} place matches. Click Start, or type the number the game shows."
 msgid_plural ""
@@ -2611,61 +2608,57 @@ msgstr[1] ""
 "{n} posizioni corrispondono. Fai clic su Avvia, oppure digita il numero che "
 "mostra il gioco."
 
-#: src/gui/find.rs:2351
+#: src/gui/find.rs:2366
 #, rust-format
 msgid "Redid {step}"
 msgstr "Ripetuto: {step}"
 
-#: src/gui/find.rs:2352
+#: src/gui/find.rs:2367
 #, rust-format
 msgid "Undid {step}"
 msgstr "Annullato: {step}"
 
-#: src/gui/find.rs:2381
+#: src/gui/find.rs:2396
 msgid "Capturing the game's next window…"
 msgstr "Cattura della finestra successiva del gioco…"
 
-#: src/gui/find.rs:2382
+#: src/gui/find.rs:2397
 msgid "Pick the game window in your desktop's window picker…"
 msgstr ""
 "Scegli la finestra del gioco nel selettore di finestre del tuo desktop…"
 
-#: src/gui/find.rs:2399
+#: src/gui/find.rs:2414
 msgid "No box picked"
 msgstr "Nessun riquadro scelto"
 
-#: src/gui/find.rs:2399
+#: src/gui/find.rs:2414
 msgid "Type the number the game holds below, or click one in the picture."
 msgstr ""
 "Digita qui sotto il numero che contiene il gioco, oppure fai clic su uno "
 "nell'immagine."
 
-#: src/gui/find.rs:2426
-msgid "Ready."
-msgstr "Pronto."
-
-#: src/gui/find.rs:2472 src/gui/values.rs:483
+#: src/gui/find.rs:2485 src/gui/values.rs:483
 msgid "New value"
 msgstr "Nuovo valore"
 
-#: src/gui/find.rs:2473
+#: src/gui/find.rs:2486
 msgid "Try"
 msgstr "Prova"
 
-#: src/gui/find.rs:2474
+#: src/gui/find.rs:2487
 msgid "Use This One"
 msgstr "Usa questa"
 
-#: src/gui/find.rs:2495
+#: src/gui/find.rs:2508
 msgid "Not this one"
 msgstr "Non questa"
 
-#: src/gui/find.rs:2537
+#: src/gui/find.rs:2550
 #, rust-format
 msgid "Does the game show {v} now?"
 msgstr "Il gioco mostra {v} ora?"
 
-#: src/gui/find.rs:2539
+#: src/gui/find.rs:2552
 msgid ""
 "Look at it in the game. Some games only redraw a number when they change it "
 "themselves: if it still shows the old number, change it in the game once and "
@@ -2675,14 +2668,14 @@ msgstr ""
 "cambiano loro stessi: se mostra ancora il numero vecchio, cambialo una volta "
 "nel gioco e guarda di nuovo."
 
-#: src/gui/find.rs:2578
+#: src/gui/find.rs:2591
 #, rust-format
 msgid "The place didn't show it"
 msgid_plural "None of the {n} places showed it"
 msgstr[0] "La posizione non l'ha mostrato"
 msgstr[1] "Nessuna delle {n} posizioni l'ha mostrato"
 
-#: src/gui/find.rs:2582
+#: src/gui/find.rs:2595
 #, rust-format
 msgid ""
 "{n} place still matches. Some games only redraw a number when they change it "
@@ -2701,12 +2694,12 @@ msgstr[1] ""
 "quando lo cambiano loro stessi: provale di nuovo, oppure continua e lascia "
 "che il numero cambi di nuovo nel gioco."
 
-#: src/gui/find.rs:2598
+#: src/gui/find.rs:2611
 #, rust-format
 msgid "Place {i} of {n}: try a number there"
 msgstr "Posizione {i} di {n}: prova un numero lì"
 
-#: src/gui/find.rs:2602
+#: src/gui/find.rs:2615
 #, rust-format
 msgid ""
 "It holds {value} now ({what}). Ferret writes the number you try there and "
@@ -2715,16 +2708,16 @@ msgstr ""
 "Ora contiene {value} ({what}). Ferret ci scrive il numero che provi e chiede "
 "se il gioco lo mostra."
 
-#: src/gui/find.rs:2626
+#: src/gui/find.rs:2639
 msgid "Type the number to write there, for example 500."
 msgstr "Digita il numero da scrivere lì, per esempio 500."
 
-#: src/gui/find.rs:2632
+#: src/gui/find.rs:2645
 #, rust-format
 msgid "Trying {v} at place {i}"
 msgstr "Prova di {v} nella posizione {i}"
 
-#: src/gui/find.rs:2633
+#: src/gui/find.rs:2646
 msgid ""
 "Ferret checks that the game keeps it. If the game puts its own number back "
 "at once, that place isn't it."
@@ -2732,36 +2725,36 @@ msgstr ""
 "Ferret controlla che il gioco lo mantenga. Se il gioco rimette subito il suo "
 "numero, non è quella posizione."
 
-#: src/gui/find.rs:2647
+#: src/gui/find.rs:2660
 msgid "Taking it…"
 msgstr "Selezione…"
 
-#: src/gui/find.rs:2652
+#: src/gui/find.rs:2665
 msgid "Putting its old number back…"
 msgstr "Ripristino del vecchio numero…"
 
-#: src/gui/find.rs:2667
+#: src/gui/find.rs:2680
 #, rust-format
 msgid "{n} place left: Ferret can't tell which one it is"
 msgid_plural "{n} places left: Ferret can't tell which one it is"
 msgstr[0] "Resta {n} posizione: Ferret non sa quale sia"
 msgstr[1] "Restano {n} posizioni: Ferret non sa quale sia"
 
-#: src/gui/find.rs:2693 src/gui/guide.rs:450 src/gui/guide.rs:693
+#: src/gui/find.rs:2706 src/gui/guide.rs:450 src/gui/guide.rs:693
 #: src/gui/guide.rs:698
 msgid "Now change the number in the game"
 msgstr "Ora cambia il numero nel gioco"
 
-#: src/gui/find.rs:2693
+#: src/gui/find.rs:2706
 msgid "Then type the new number below."
 msgstr "Poi digita qui sotto il nuovo numero."
 
-#: src/gui/find.rs:2753
+#: src/gui/find.rs:2766
 #, rust-format
 msgid "Saving {name}"
 msgstr "Salvataggio di {name}"
 
-#: src/gui/find.rs:2754
+#: src/gui/find.rs:2767
 msgid ""
 "Ferret is working out how the game gets to it (about 10 seconds). Don't "
 "change it in the game yet."
@@ -2769,7 +2762,7 @@ msgstr ""
 "Ferret sta capendo come il gioco ci arriva (circa 10 secondi). Non cambiarlo "
 "ancora nel gioco."
 
-#: src/gui/find.rs:2760
+#: src/gui/find.rs:2773
 #, rust-format
 msgid ""
 "Saved {name} for this run. Java game: Ferret only shows it, and can't find "
@@ -2778,7 +2771,7 @@ msgstr ""
 "{name} salvato per questa esecuzione. Gioco Java: Ferret lo mostra soltanto "
 "e non può ancora ritrovarlo dopo un riavvio."
 
-#: src/gui/find.rs:2764
+#: src/gui/find.rs:2777
 #, rust-format
 msgid ""
 "Saved {name}. If it's wrong after restarting the game, find it again and "
@@ -2787,12 +2780,12 @@ msgstr ""
 "{name} salvato. Se dopo aver riavviato il gioco è sbagliato, trovalo di "
 "nuovo e salvalo come {name}."
 
-#: src/gui/find.rs:2776 src/gui/find.rs:2779
+#: src/gui/find.rs:2789 src/gui/find.rs:2792
 #, rust-format
 msgid "Saved {name}"
 msgstr "{name} salvato"
 
-#: src/gui/find.rs:2780
+#: src/gui/find.rs:2793
 msgid ""
 "It's in the Values tab: set it or keep it in a range there. Click another "
 "number here to find more."
@@ -2800,7 +2793,7 @@ msgstr ""
 "È nella scheda Valori: impostalo o mantienilo in un intervallo da lì. Fai "
 "clic su un altro numero qui per trovarne altri."
 
-#: src/gui/find.rs:2787
+#: src/gui/find.rs:2800
 #, rust-format
 msgid ""
 "New searches look first in places shaped like earlier finds ({places}). If "
@@ -2810,11 +2803,11 @@ msgstr ""
 "precedenti ({places}). Se continuano a finire sul tipo sbagliato di "
 "posizione, dimenticale."
 
-#: src/gui/find.rs:2794
+#: src/gui/find.rs:2807
 msgid "Forget Where Earlier Finds Were?"
 msgstr "Dimenticare dov'erano i ritrovamenti precedenti?"
 
-#: src/gui/find.rs:2795
+#: src/gui/find.rs:2808
 msgid ""
 "New searches then look everywhere. Ferret learns again from the next values "
 "it finds. Saved values aren't affected."
@@ -2822,53 +2815,53 @@ msgstr ""
 "Le nuove ricerche guarderanno allora ovunque. Ferret impara di nuovo dai "
 "prossimi valori che trova. I valori salvati non vengono toccati."
 
-#: src/gui/find.rs:2797
+#: src/gui/find.rs:2810
 msgid "Forget"
 msgstr "Dimentica"
 
-#: src/gui/find.rs:2816
+#: src/gui/find.rs:2829
 #, rust-format
 msgid "Your saved values are found again: {names}"
 msgstr "I tuoi valori salvati sono stati ritrovati: {names}"
 
-#: src/gui/find.rs:2822
+#: src/gui/find.rs:2835
 msgid "not found now"
 msgstr "non trovato ora"
 
-#: src/gui/find.rs:2824
+#: src/gui/find.rs:2837
 msgid "kept on"
 msgstr "mantenuto attivo"
 
-#: src/gui/find.rs:2824
+#: src/gui/find.rs:2837
 msgid "kept off"
 msgstr "mantenuto disattivato"
 
-#: src/gui/find.rs:2825
+#: src/gui/find.rs:2838
 #, rust-format
 msgid "kept at {n}"
 msgstr "mantenuto a {n}"
 
-#: src/gui/find.rs:2826
+#: src/gui/find.rs:2839
 #, rust-format
 msgid "kept between {min} and {max}"
 msgstr "mantenuto tra {min} e {max}"
 
-#: src/gui/find.rs:2827
+#: src/gui/find.rs:2840
 #, rust-format
 msgid "kept at least {n}"
 msgstr "mantenuto ad almeno {n}"
 
-#: src/gui/find.rs:2828
+#: src/gui/find.rs:2841
 #, rust-format
 msgid "kept at most {n}"
 msgstr "mantenuto al massimo a {n}"
 
-#: src/gui/find.rs:2877
+#: src/gui/find.rs:2890
 #, rust-format
 msgid "“{name}” is already saved (now {value}): saving replaces it."
 msgstr "«{name}» è già salvato (ora {value}): salvare lo sostituisce."
 
-#: src/gui/find.rs:2879
+#: src/gui/find.rs:2892
 #, rust-format
 msgid ""
 "“{name}” is already saved (now {value}): saving replaces it. Its limit stays "
@@ -2877,11 +2870,11 @@ msgstr ""
 "«{name}» è già salvato (ora {value}): salvare lo sostituisce. Il suo limite "
 "resta e vale per questo ({limit})."
 
-#: src/gui/find.rs:2890 src/gui/find.rs:2911 src/gui/find.rs:2913
+#: src/gui/find.rs:2903 src/gui/find.rs:2924 src/gui/find.rs:2926
 msgid "Not saved"
 msgstr "Non salvato"
 
-#: src/gui/find.rs:2909
+#: src/gui/find.rs:2922
 #, rust-format
 msgid "{why} The places it was picked from are listed again: try another one."
 msgstr ""
@@ -4613,6 +4606,10 @@ msgid "the update list's signature doesn't match Ferret's key"
 msgstr ""
 "la firma dell'elenco degli aggiornamenti non corrisponde alla chiave di "
 "Ferret"
+
+#~ msgid "Click No Number? in Ferret's Find Value tab first."
+#~ msgstr ""
+#~ "Fai prima clic su Nessun numero? nella scheda Trova valore di Ferret."
 
 #~ msgid "Click the number you want to change, or drag a box around it"
 #~ msgstr ""

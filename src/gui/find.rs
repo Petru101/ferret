@@ -140,6 +140,9 @@ pub struct FindView {
     /// (`apply_door`); everything at once, with nothing saying where to begin, was the old
     /// page (the user's call, with a mockup).
     door: Rc<Cell<u8>>,
+    /// Still the Same could run (a search has places to check). Its button shows only in the
+    /// picture door: the typing door has no box to read, the same number is typed again there.
+    again_on: Cell<bool>,
     /// The picture was opened for a bar or icons: what the card asks for.
     want_bar: Cell<bool>,
     /// The no-number way picked on the question page, applied once the copy is made.
@@ -802,6 +805,7 @@ impl FindView {
             motion_still: still.clone(),
             motion_moving: moving.clone(),
             door,
+            again_on: Cell::default(),
             want_bar: Cell::default(),
             pending_kind: Cell::default(),
             picture_only,
@@ -1064,6 +1068,14 @@ impl FindView {
         }
         self.guide.steps_for(door == 2);
         self.start_over.set_label(&tr!("Back"));
+        self.again.set_visible(self.again_on.get() && door != 2);
+    }
+
+    /// Whether a search has places Still the Same could check; the button only outside the
+    /// typing door.
+    fn show_again(&self, on: bool) {
+        self.again_on.set(on);
+        self.again.set_visible(on && self.door.get() != 2);
     }
 
     /// Whether Browse lists this game's numbers by name: the first page says so.
@@ -1598,7 +1610,7 @@ impl FindView {
         self.redo.set_visible(false);
         self.stop.set_label(&tr!("Stop"));
         self.stop.set_visible(true);
-        self.again.set_visible(true);
+        self.show_again(true);
         // Hands off at once: the core takes a moment to read the screen and start scanning, and
         // the player changed the number meanwhile when nothing said to wait yet.
         self.guide.wait(
@@ -1783,7 +1795,7 @@ impl FindView {
     fn found(&self, loc: core::Loc) {
         self.set_status(&tr!("Found it!"));
         self.matches.set_visible(false);
-        self.again.set_visible(false);
+        self.show_again(false);
         let at = format!("0x{:x} ({})", loc.addr, super::kind_text(loc.kind));
         self.last_count.set(None);
         match self.saved_name(loc.addr) {
@@ -1866,7 +1878,7 @@ impl FindView {
     /// Keeps only the places holding the number on screen now: at once while Start runs (it
     /// goes on), else with one read of the box.
     pub fn scan_again(&self) {
-        if !self.again.is_visible() || !self.again.is_sensitive() {
+        if !self.again_on.get() || !self.again.is_sensitive() {
             return;
         }
         if self.stop.is_visible() {
@@ -1918,11 +1930,11 @@ impl FindView {
             Ok(AutoResult::Found(loc)) => self.found(loc),
             Ok(AutoResult::Unsure(why)) => {
                 self.unsure(&why);
-                self.again.set_visible(true);
+                self.show_again(true);
             }
             Ok(AutoResult::PutBack(n)) => {
                 self.all_put_back(n);
-                self.again.set_visible(true);
+                self.show_again(true);
             }
             Ok(AutoResult::Several(n)) => {
                 let text = self.count_text(n);
@@ -1936,7 +1948,7 @@ impl FindView {
                     self.offer_places(!change);
                 }
                 self.list_matches(n);
-                self.again.set_visible(true);
+                self.show_again(true);
             }
             Err(e) => self.stopped(&e),
         }
@@ -1959,7 +1971,7 @@ impl FindView {
         self.kind.set(0);
         self.last_typed.replace(String::new());
         self.last_count.set(None);
-        self.again.set_visible(false);
+        self.show_again(false);
         self.matches.set_visible(false);
         self.result.set_visible(false);
         self.nudge(None);
@@ -2124,10 +2136,10 @@ impl FindView {
     /// The compare hotkeys; why not.
     pub fn hotkey_compare(&self, how: core::Compare) -> Option<String> {
         if !self.moving.get() {
-            return Some(tr!("Click No Number? in Ferret's Find Value tab first."));
+            return Some(tr!("Choose Something with no number in Ferret's Find Value tab first."));
         }
         if self.kind.get() == 1 {
-            return Some(tr!("This search goes by It's Moving and It's Still. Click No Number? again to search the other way."));
+            return Some(tr!("This search goes by It's Moving and It's Still. Start Over in Ferret to search the other way."));
         }
         if !self.typed.is_editable() {
             return Some(tr!("Ferret is still busy with the last one. Try again in a moment."));
@@ -2189,10 +2201,10 @@ impl FindView {
     /// The moving and still hotkeys; why not.
     pub fn hotkey_motion(&self, m: core::Motion) -> Option<String> {
         if !self.moving.get() {
-            return Some(tr!("Click No Number? in Ferret's Find Value tab first."));
+            return Some(tr!("Choose Something with no number in Ferret's Find Value tab first."));
         }
         if self.kind.get() == 2 {
-            return Some(tr!("This search goes by Went Down, Went Up and Same. Click No Number? again to search the other way."));
+            return Some(tr!("This search goes by Went Down, Went Up and Same. Start Over in Ferret to search the other way."));
         }
         if !self.stop.is_visible() && !self.typed.is_editable() {
             return Some(tr!("Ferret is still busy with the last one. Try again in a moment."));
@@ -2285,7 +2297,7 @@ impl FindView {
 
     /// The Scan Again hotkey; why not when the button isn't there.
     pub fn hotkey_again(&self) -> Option<String> {
-        if !self.again.is_visible() || !self.again.is_sensitive() || (self.selection.borrow().is_none() && self.last_typed.borrow().is_empty()) {
+        if !self.again_on.get() || !self.again.is_sensitive() || (self.selection.borrow().is_none() && self.last_typed.borrow().is_empty()) {
             return Some(tr!("Scan Again works once a search has places to check and a number is picked or typed."));
         }
         self.scan_again();
@@ -2307,7 +2319,7 @@ impl FindView {
         self.moving.set(false);
         self.last_count.set(None);
         self.last_typed.replace(String::new());
-        self.again.set_visible(false);
+        self.show_again(false);
         self.matches.set_visible(false);
         self.result.set_visible(false);
         self.typed.set_text("");
@@ -2340,7 +2352,7 @@ impl FindView {
             Ok((n, what)) => {
                 self.result.set_visible(false);
                 self.last_count.set((n > 0).then_some(n));
-                self.again.set_visible(n > 0);
+                self.show_again(n > 0);
                 let left = match n {
                     0 => tr!("No matches yet. Click Start, or type the number the game shows."),
                     n => ntr!(
@@ -2410,7 +2422,7 @@ impl FindView {
         self.one_by_one.replace(None);
         self.moving.set(false);
         self.last_count.set(None);
-        self.again.set_visible(false);
+        self.show_again(false);
         self.matches.set_visible(false);
         self.fit();
         self.picture.set_paintable(None::<&gdk::Paintable>);
@@ -2913,7 +2925,7 @@ impl FindView {
         } else {
             self.guide.ended(Look::Call, guide::CHECK, &tr!("Not saved"), &hint, &hint);
             self.offer_places(true);
-            self.again.set_visible(true);
+            self.show_again(true);
         }
         self.show_list.set_active(true);
         self.list_matches(n);
