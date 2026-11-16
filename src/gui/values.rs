@@ -406,13 +406,25 @@ impl ValuesView {
         // card: dropped on its upper half it goes before it, on its lower half after it. The
         // handle only shows that it can be dragged (the user's ask: "a simple drag and drop
         // from their name").
-        let handle = gtk::Image::builder()
-            .icon_name("list-drag-handle-symbolic")
+        // Six dots drawn here: the usual grip icon (list-drag-handle-symbolic) isn't in every
+        // icon theme (the user's showed the missing-icon sign).
+        let handle = gtk::DrawingArea::builder()
+            .content_width(12)
+            .content_height(18)
             .tooltip_text(tr!("Drag to change the order"))
             .valign(gtk::Align::Center)
-            .margin_end(6)
-            .css_classes(["dim-label"])
+            .margin_end(8)
             .build();
+        handle.set_draw_func(|area, cr, w, h| {
+            let c = area.color();
+            cr.set_source_rgba(c.red() as f64, c.green() as f64, c.blue() as f64, 0.45);
+            for col in 0..2 {
+                for row in 0..3 {
+                    cr.arc(w as f64 / 2.0 - 3.0 + col as f64 * 6.0, h as f64 / 2.0 - 6.0 + row as f64 * 6.0, 1.6, 0.0, std::f64::consts::TAU);
+                    let _ = cr.fill();
+                }
+            }
+        });
         let drag = gtk::DragSource::builder().actions(gtk::gdk::DragAction::MOVE).build();
         {
             let (group, name) = (group.clone(), name.clone());
