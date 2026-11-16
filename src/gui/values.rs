@@ -1,5 +1,5 @@
 // The Values tab: every saved value with its live number, a field to change
-// it, a "Keep in range" switch, and a button to remove it.
+// it, how it is kept (Off, Lock, Don't Drop, Custom), and a button to remove it.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -24,18 +24,19 @@ struct ValueWidgets {
     confirm_button: gtk::Button,
     /// The Set field and button (a flag's switch): off for values Ferret only shows.
     set: gtk::Widget,
-    /// "Keep It": never below the number now (none on a flag).
-    keep: Option<gtk::Button>,
+    /// Turns Lock and Don't Drop on or off: they need the number now (none on a flag).
+    can_keep: Option<Box<dyn Fn(bool)>>,
     /// A flag's switch, and whether the window is setting it (not the player).
     flag: Option<(gtk::Switch, Rc<Cell<bool>>)>,
     /// "More Like This": only for values found through the game's code.
     others: adw::ActionRow,
     /// The number now, as the game shows it.
     current: Rc<Cell<Option<f64>>>,
-    keep_it: Rc<dyn Fn()>,
-    /// The range as last shown (at least, at most), and what fills the fields with another one
-    /// without applying it: Set moves a Keep It minimum to the new number in the core.
-    shown_limit: Cell<(Option<f64>, Option<f64>)>,
+    /// Picks Off, Lock, Don't Drop or Custom ("off", "lock", "drop", "custom"), as a click does.
+    set_mode: Rc<dyn Fn(&str)>,
+    /// The range as last shown (at least, at most), and what makes the card show another one
+    /// without applying it: Set moves a Lock or a Don't Drop to the new number in the core.
+    shown_limit: Rc<Cell<(Option<f64>, Option<f64>)>>,
     fill_limit: Rc<dyn Fn(Option<f64>, Option<f64>)>,
 }
 
@@ -112,11 +113,25 @@ fn flag_subtitle(v: &ValueRow) -> String {
     }
 }
 
+/// Which of the card's four choices a range is: equal numbers are a Lock, a minimum alone is
+/// Don't Drop, anything else the player's own.
+fn mode_of(min: Option<f64>, max: Option<f64>) -> &'static str {
+    match (min, max) {
+        (None, None) => "off",
+        (Some(lo), Some(hi)) if lo == hi => "lock",
+        (Some(_), None) => "drop",
+        _ => "custom",
+    }
+}
+
 fn limit_subtitle(v: &ValueRow) -> String {
+    let n = v.min.map(|n| core::number_text(n, None)).unwrap_or_default();
     match &v.limit_state {
         Some(state) if state.ends_with("turned off") => {
             tr!("Turned off with the hotkey · keeps {range} when on", range = super::range_text(v.min, v.max))
         }
+        Some(state) if mode_of(v.min, v.max) == "lock" => tr!("Held at {n} · {state}", n, state = state_text(state)),
+        Some(state) if mode_of(v.min, v.max) == "drop" => tr!("Never below {n} · {state}", n, state = state_text(state)),
         Some(state) => tr!("Kept {range} · {state}", range = super::range_text(v.min, v.max), state = state_text(state)),
         None => match v.suggested {
             (None, None) => tr!("Off"),
@@ -226,11 +241,12 @@ impl ValuesView {
         *self.show_next.borrow_mut() = Some(name.to_owned());
     }
 
-    /// Keep It on a value by name (the D-Bus `keep` action).
-    pub fn keep(&self, name: &str) {
-        let keep_it = self.rows.borrow().get(name).map(|w| w.keep_it.clone());
-        if let Some(keep_it) = keep_it {
-            keep_it();
+    /// Picks how a value is kept, by name, as a click on its card does (the D-Bus `keep`
+    /// action: "off", "lock", "drop", "custom").
+    pub fn keep(&self, name: &str, mode: &str) {
+        let set_mode = self.rows.borrow().get(name).map(|w| w.set_mode.clone());
+        if let Some(set_mode) = set_mode {
+            set_mode(mode);
         }
     }
 
@@ -297,8 +313,8 @@ impl ValuesView {
             if w.shown_limit.replace((v.min, v.max)) != (v.min, v.max) {
                 (w.fill_limit)(v.min, v.max);
             }
-            if let Some(keep) = &w.keep {
-                keep.set_sensitive(v.value.is_some_and(|n| n >= 0.0));
+            if let Some(can_keep) = &w.can_keep {
+                can_keep(v.value.is_some());
             }
             if let (Some((switch, setting)), Some(n)) = (&w.flag, v.value) {
                 setting.set(true);
@@ -430,9 +446,9 @@ impl ValuesView {
                 });
             });
         }
-        let keep_it: Rc<dyn Fn()> = {
+        let set_mode: Rc<dyn Fn(&str)> = {
             let keep = keep.clone();
-            Rc::new(move || keep.set_active(true))
+            Rc::new(move |mode| keep.set_active(mode != "off"))
         };
         let fill_limit: Rc<dyn Fn(Option<f64>, Option<f64>)> = {
             let (keep, filling) = (keep.clone(), filling.clone());
@@ -455,12 +471,12 @@ impl ValuesView {
             confirm,
             confirm_button,
             set: switch.clone().upcast(),
-            keep: None,
+            can_keep: None,
             flag: Some((switch, setting)),
             others,
             current,
-            keep_it,
-            shown_limit: Cell::new((v.min, v.max)),
+            set_mode,
+            shown_limit: Rc::new(Cell::new((v.min, v.max))),
             fill_limit,
         }
     }
@@ -521,17 +537,31 @@ impl ValuesView {
             confirm_button.connect_clicked(move |_| confirm_value(&worker, &name));
         }
 
-        let limit = adw::ExpanderRow::builder()
-            .title(tr!("Keep in Range"))
-            .subtitle_lines(2)
-            .show_enable_switch(true)
-            .enable_expansion(v.min.is_some() || v.max.is_some())
-            .expanded(false)
-            .build();
+        // One choice of four (the user's design): Off, Lock (held at the number it is now),
+        // Don't Drop (never below it, the game can raise it) or Custom (the player's own least
+        // and most, which start at the number now). Before, a Keep It button and a switch both
+        // turned keeping on, from different numbers: the switch took whatever the fields
+        // held, so nitrous at 16000 went to 0.
+        let modes = adw::ToggleGroup::builder().valign(gtk::Align::Center).build();
+        let mut toggles = Vec::new();
+        for (id, label, tip) in [
+            ("off", tr!("Off"), tr!("Ferret leaves it alone")),
+            ("lock", tr!("Lock"), tr!("Holds it at the number it is now")),
+            ("drop", tr!("Don't Drop"), tr!("Never lets it drop below the number it is now; the game can still raise it")),
+            ("custom", tr!("Custom"), tr!("Your own least and most")),
+        ] {
+            let toggle = adw::Toggle::builder().name(id).label(label).tooltip(tip).build();
+            modes.add(toggle.clone());
+            toggles.push(toggle);
+        }
+        modes.set_active_name(Some(mode_of(v.min, v.max)));
+        let limit = adw::ActionRow::builder().title(tr!("Keep It")).subtitle_lines(2).build();
+        limit.add_suffix(&modes);
         // Floats get 2 decimals; whole numbers shown with decimals step by their last digit.
         let digits = v.decimals.unwrap_or(2);
         // The fields start at the saved range, else at the one an import suggested (off).
         let (lo, hi) = if v.min.is_some() || v.max.is_some() { (v.min, v.max) } else { v.suggested };
+        let suggested = v.suggested;
         let step = v.decimals.map_or(1.0, |d| 10f64.powi(-(d as i32)));
         let top = i32::MAX as f64 * step;
         let max = adw::SpinRow::with_range(0.0, top, step);
@@ -554,33 +584,44 @@ impl ValuesView {
         min.set_title(&tr!("At Least"));
         min.set_subtitle(&tr!("0 means no minimum"));
         min.set_value(lo.unwrap_or(0.0));
-        limit.add_row(&max);
-        limit.add_row(&min);
-        let keep = gtk::Button::builder()
-            .label(tr!("Keep It"))
-            .tooltip_text(tr!("Never let it drop below the number it is now (at 0: never let it rise above 0)"))
-            .valign(gtk::Align::Center)
-            .build();
-        limit.add_suffix(&keep);
         group.add(&limit);
-        // Keep It fills the fields in one go and applies the range once.
+        group.add(&min);
+        group.add(&max);
+        let custom = mode_of(v.min, v.max) == "custom";
+        min.set_visible(custom);
+        max.set_visible(custom);
+        // The window is changing the choice or the fields, not the player.
         let filling = Rc::new(Cell::new(false));
+        let current: Rc<Cell<Option<f64>>> = Rc::new(Cell::new(v.value));
+        let shown_limit = Rc::new(Cell::new((v.min, v.max)));
 
         // Writes only when the game goes past the range, see Core::limit.
+        let send: Rc<dyn Fn(Option<f64>, Option<f64>)> = {
+            let (worker, name, shown_limit) = (self.worker.clone(), name, shown_limit.clone());
+            Rc::new(move |min_v, max_v| {
+                shown_limit.set((min_v, max_v));
+                let name = name.clone();
+                worker.run_now(move |core| {
+                    Event::Done(core.limit(&name, min_v, max_v).map(|_| match (mode_of(min_v, max_v), min_v) {
+                        ("off", _) => tr!("{name} is no longer limited", name),
+                        ("lock", Some(n)) => tr!("{name} is locked at {n}", name, n = core::number_text(n, None)),
+                        ("drop", Some(n)) => tr!("{name} won't drop below {n}", name, n = core::number_text(n, None)),
+                        _ => tr!("{name} is kept {range}", name, range = super::range_text(min_v, max_v)),
+                    }))
+                });
+            })
+        };
+        // Custom's fields, applied.
         let apply_limit = {
-            let (worker, limit, max, min, endless, name) = (self.worker.clone(), limit.clone(), max.clone(), min.clone(), endless.clone(), name);
+            let (send, max, min, endless) = (send.clone(), max.clone(), min.clone(), endless.clone());
             move || {
                 // What the field shows, without float noise past its digits.
                 let shown = |s: &adw::SpinRow| {
                     let f = 10f64.powi(s.digits() as i32);
                     (s.value() * f).round() / f
                 };
-                let (min_v, max_v) = if limit.enables_expansion() {
-                    let m = shown(&min);
-                    ((m > 0.0).then_some(m), (!endless.is_active()).then(|| shown(&max)))
-                } else {
-                    (None, None)
-                };
+                let m = shown(&min);
+                let (min_v, max_v) = ((m > 0.0).then_some(m), (!endless.is_active()).then(|| shown(&max)));
                 // The saved range stays until the two numbers make sense again.
                 let backwards = matches!((min_v, max_v), (Some(lo), Some(hi)) if hi < lo);
                 max.set_subtitle(&match () {
@@ -593,28 +634,75 @@ impl ValuesView {
                     return;
                 }
                 max.remove_css_class("error");
-                let name = name.clone();
-                worker.run_now(move |core| {
-                    Event::Done(core.limit(&name, min_v, max_v).map(|_| match (min_v, max_v) {
-                        (None, None) => tr!("{name} is no longer limited", name),
-                        _ => tr!("{name} is kept {range}", name, range = super::range_text(min_v, max_v)),
-                    }))
-                });
+                send(min_v, max_v);
             }
         };
+        // Puts a range in Custom's fields (the caller holds `filling`).
+        let fill_fields: Rc<dyn Fn(Option<f64>, Option<f64>)> = {
+            let (min, max, endless) = (min.clone(), max.clone(), endless.clone());
+            Rc::new(move |lo, hi| {
+                endless.set_active(lo.is_some() && hi.is_none());
+                match (lo, hi) {
+                    (_, Some(hi)) => max.set_value(hi),
+                    // No maximum: the unused field isn't left below the minimum.
+                    (Some(lo), None) if max.value() < lo => max.set_value(lo),
+                    _ => {}
+                }
+                max.set_subtitle(&if endless.is_active() { tr!("No maximum") } else { String::new() });
+                max.remove_css_class("error");
+                min.set_value(lo.unwrap_or(0.0));
+            })
+        };
         {
-            let apply_limit = apply_limit.clone();
-            let filling = filling.clone();
-            limit.connect_enable_expansion_notify(move |_| {
-                if !filling.get() {
-                    apply_limit();
+            let (apply_limit, send, fill_fields) = (apply_limit.clone(), send.clone(), fill_fields.clone());
+            let (current, shown_limit, filling, min, max) = (current.clone(), shown_limit.clone(), filling.clone(), min.clone(), max.clone());
+            modes.connect_active_name_notify(move |modes| {
+                if filling.get() {
+                    return;
+                }
+                let mode = modes.active_name().unwrap_or_default();
+                let f = 10f64.powi(min.digits() as i32);
+                // Lock and Don't Drop go by the number now: not found, there is none.
+                if matches!(mode.as_str(), "lock" | "drop") && current.get().is_none() {
+                    filling.set(true);
+                    let (lo, hi) = shown_limit.get();
+                    modes.set_active_name(Some(if min.is_visible() && (lo, hi) != (None, None) { "custom" } else { mode_of(lo, hi) }));
+                    filling.set(false);
+                    return;
+                }
+                min.set_visible(mode == "custom");
+                max.set_visible(mode == "custom");
+                match (mode.as_str(), current.get()) {
+                    ("lock", Some(n)) => send(Some(n), Some(n)),
+                    // Rounded down to the field's digits: never above what the game has now.
+                    ("drop", Some(n)) => send(Some((n * f).floor() / f), None),
+                    ("custom", now) => {
+                        // What is kept now stays; from Off the fields start at the import's
+                        // range, else at the number now, so choosing Custom changes nothing in
+                        // the game until a field is edited.
+                        let start = match (shown_limit.get(), suggested, now) {
+                            ((None, None), (None, None), Some(n)) if n >= 0.0 => Some((Some((n * f).floor() / f), Some((n * f).ceil() / f))),
+                            ((None, None), (None, None), _) => None,
+                            ((None, None), range, _) => Some(range),
+                            (range, ..) => Some(range),
+                        };
+                        if let Some((lo, hi)) = start {
+                            filling.set(true);
+                            fill_fields(lo, hi);
+                            filling.set(false);
+                            if shown_limit.get() == (None, None) {
+                                apply_limit();
+                            }
+                        }
+                    }
+                    _ => send(None, None),
                 }
             });
         }
         {
-            let (apply_limit, limit, filling) = (apply_limit.clone(), limit.clone(), filling.clone());
+            let (apply_limit, modes, filling) = (apply_limit.clone(), modes.clone(), filling.clone());
             endless.connect_toggled(move |_| {
-                if limit.enables_expansion() && !filling.get() {
+                if modes.active_name().as_deref() == Some("custom") && !filling.get() {
                     apply_limit();
                 }
             });
@@ -622,9 +710,9 @@ impl ValuesView {
         // Changing a number re-applies the limit once typing has settled.
         let pending: Rc<Cell<Option<glib::SourceId>>> = Rc::default();
         for spin in [&max, &min] {
-            let (apply_limit, pending, limit, filling) = (apply_limit.clone(), pending.clone(), limit.clone(), filling.clone());
+            let (apply_limit, pending, modes, filling) = (apply_limit.clone(), pending.clone(), modes.clone(), filling.clone());
             spin.connect_value_notify(move |_| {
-                if !limit.enables_expansion() || filling.get() {
+                if modes.active_name().as_deref() != Some("custom") || filling.get() {
                     return;
                 }
                 if let Some(id) = pending.take() {
@@ -637,58 +725,32 @@ impl ValuesView {
                 })));
             });
         }
-        let current: Rc<Cell<Option<f64>>> = Rc::new(Cell::new(v.value));
-        let keep_it: Rc<dyn Fn()> = {
-            let (current, limit, min, max, endless, filling) =
-                (current.clone(), limit.clone(), min.clone(), max.clone(), endless.clone(), filling.clone());
-            Rc::new(move || {
-                let Some(n) = current.get().filter(|&n| n >= 0.0) else { return };
-                filling.set(true);
-                // At 0 "at least" means nothing: kept at 0 (a timer that ends a power, From
-                // Dust's Jellify water: At Most 0 keeps the power on).
-                if n == 0.0 {
-                    endless.set_active(false);
-                    max.set_value(0.0);
-                    min.set_value(0.0);
-                    limit.set_enable_expansion(true);
-                    filling.set(false);
-                    apply_limit();
-                    return;
-                }
-                // Rounded down to the field's digits: never above what the game has now.
-                let f = 10f64.powi(min.digits() as i32);
-                endless.set_active(true);
-                min.set_value((n * f).floor() / f);
-                // The unused maximum showed an older, lower number (At Most 104, At Least 200).
-                if max.value() < min.value() {
-                    max.set_value(min.value());
-                }
-                limit.set_enable_expansion(true);
-                filling.set(false);
-                apply_limit();
-            })
+        let set_mode: Rc<dyn Fn(&str)> = {
+            let modes = modes.clone();
+            Rc::new(move |mode| modes.set_active_name(Some(mode)))
         };
-        {
-            let keep_it = keep_it.clone();
-            keep.connect_clicked(move |_| keep_it());
-        }
+        // A range changed elsewhere (Set moves a Lock or a Don't Drop to the new number): the
+        // choice and the fields follow, without applying. Custom stays Custom while it keeps
+        // anything (its two numbers may be equal, which would read as Lock).
         let fill_limit: Rc<dyn Fn(Option<f64>, Option<f64>)> = {
-            let (limit, min, max, endless, filling) = (limit.clone(), min.clone(), max.clone(), endless.clone(), filling.clone());
+            let (modes, min, max, filling, fill_fields) = (modes.clone(), min.clone(), max.clone(), filling.clone(), fill_fields.clone());
             Rc::new(move |lo, hi| {
                 filling.set(true);
-                endless.set_active(lo.is_some() && hi.is_none());
-                match (lo, hi) {
-                    (_, Some(hi)) => max.set_value(hi),
-                    // No maximum: the unused field isn't left below the minimum.
-                    (Some(lo), None) if max.value() < lo => max.set_value(lo),
-                    _ => {}
-                }
-                max.set_subtitle(&if endless.is_active() { tr!("No maximum") } else { String::new() });
-                min.set_value(lo.unwrap_or(0.0));
-                limit.set_enable_expansion(lo.is_some() || hi.is_some());
+                fill_fields(lo, hi);
+                let custom = modes.active_name().as_deref() == Some("custom") && (lo, hi) != (None, None);
+                let mode = if custom { "custom" } else { mode_of(lo, hi) };
+                modes.set_active_name(Some(mode));
+                min.set_visible(mode == "custom");
+                max.set_visible(mode == "custom");
                 filling.set(false);
             })
         };
+        // Lock and Don't Drop need the number now.
+        let can_keep: Box<dyn Fn(bool)> = Box::new(move |known| {
+            for t in toggles.iter().filter(|t| matches!(t.name().as_str(), "lock" | "drop")) {
+                t.set_enabled(known);
+            }
+        });
         let find_them = gtk::Button::builder().label(tr!("Find Them")).valign(gtk::Align::Center).build();
         let others = adw::ActionRow::builder()
             .title(tr!("More Like This"))
@@ -702,7 +764,6 @@ impl ValuesView {
             let (worker, name) = (self.worker.clone(), v.name.clone());
             find_them.connect_clicked(move |_| find_others(&worker, &name));
         }
-        let shown_limit = Cell::new((v.min, v.max));
         let limit_subtitle: Box<dyn Fn(&str)> = {
             let limit = limit.clone();
             Box::new(move |s| limit.set_subtitle(s))
@@ -715,11 +776,11 @@ impl ValuesView {
             confirm,
             confirm_button,
             set: set_box.upcast(),
-            keep: Some(keep),
+            can_keep: Some(can_keep),
             flag: None,
             others,
             current,
-            keep_it,
+            set_mode,
             shown_limit,
             fill_limit,
         }

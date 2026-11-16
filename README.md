@@ -49,8 +49,8 @@ Feedback in its menu, or an issue here).
    ![Ferret following SuperTux's coin count: 58 → 11 places match, the player's turn to change it](data/screenshots/find-supertux.png)
 4. **Save it with a name.** Ferret works out how the game gets to the value, so it finds it
    again after the game restarts, usually within a second or two of opening the game.
-5. **Change it** in the Values tab, or **keep it in a range** (Keep It: never below the number
-   now). Limits keep working while you play, even with Ferret's window closed; a hotkey turns
+5. **Change it** in the Values tab, or **keep it**: Lock holds it at the number it has, Don't
+   Drop never lets it fall below that, Custom takes your own least and most. Limits keep working while you play, even with Ferret's window closed; a hotkey turns
    them off and on from inside the game.
 
    ![The coins saved in the Values tab, set to 999 and kept at least there](data/screenshots/values-supertux.png)

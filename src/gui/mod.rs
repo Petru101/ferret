@@ -1189,7 +1189,14 @@ fn add_debug_actions(app: &adw::Application, ui: &Rc<Ui>) {
     action("redo", Box::new(|ui, _| ui.find.redo()));
     action("name", Box::new(|ui, name| ui.find.type_name(&name)));
     action("confirm-value", Box::new(|ui, name| values::confirm_value(&ui.worker, &name)));
-    action("keep", Box::new(|ui, name| ui.values.keep(name.trim())));
+    // "<name>" = Don't Drop, as the old Keep It; "<name>,<off|lock|drop|custom>" picks one.
+    action(
+        "keep",
+        Box::new(|ui, arg| {
+            let (name, mode) = arg.split_once(',').unwrap_or((&arg, "drop"));
+            ui.values.keep(name.trim(), mode.trim());
+        }),
+    );
     // "More Like This" on a value, as its Find Them button (then `stop` = Done).
     action("others", Box::new(|ui, name| values::find_others(&ui.worker, name.trim())));
     action("forget-shapes", Box::new(|ui, _| find::forget_shapes(&ui.worker)));
