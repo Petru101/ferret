@@ -408,14 +408,8 @@ impl ValuesView {
         // from their name").
         // Six dots drawn here: the usual grip icon (list-drag-handle-symbolic) isn't in every
         // icon theme (the user's showed the missing-icon sign).
-        let handle = gtk::DrawingArea::builder()
-            .content_width(12)
-            .content_height(18)
-            .tooltip_text(tr!("Drag to change the order"))
-            .valign(gtk::Align::Center)
-            .margin_end(8)
-            .build();
-        handle.set_draw_func(|area, cr, w, h| {
+        let dots = gtk::DrawingArea::builder().content_width(12).content_height(18).build();
+        dots.set_draw_func(|area, cr, w, h| {
             let c = area.color();
             cr.set_source_rgba(c.red() as f64, c.green() as f64, c.blue() as f64, 0.45);
             for col in 0..2 {
@@ -425,9 +419,32 @@ impl ValuesView {
                 }
             }
         });
+        // A button like the two next to it, so it lights up and names itself as fast as they
+        // do (a bare drawing took the full tooltip wait every time); it only starts the drag.
+        let handle = gtk::Button::builder()
+            .child(&dots)
+            .tooltip_text(tr!("Drag to change the order"))
+            .valign(gtk::Align::Center)
+            .css_classes(["flat"])
+            .build();
+        // The card's name travels as a type only these cards take: as plain text it could be
+        // dropped into a Set field, where it became the "new value" (the user did).
+        let carried = {
+            let name = name.clone();
+            move || gtk::gdk::ContentProvider::for_value(&glib::BoxedAnyObject::new(name.clone()).to_value())
+        };
+        let grip = gtk::DragSource::builder().actions(gtk::gdk::DragAction::MOVE).propagation_phase(gtk::PropagationPhase::Capture).build();
+        {
+            let (group, carried) = (group.clone(), carried.clone());
+            grip.connect_prepare(move |drag, _, _| {
+                drag.set_icon(Some(&gtk::WidgetPaintable::new(Some(&group))), 0, 0);
+                Some(carried())
+            });
+        }
+        handle.add_controller(grip);
         let drag = gtk::DragSource::builder().actions(gtk::gdk::DragAction::MOVE).build();
         {
-            let (group, name) = (group.clone(), name.clone());
+            let (group, carried) = (group.clone(), carried.clone());
             drag.connect_prepare(move |drag, x, y| {
                 let mut under = group.pick(x, y, gtk::PickFlags::DEFAULT);
                 while let Some(w) = under {
@@ -437,15 +454,16 @@ impl ValuesView {
                     under = w.parent().filter(|_| w != *group.upcast_ref::<gtk::Widget>());
                 }
                 drag.set_icon(Some(&gtk::WidgetPaintable::new(Some(&group))), x as i32, y as i32);
-                Some(gtk::gdk::ContentProvider::for_value(&name.to_value()))
+                Some(carried())
             });
         }
         group.add_controller(drag);
-        let drop = gtk::DropTarget::new(glib::Type::STRING, gtk::gdk::DragAction::MOVE);
+        let drop = gtk::DropTarget::new(glib::BoxedAnyObject::static_type(), gtk::gdk::DragAction::MOVE);
         {
             let (worker, group, name) = (self.worker.clone(), group.clone(), name.clone());
             drop.connect_drop(move |_, value, _, y| {
-                let Ok(dragged) = value.get::<String>() else { return false };
+                let Ok(dragged) = value.get::<glib::BoxedAnyObject>() else { return false };
+                let Ok(dragged) = dragged.try_borrow::<String>().map(|n| n.clone()) else { return false };
                 if dragged != name {
                     move_value(&worker, &dragged, &name, y > group.height() as f64 / 2.0);
                 }
