@@ -1301,6 +1301,7 @@ fn load_css() {
          @keyframes nudge { from { box-shadow: 0 0 0 0 alpha(@accent_bg_color, 0.9); } \
          to { box-shadow: 0 0 0 12px alpha(@accent_bg_color, 0); } } \
          button.nudge { animation: nudge 1.3s ease-out infinite; } \
+         toggle-group.keep-modes > toggle:checked { background-color: mix(@window_bg_color, #9141ac, 0.32); } \
          button.door { padding: 18px; border-radius: 12px; } \
          button.door label { font-weight: normal; } \
          button.door label.title-4 { font-weight: 800; } \

@@ -542,7 +542,9 @@ impl ValuesView {
         // and most, which start at the number now). Before, a Keep It button and a switch both
         // turned keeping on, from different numbers: the switch took whatever the fields
         // held, so nitrous at 16000 went to 0.
-        let modes = adw::ToggleGroup::builder().valign(gtk::Align::Center).build();
+        // The choice made is lavender (`.keep-modes`): in the theme's white on grey it was hard
+        // to see which one was on (the user).
+        let modes = adw::ToggleGroup::builder().valign(gtk::Align::Center).css_classes(["keep-modes"]).build();
         let mut toggles = Vec::new();
         for (id, label, tip) in [
             ("off", tr!("Off"), tr!("Ferret leaves it alone")),
