@@ -4676,6 +4676,18 @@ fn cmd_follow(out: &mut impl Write, s: &Session, arg: &str) -> io::Result<()> {
     }
 }
 
+/// static <hex addr>: "static <module>+<offset>," when the place is one of a module's own
+/// statics (`pointers::static_place`), else "none".
+fn cmd_static(out: &mut impl Write, s: &Session, arg: &str) -> io::Result<()> {
+    let (Some(addr), Some(mem)) = (parse_addr(arg.split(':').next().unwrap_or_default().trim()), s.mem.as_ref()) else {
+        return writeln!(out, "error: usage: static <hex addr> (after attach)");
+    };
+    match pointers::static_place(&pointers::modules(s.pid, mem), addr) {
+        Some(p) => writeln!(out, "static {}", p.text()),
+        None => writeln!(out, "none"),
+    }
+}
+
 /// names <hex addr[:type]> [unreal]: named paths that lead to the value now, best first ("unreal": only
 /// the engine's own: Unreal objects and Unity classes, no tracing or pointer map needed): "named <path>
 /// <places it leads to> <what it means>" (see names.rs), then a summary line. A Java field of
@@ -5283,6 +5295,7 @@ pub fn run(as_user: Option<&str>) {
             "resolve-all" => cmd_resolve_all(&mut out, &mut session, arg),
             "others" => cmd_others(&mut out, &session, arg),
             "ptrscan" => cmd_ptrscan(&mut out, &mut session, arg),
+            "static" => cmd_static(&mut out, &session, arg),
             "names" => cmd_names(&mut out, &mut session, arg),
             "named" => cmd_named(&mut out, &mut session, arg),
             "ue" => cmd_ue(&mut out, &session, arg),

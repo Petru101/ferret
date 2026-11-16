@@ -125,6 +125,10 @@ static struct powers *powers;
 /* A nitrous tank (a float, 100 when full): "boost" burns 20 of it within a second and "refill N"
  * adds N. It never moves by itself, and no number shows it: found only by saying whether it
  * went down, up or stayed (No Number?'s Went Down / Went Up / Same). */
+/* Money in the bank: one of the program's own statics, used directly ("bank N" adds N), as
+ * Need for Speed Underground keeps its money. No pointer leads to it and its code addresses it
+ * by itself, so Ferret saves the place in the program. */
+static int bank = 4242;
 static float *nitro;
 static int nitro_burning;
 
@@ -417,6 +421,7 @@ static void report(const char *log, const struct player *p, const double *coins,
         print_stacks(f, "stone", inv, stone_info);
         print_stacks(f, "chestlogs", chest, logs_info);
         fprintf(f, " nitro=%.1f nitro_at=%p", *nitro, (void *)nitro);
+        fprintf(f, " bank=%d bank_at=%p", bank, (void *)&bank);
         fprintf(f, " tokens=%d shown=%d powers=%.1f,%.1f,%.1f,%.1f\n", *tokens, *shown_tokens, powers->slot[0].elapsed,
                 powers->slot[1].elapsed, powers->slot[2].elapsed, powers->slot[3].elapsed);
         fclose(f);
@@ -681,6 +686,8 @@ int main(int argc, char **argv)
             powers->slot[n - 1].elapsed = 0;
         } else if (!strncmp(line, "boost", 5))
             nitro_burning = 5;
+        else if (sscanf(line, "bank %d", &n) == 1)
+            bank += n;
         else if (sscanf(line, "refill %f", &x) == 1)
             *nitro = *nitro + x > 100 ? 100 : *nitro + x;
         else if (sscanf(line, "tokens %d", &n) == 1)

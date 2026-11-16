@@ -1143,7 +1143,7 @@ fn write_profile(exe: &str, entries: &[Entry]) -> Result<PathBuf, String> {
         if let Some(v) = e.last.filter(|_| e.unconfirmed()) {
             text.push_str(&format!("last {v}\n"));
         }
-        if let Some(b) = e.build.as_ref().filter(|_| !e.sites.is_empty()) {
+        if let Some(b) = e.build.as_ref().filter(|_| !e.sites.is_empty() || e.paths.iter().any(|p| is_static(p))) {
             text.push_str(&format!("build {b}\n"));
         }
         if let Some(b) = &e.untraced {
@@ -1670,7 +1670,14 @@ const MAX_CANDIDATES: usize = 3000;
 
 /// A profile path line as the helper takes it: "Forager.exe+177a64c 44 2c" -> "Forager.exe+177a64c,44,2c".
 fn path_arg(p: &str) -> String {
-    p.split_whitespace().collect::<Vec<_>>().join(",")
+    // A static ("Speed.exe+36026c", no offsets) keeps a comma: the helper tells paths by it.
+    let parts: Vec<&str> = p.split_whitespace().collect();
+    if parts.len() == 1 { format!("{},", parts[0]) } else { parts.join(",") }
+}
+
+/// A saved path with no offsets: the value is one of a module's own statics.
+fn is_static(path: &str) -> bool {
+    path.split_whitespace().count() == 1
 }
 
 /// Test values a probe gives its candidates are this far apart; the game changing one by up to
@@ -2304,7 +2311,13 @@ impl Core {
         if sites.is_empty() && named.is_none() {
             self.say("no names lead to it; looking for pointers that lead to it instead");
             let exe = self.game()?.exe.clone();
-            if let Some(saved) = read_profile(&exe).into_iter().find(|e| e.name == name) {
+            // One of the program's own statics: it is there in every run, no pointers needed.
+            let reply = self.helper.call(&format!("static {loc}"));
+            if let Some(place) = reply.iter().find_map(|l| l.strip_prefix("static ")) {
+                let place = place.trim_end_matches(',').to_owned();
+                self.say(&format!("it sits at a fixed place in the game's own data ({place}): saved as that"));
+                paths = vec![place];
+            } else if let Some(saved) = read_profile(&exe).into_iter().find(|e| e.name == name) {
                 // Candidates from this same run all still lead here: that proves nothing.
                 let mut old = saved.paths;
                 if saved.run != Some(pid) {
@@ -2322,6 +2335,8 @@ impl Core {
             format!("{} code patterns", sites.len())
         } else if let Some((_, places, about, _)) = &named {
             format!("by name: {about}, {places} now")
+        } else if paths.len() == 1 && is_static(&paths[0]) {
+            "a fixed place in the game's own data".to_owned()
         } else if !paths.is_empty() {
             format!("{} pointer paths that held up since the last run", paths.len())
         } else {
@@ -3493,6 +3508,14 @@ impl Core {
                 }
                 None => None,
             };
+            // A static is where it was only in the same build of the game.
+            if resolved.is_none() && entry.paths.iter().any(|p| is_static(p)) && entry.build != self.game()?.build {
+                self.say(&format!("{name}: saved at a fixed place in the game's own data, and the game was updated since: find it again and save it as {name}"));
+                let game = self.game()?;
+                game.entries.retain(|(n, _)| n != name);
+                game.entries.push((name.clone(), Loc { addr: 0, kind: entry.kind }));
+                continue;
+            }
             let paths = entry.followed(&all);
             if resolved.is_none() && !paths.is_empty() {
                 let (ends, mut best, mut votes) = self.follow_votes(entry.kind, &paths);

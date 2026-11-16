@@ -22,6 +22,8 @@ pub struct Module {
     pub ambiguous: bool,
     /// The main thread's stack (`STACK`): offsets count down from `end`.
     pub stack: bool,
+    /// The parts of it the game can't write (code, constants): no value lives there.
+    pub readonly: Vec<(u64, u64)>,
 }
 
 pub const STACK: &str = "[stack]";
@@ -76,7 +78,7 @@ pub fn modules(pid: u32, mem: &Mem) -> Vec<Module> {
             Some((_, m)) => m.end = m.end.max(r.end),
             None => {
                 let name = path.rsplit('/').next().unwrap_or(path).to_owned();
-                mods.push((path.clone(), Module { name, start: r.start, end: r.end, ambiguous: false, stack: false }));
+                mods.push((path.clone(), Module { name, start: r.start, end: r.end, ambiguous: false, stack: false, readonly: Vec::new() }));
             }
         }
     }
@@ -96,11 +98,16 @@ pub fn modules(pid: u32, mem: &Mem) -> Vec<Module> {
         mem.read_exact_at(&mut magic, m.start).is_ok() && (magic == *b"\x7fELF" || magic[..2] == *b"MZ") && !temporary(path)
     });
     let mut mods: Vec<Module> = mods.into_iter().map(|(_, m)| m).collect();
+    for r in regions.iter().filter(|r| !r.perms.contains('w')) {
+        if let Some(m) = mods.iter_mut().find(|m| m.start <= r.start && r.start < m.end) {
+            m.readonly.push((r.start, r.end));
+        }
+    }
     // Under Wine the game's threads run on stacks of Wine's own, not this one.
     if let (false, Some(top)) = (wine, crate::os::stack_start(pid)) {
         if let Some(r) = regions.iter().find(|r| r.start < top && top <= r.end) {
             let start = r.start.max(top.saturating_sub(STACK_ROOTS));
-            mods.push(Module { name: STACK.to_owned(), start, end: top, ambiguous: false, stack: true });
+            mods.push(Module { name: STACK.to_owned(), start, end: top, ambiguous: false, stack: true, readonly: Vec::new() });
         }
     }
     for i in 0..mods.len() {
@@ -141,6 +148,8 @@ pub struct PtrPath {
 impl PtrPath {
     /// "Forager.exe+177a64c,44,2c,10,3a8,0" (a space in the module name is written as %20).
     /// No module ("+3a1b2c,66c") = an absolute address, only good for this run of the game.
+    /// No offsets ("Speed.exe+36026c,") = that place itself: a value among the module's own
+    /// statics, where it is in every run of the same build.
     pub fn parse(text: &str) -> Option<Self> {
         let mut parts = text.split(',');
         let root = parts.next()?;
@@ -149,10 +158,8 @@ impl PtrPath {
             None => root.rsplit_once('+')?,
         };
         let hex = |s: &str| u64::from_str_radix(s.trim_start_matches("0x"), 16).ok();
-        let offsets = parts.map(hex).collect::<Option<Vec<_>>>()?;
-        if offsets.is_empty() {
-            return None;
-        }
+        // No offsets ("Speed.exe+36026c,"): the place itself, a static of that module.
+        let offsets = parts.filter(|p| !p.is_empty()).map(hex).collect::<Option<Vec<_>>>()?;
         Some(PtrPath { module: module.replace("%20", " "), base: hex(base)?, offsets })
     }
 
@@ -165,21 +172,34 @@ impl PtrPath {
     /// Where the path leads right now. Values are aligned and in the game's memory: a path that
     /// ends anywhere else went through something that changed (Age of War: 64 of 247 paths shared
     /// a step into junk and agreed on an unmapped address, outvoting the real one).
+    /// Nor does a value live in a module's code or constants: Need for Speed Underground's
+    /// money came back as a number in Speed.exe's code, where 152 of its 969 paths led after a
+    /// second restart (777 broken, the 32 right ones outvoted), and a limit would have written
+    /// into the program.
     pub fn follow(&self, mem: &Mem, mods: &[Module], width: usize) -> Option<u64> {
-        Some(self.pointers(mem, mods, width)?.last()? + self.offsets.last()?).filter(|&a| a % 4 == 0 && read_u32(mem, a).is_some())
+        let end = match self.offsets.last() {
+            Some(last) => self.pointers(mem, mods, width)?.last()? + last,
+            None => self.root(mods)?,
+        };
+        let code = mods.iter().any(|m| m.readonly.iter().any(|&(start, to)| start <= end && end < to));
+        Some(end).filter(|&a| a % 4 == 0 && !code && read_u32(mem, a).is_some())
+    }
+
+    /// Where the path starts.
+    fn root(&self, mods: &[Module]) -> Option<u64> {
+        match self.module.as_str() {
+            "" => Some(self.base),
+            name => {
+                let m = mods.iter().find(|m| !m.ambiguous && m.name.eq_ignore_ascii_case(name))?;
+                if m.stack { m.end.checked_sub(self.base) } else { Some(m.start + self.base) }
+            }
+        }
     }
 
     /// The pointers read along the path right now, one per offset.
     fn pointers(&self, mem: &Mem, mods: &[Module], width: usize) -> Option<Vec<u64>> {
-        let root = match self.module.as_str() {
-            "" => self.base,
-            name => {
-                let m = mods.iter().find(|m| !m.ambiguous && m.name.eq_ignore_ascii_case(name))?;
-                if m.stack { m.end.checked_sub(self.base)? } else { m.start + self.base }
-            }
-        };
-        let mut read = vec![read_ptr(mem, root, width)?];
-        for off in &self.offsets[..self.offsets.len() - 1] {
+        let mut read = vec![read_ptr(mem, self.root(mods)?, width)?];
+        for off in &self.offsets[..self.offsets.len().checked_sub(1)?] {
             if *read.last()? < 0x10000 {
                 return None;
             }
@@ -187,6 +207,15 @@ impl PtrPath {
         }
         (*read.last()? >= 0x10000).then_some(read)
     }
+}
+
+/// The module and offset of a place among a module's own statics (its data, not its code), as
+/// a path with no offsets: such a value is there in every run of the same build, and needs no
+/// pointers to find. Not on the stack, and not in a module loaded twice.
+pub fn static_place(mods: &[Module], addr: u64) -> Option<PtrPath> {
+    let m = mods.iter().find(|m| m.start <= addr && addr < m.end && !m.stack && !m.ambiguous)?;
+    let code = m.readonly.iter().any(|&(start, to)| start <= addr && addr < to);
+    (!code).then(|| PtrPath { module: m.name.clone(), base: addr - m.start, offsets: Vec::new() })
 }
 
 /// Where most pointer paths lead now.
