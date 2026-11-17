@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 08:00+0000\n"
+"POT-Creation-Date: 2026-11-17 06:07+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
@@ -964,15 +964,15 @@ msgid "A new version of Ferret is out."
 msgstr "Ferret 有新版本发布。"
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1380
+#: src/gui/mod.rs:1397
 msgid "Restart"
 msgstr "重启"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1380
+#: src/gui/about.rs:200 src/gui/mod.rs:1397
 msgid "A newer version of Ferret is installed"
 msgstr "已安装更新版本的 Ferret"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1557
+#: src/gui/about.rs:205 src/gui/mod.rs:1574
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} 已可安装"
@@ -1406,23 +1406,23 @@ msgstr ","
 msgid "All Types"
 msgstr "所有类型"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1673
+#: src/gui/find.rs:241 src/gui/mod.rs:1690
 msgid "2 Bytes"
 msgstr "2 字节"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1669
+#: src/gui/find.rs:242 src/gui/mod.rs:1686
 msgid "4 Bytes"
 msgstr "4 字节"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1670
+#: src/gui/find.rs:243 src/gui/mod.rs:1687
 msgid "Float"
 msgstr "单浮点"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1671
+#: src/gui/find.rs:244 src/gui/mod.rs:1688
 msgid "Double"
 msgstr "双浮点"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1672
+#: src/gui/find.rs:245 src/gui/mod.rs:1689
 msgid "Encoded 4 Bytes"
 msgstr "编码的 4 字节"
 
@@ -2410,7 +2410,7 @@ msgstr "没有选择框"
 msgid "Type the number the game holds below, or click one in the picture."
 msgstr "请在下方输入游戏中的数字,或点击画面中的一个数字。"
 
-#: src/gui/find.rs:2485 src/gui/values.rs:564
+#: src/gui/find.rs:2485 src/gui/values.rs:594
 msgid "New value"
 msgstr "新值"
 
@@ -3341,131 +3341,138 @@ msgstr "正在运行的游戏"
 msgid "Pick the game to attach to. Ferret only works with single-player games."
 msgstr "选择要连接的游戏。Ferret 只适用于单人游戏。"
 
-#: src/gui/mod.rs:1067
+#: src/gui/mod.rs:1059
+msgid ""
+"Steam games: with Steam's overlay on, switching between the game and Ferret "
+"a few times can freeze the game. It's a bug in Steam right now. Turning the "
+"overlay off for that game in Steam avoids it."
+msgstr "Steam 游戏:开启 Steam 界面叠加时,在游戏和 Ferret 之间来回切换几次可能会让游戏卡死。这是 Steam 目前的一个错误。在 Steam 里为该游戏关闭界面叠加即可避免。"
+
+#: src/gui/mod.rs:1084
 msgid "No Games Running"
 msgstr "没有正在运行的游戏"
 
-#: src/gui/mod.rs:1068
+#: src/gui/mod.rs:1085
 msgid "Start a game and it shows up here."
 msgstr "启动一个游戏,它就会显示在这里。"
 
-#: src/gui/mod.rs:1360
+#: src/gui/mod.rs:1377
 msgid "Values"
 msgstr "数值"
 
-#: src/gui/mod.rs:1361
+#: src/gui/mod.rs:1378
 msgid "Find Value"
 msgstr "查找数值"
 
-#: src/gui/mod.rs:1363
+#: src/gui/mod.rs:1380
 msgid "Browse"
 msgstr "浏览"
 
-#: src/gui/mod.rs:1415
+#: src/gui/mod.rs:1432
 msgid "Game"
 msgstr "游戏"
 
-#: src/gui/mod.rs:1421
+#: src/gui/mod.rs:1438
 msgid "Ferret Could Not Start"
 msgstr "Ferret 无法启动"
 
-#: src/gui/mod.rs:1424
+#: src/gui/mod.rs:1441
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/gui/mod.rs:1646
+#: src/gui/mod.rs:1663
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names}和{last}"
 
-#: src/gui/mod.rs:1674
+#: src/gui/mod.rs:1691
 msgid "GameMaker number"
 msgstr "GameMaker 数字"
 
-#: src/gui/mod.rs:1675
+#: src/gui/mod.rs:1692
 msgid "Lua number"
 msgstr "Lua 数字"
 
-#: src/gui/mod.rs:1676
+#: src/gui/mod.rs:1693
 msgid "Python number"
 msgstr "Python 数字"
 
-#: src/gui/mod.rs:1677
+#: src/gui/mod.rs:1694
 msgid "JavaScript whole number"
 msgstr "JavaScript 整数"
 
-#: src/gui/mod.rs:1678
+#: src/gui/mod.rs:1695
 msgid "on/off flag"
 msgstr "开关值"
 
-#: src/gui/mod.rs:1679
+#: src/gui/mod.rs:1696
 msgid "JavaScript on/off flag"
 msgstr "JavaScript 开关值"
 
-#: src/gui/mod.rs:1680
+#: src/gui/mod.rs:1697
 msgid "Lua on/off flag"
 msgstr "Lua 开关值"
 
-#: src/gui/mod.rs:1681
+#: src/gui/mod.rs:1698
 msgid "Python on/off flag"
 msgstr "Python 开关值"
 
-#: src/gui/mod.rs:1682
+#: src/gui/mod.rs:1699
 msgid "1-byte whole number"
 msgstr "1 字节整数"
 
-#: src/gui/mod.rs:1683
+#: src/gui/mod.rs:1700
 msgid "8-byte whole number"
 msgstr "8 字节整数"
 
-#: src/gui/mod.rs:1684
+#: src/gui/mod.rs:1701
 msgid "JavaScript number"
 msgstr "JavaScript 数字"
 
-#: src/gui/mod.rs:1691
+#: src/gui/mod.rs:1708
 msgid "On"
 msgstr "开启"
 
-#: src/gui/mod.rs:1692 src/gui/values.rs:114 src/gui/values.rs:139
-#: src/gui/values.rs:615
+#: src/gui/mod.rs:1709 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/values.rs:645
 msgid "Off"
 msgstr "关闭"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1718
 #, rust-format
 msgid "at most {max}"
 msgstr "至多 {max}"
 
-#: src/gui/mod.rs:1702
+#: src/gui/mod.rs:1719
 #, rust-format
 msgid "at least {min}"
 msgstr "至少 {min}"
 
-#: src/gui/mod.rs:1703
+#: src/gui/mod.rs:1720
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "在 {min} 到 {max} 之间"
 
-#: src/gui/mod.rs:1704
+#: src/gui/mod.rs:1721
 msgid "unlimited"
 msgstr "无限制"
 
-#: src/gui/mod.rs:1710
+#: src/gui/mod.rs:1727
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
 msgstr[0] "{n} 类位置"
 
-#: src/gui/mod.rs:1717
+#: src/gui/mod.rs:1734
 msgid "It can be played with other people."
 msgstr "可以和其他人一起玩。"
 
-#: src/gui/mod.rs:1720
+#: src/gui/mod.rs:1737
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "它自带 {anticheat},目前没有运行。"
 
-#: src/gui/mod.rs:1724
+#: src/gui/mod.rs:1741
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3473,11 +3480,11 @@ msgstr ""
 "发行商会标记存档被修改过的账号：被标记的账号可能会被排除在排行榜、活动或合作"
 "模式之外。"
 
-#: src/gui/mod.rs:1729
+#: src/gui/mod.rs:1746
 msgid "Its scores go on online leaderboards that other players see."
 msgstr "它的分数会上传到其他玩家能看到的在线排行榜。"
 
-#: src/gui/mod.rs:1733
+#: src/gui/mod.rs:1750
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -4028,138 +4035,138 @@ msgstr ""
 "那么 Ferret 就可以修改它并让它保持在范围内。如果显示的是别的数字,请删除它并自"
 "己查找。"
 
-#: src/gui/values.rs:411
+#: src/gui/values.rs:426
 msgid "Drag to change the order"
 msgstr "拖动以调整顺序"
 
-#: src/gui/values.rs:459 src/gui/values.rs:570
+#: src/gui/values.rs:489 src/gui/values.rs:600
 msgid "Value"
 msgstr "数值"
 
-#: src/gui/values.rs:465
+#: src/gui/values.rs:495
 msgid "Keep It This Way"
 msgstr "保持现状"
 
-#: src/gui/values.rs:479
+#: src/gui/values.rs:509
 #, rust-format
 msgid "{name} turned on"
 msgstr "已开启 {name}"
 
-#: src/gui/values.rs:480
+#: src/gui/values.rs:510
 #, rust-format
 msgid "{name} turned off"
 msgstr "已关闭 {name}"
 
-#: src/gui/values.rs:507
+#: src/gui/values.rs:537
 #, rust-format
 msgid "{name} is no longer kept"
 msgstr "{name} 不再保持"
 
-#: src/gui/values.rs:508
+#: src/gui/values.rs:538
 #, rust-format
 msgid "{name} is kept on"
 msgstr "{name} 保持开启"
 
-#: src/gui/values.rs:509
+#: src/gui/values.rs:539
 #, rust-format
 msgid "{name} is kept off"
 msgstr "{name} 保持关闭"
 
-#: src/gui/values.rs:569
+#: src/gui/values.rs:599
 msgid "Set"
 msgstr "设置"
 
-#: src/gui/values.rs:583
+#: src/gui/values.rs:613
 #, rust-format
 msgid "{name} set to {n}"
 msgstr "{name} 已设为 {n}"
 
-#: src/gui/values.rs:615
+#: src/gui/values.rs:645
 msgid "Ferret leaves it alone"
 msgstr "Ferret 不管它"
 
-#: src/gui/values.rs:616
+#: src/gui/values.rs:646
 msgid "Lock"
 msgstr "锁定"
 
-#: src/gui/values.rs:616
+#: src/gui/values.rs:646
 msgid "Holds it at the number it is now"
 msgstr "把它固定在现在的数值"
 
-#: src/gui/values.rs:617
+#: src/gui/values.rs:647
 msgid "Don't Drop"
 msgstr "不减少"
 
-#: src/gui/values.rs:617
+#: src/gui/values.rs:647
 msgid ""
 "Never lets it drop below the number it is now; the game can still raise it"
 msgstr "不让它低于现在的数值;游戏仍然可以把它调高"
 
-#: src/gui/values.rs:618
+#: src/gui/values.rs:648
 msgid "Custom"
 msgstr "自定义"
 
-#: src/gui/values.rs:618
+#: src/gui/values.rs:648
 msgid "Your own least and most"
 msgstr "自己设定最小值和最大值"
 
-#: src/gui/values.rs:625
+#: src/gui/values.rs:655
 msgid "Keep It"
 msgstr "保持"
 
-#: src/gui/values.rs:636
+#: src/gui/values.rs:666
 msgid "At Most"
 msgstr "至多"
 
-#: src/gui/values.rs:641
+#: src/gui/values.rs:671
 msgid "No maximum: only At Least is kept"
 msgstr "无上限:只保持“至少”"
 
-#: src/gui/values.rs:647 src/gui/values.rs:696 src/gui/values.rs:718
+#: src/gui/values.rs:677 src/gui/values.rs:726 src/gui/values.rs:748
 msgid "No maximum"
 msgstr "无上限"
 
-#: src/gui/values.rs:651
+#: src/gui/values.rs:681
 msgid "At Least"
 msgstr "至少"
 
-#: src/gui/values.rs:652
+#: src/gui/values.rs:682
 msgid "0 means no minimum"
 msgstr "0 表示无下限"
 
-#: src/gui/values.rs:673
+#: src/gui/values.rs:703
 #, rust-format
 msgid "{name} is no longer limited"
 msgstr "{name} 不再受限制"
 
-#: src/gui/values.rs:674
+#: src/gui/values.rs:704
 #, rust-format
 msgid "{name} is locked at {n}"
 msgstr "{name} 已锁定在 {n}"
 
-#: src/gui/values.rs:675
+#: src/gui/values.rs:705
 #, rust-format
 msgid "{name} won't drop below {n}"
 msgstr "{name} 不会低于 {n}"
 
-#: src/gui/values.rs:676
+#: src/gui/values.rs:706
 #, rust-format
 msgid "{name} is kept {range}"
 msgstr "{name} 保持{range}"
 
-#: src/gui/values.rs:695
+#: src/gui/values.rs:725
 msgid "Lower than At Least: the range isn't changed"
 msgstr "低于“至少”:范围未更改"
 
-#: src/gui/values.rs:821
+#: src/gui/values.rs:851
 msgid "Find Them"
 msgstr "查找"
 
-#: src/gui/values.rs:823
+#: src/gui/values.rs:853
 msgid "More Like This"
 msgstr "更多同类"
 
-#: src/gui/values.rs:824
+#: src/gui/values.rs:854
 msgid ""
 "The game's other values of this kind, like your other powers or other units: "
 "Ferret finds them through the code that changes this one while you use them."

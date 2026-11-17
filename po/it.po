@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 08:00+0000\n"
+"POT-Creation-Date: 2026-11-17 06:07+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -1070,15 +1070,15 @@ msgid "A new version of Ferret is out."
 msgstr "È uscita una nuova versione di Ferret."
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1380
+#: src/gui/mod.rs:1397
 msgid "Restart"
 msgstr "Riavvia"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1380
+#: src/gui/about.rs:200 src/gui/mod.rs:1397
 msgid "A newer version of Ferret is installed"
 msgstr "È installata una versione più recente di Ferret"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1557
+#: src/gui/about.rs:205 src/gui/mod.rs:1574
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} è pronto per l’installazione"
@@ -1539,23 +1539,23 @@ msgstr "."
 msgid "All Types"
 msgstr "Tutti i tipi"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1673
+#: src/gui/find.rs:241 src/gui/mod.rs:1690
 msgid "2 Bytes"
 msgstr "2 byte"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1669
+#: src/gui/find.rs:242 src/gui/mod.rs:1686
 msgid "4 Bytes"
 msgstr "4 byte"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1670
+#: src/gui/find.rs:243 src/gui/mod.rs:1687
 msgid "Float"
 msgstr "Float"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1671
+#: src/gui/find.rs:244 src/gui/mod.rs:1688
 msgid "Double"
 msgstr "Double"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1672
+#: src/gui/find.rs:245 src/gui/mod.rs:1689
 msgid "Encoded 4 Bytes"
 msgstr "4 byte codificati"
 
@@ -2644,7 +2644,7 @@ msgstr ""
 "Digita qui sotto il numero che contiene il gioco, oppure fai clic su uno "
 "nell'immagine."
 
-#: src/gui/find.rs:2485 src/gui/values.rs:564
+#: src/gui/find.rs:2485 src/gui/values.rs:594
 msgid "New value"
 msgstr "Nuovo valore"
 
@@ -3661,132 +3661,139 @@ msgstr ""
 "Scegli il gioco a cui collegarti. Ferret funziona solo con i giochi per "
 "giocatore singolo."
 
-#: src/gui/mod.rs:1067
+#: src/gui/mod.rs:1059
+msgid ""
+"Steam games: with Steam's overlay on, switching between the game and Ferret "
+"a few times can freeze the game. It's a bug in Steam right now. Turning the "
+"overlay off for that game in Steam avoids it."
+msgstr "Giochi di Steam: con l'overlay di Steam attivo, passare più volte dal gioco a Ferret può bloccare il gioco. Al momento è un bug di Steam. Disattivare l'overlay per quel gioco in Steam lo evita."
+
+#: src/gui/mod.rs:1084
 msgid "No Games Running"
 msgstr "Nessun gioco in esecuzione"
 
-#: src/gui/mod.rs:1068
+#: src/gui/mod.rs:1085
 msgid "Start a game and it shows up here."
 msgstr "Avvia un gioco e comparirà qui."
 
-#: src/gui/mod.rs:1360
+#: src/gui/mod.rs:1377
 msgid "Values"
 msgstr "Valori"
 
-#: src/gui/mod.rs:1361
+#: src/gui/mod.rs:1378
 msgid "Find Value"
 msgstr "Trova valore"
 
-#: src/gui/mod.rs:1363
+#: src/gui/mod.rs:1380
 msgid "Browse"
 msgstr "Sfoglia"
 
-#: src/gui/mod.rs:1415
+#: src/gui/mod.rs:1432
 msgid "Game"
 msgstr "Gioco"
 
-#: src/gui/mod.rs:1421
+#: src/gui/mod.rs:1438
 msgid "Ferret Could Not Start"
 msgstr "Ferret non è riuscito ad avviarsi"
 
-#: src/gui/mod.rs:1424
+#: src/gui/mod.rs:1441
 msgid "Refresh"
 msgstr "Aggiorna"
 
-#: src/gui/mod.rs:1646
+#: src/gui/mod.rs:1663
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names} e {last}"
 
-#: src/gui/mod.rs:1674
+#: src/gui/mod.rs:1691
 msgid "GameMaker number"
 msgstr "Numero GameMaker"
 
-#: src/gui/mod.rs:1675
+#: src/gui/mod.rs:1692
 msgid "Lua number"
 msgstr "Numero Lua"
 
-#: src/gui/mod.rs:1676
+#: src/gui/mod.rs:1693
 msgid "Python number"
 msgstr "Numero Python"
 
-#: src/gui/mod.rs:1677
+#: src/gui/mod.rs:1694
 msgid "JavaScript whole number"
 msgstr "Numero intero JavaScript"
 
-#: src/gui/mod.rs:1678
+#: src/gui/mod.rs:1695
 msgid "on/off flag"
 msgstr "valore attivo/disattivato"
 
-#: src/gui/mod.rs:1679
+#: src/gui/mod.rs:1696
 msgid "JavaScript on/off flag"
 msgstr "valore attivo/disattivato JavaScript"
 
-#: src/gui/mod.rs:1680
+#: src/gui/mod.rs:1697
 msgid "Lua on/off flag"
 msgstr "valore attivo/disattivato Lua"
 
-#: src/gui/mod.rs:1681
+#: src/gui/mod.rs:1698
 msgid "Python on/off flag"
 msgstr "valore attivo/disattivato Python"
 
-#: src/gui/mod.rs:1682
+#: src/gui/mod.rs:1699
 msgid "1-byte whole number"
 msgstr "numero intero da 1 byte"
 
-#: src/gui/mod.rs:1683
+#: src/gui/mod.rs:1700
 msgid "8-byte whole number"
 msgstr "numero intero a 8 byte"
 
-#: src/gui/mod.rs:1684
+#: src/gui/mod.rs:1701
 msgid "JavaScript number"
 msgstr "numero JavaScript"
 
-#: src/gui/mod.rs:1691
+#: src/gui/mod.rs:1708
 msgid "On"
 msgstr "Attivato"
 
-#: src/gui/mod.rs:1692 src/gui/values.rs:114 src/gui/values.rs:139
-#: src/gui/values.rs:615
+#: src/gui/mod.rs:1709 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/values.rs:645
 msgid "Off"
 msgstr "Disattivato"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1718
 #, rust-format
 msgid "at most {max}"
 msgstr "al massimo {max}"
 
-#: src/gui/mod.rs:1702
+#: src/gui/mod.rs:1719
 #, rust-format
 msgid "at least {min}"
 msgstr "almeno {min}"
 
-#: src/gui/mod.rs:1703
+#: src/gui/mod.rs:1720
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "tra {min} e {max}"
 
-#: src/gui/mod.rs:1704
+#: src/gui/mod.rs:1721
 msgid "unlimited"
 msgstr "senza limiti"
 
-#: src/gui/mod.rs:1710
+#: src/gui/mod.rs:1727
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
 msgstr[0] "un tipo di posizione"
 msgstr[1] "{n} tipi di posizioni"
 
-#: src/gui/mod.rs:1717
+#: src/gui/mod.rs:1734
 msgid "It can be played with other people."
 msgstr "Si può giocare con altre persone."
 
-#: src/gui/mod.rs:1720
+#: src/gui/mod.rs:1737
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "Include {anticheat}, che ora non è in esecuzione."
 
-#: src/gui/mod.rs:1724
+#: src/gui/mod.rs:1741
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3794,12 +3801,12 @@ msgstr ""
 "Il suo editore segnala gli account i cui salvataggi sono stati modificati: "
 "un account segnalato può essere escluso da classifiche, eventi o cooperativa."
 
-#: src/gui/mod.rs:1729
+#: src/gui/mod.rs:1746
 msgid "Its scores go on online leaderboards that other players see."
 msgstr ""
 "I suoi punteggi finiscono in classifiche online che vedono altri giocatori."
 
-#: src/gui/mod.rs:1733
+#: src/gui/mod.rs:1750
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -4394,140 +4401,140 @@ msgstr ""
 "Allora Ferret può cambiarlo e mantenerlo nell'intervallo. Se mostra un altro "
 "numero, rimuovilo e trovalo tu."
 
-#: src/gui/values.rs:411
+#: src/gui/values.rs:426
 msgid "Drag to change the order"
 msgstr "Trascina per cambiare l'ordine"
 
-#: src/gui/values.rs:459 src/gui/values.rs:570
+#: src/gui/values.rs:489 src/gui/values.rs:600
 msgid "Value"
 msgstr "Valore"
 
-#: src/gui/values.rs:465
+#: src/gui/values.rs:495
 msgid "Keep It This Way"
 msgstr "Tienilo così"
 
-#: src/gui/values.rs:479
+#: src/gui/values.rs:509
 #, rust-format
 msgid "{name} turned on"
 msgstr "{name} attivato"
 
-#: src/gui/values.rs:480
+#: src/gui/values.rs:510
 #, rust-format
 msgid "{name} turned off"
 msgstr "{name} disattivato"
 
-#: src/gui/values.rs:507
+#: src/gui/values.rs:537
 #, rust-format
 msgid "{name} is no longer kept"
 msgstr "{name} non è più mantenuto"
 
-#: src/gui/values.rs:508
+#: src/gui/values.rs:538
 #, rust-format
 msgid "{name} is kept on"
 msgstr "{name} è mantenuto attivo"
 
-#: src/gui/values.rs:509
+#: src/gui/values.rs:539
 #, rust-format
 msgid "{name} is kept off"
 msgstr "{name} è mantenuto disattivato"
 
-#: src/gui/values.rs:569
+#: src/gui/values.rs:599
 msgid "Set"
 msgstr "Imposta"
 
-#: src/gui/values.rs:583
+#: src/gui/values.rs:613
 #, rust-format
 msgid "{name} set to {n}"
 msgstr "{name} impostato a {n}"
 
-#: src/gui/values.rs:615
+#: src/gui/values.rs:645
 msgid "Ferret leaves it alone"
 msgstr "Ferret non lo tocca"
 
-#: src/gui/values.rs:616
+#: src/gui/values.rs:646
 msgid "Lock"
 msgstr "Blocca"
 
-#: src/gui/values.rs:616
+#: src/gui/values.rs:646
 msgid "Holds it at the number it is now"
 msgstr "Lo tiene fermo al numero che ha adesso"
 
-#: src/gui/values.rs:617
+#: src/gui/values.rs:647
 msgid "Don't Drop"
 msgstr "Non scendere"
 
-#: src/gui/values.rs:617
+#: src/gui/values.rs:647
 msgid ""
 "Never lets it drop below the number it is now; the game can still raise it"
 msgstr ""
 "Non lo lascia mai scendere sotto il numero che ha adesso; il gioco può "
 "ancora aumentarlo"
 
-#: src/gui/values.rs:618
+#: src/gui/values.rs:648
 msgid "Custom"
 msgstr "Personalizzato"
 
-#: src/gui/values.rs:618
+#: src/gui/values.rs:648
 msgid "Your own least and most"
 msgstr "Il tuo minimo e massimo"
 
-#: src/gui/values.rs:625
+#: src/gui/values.rs:655
 msgid "Keep It"
 msgstr "Tienilo"
 
-#: src/gui/values.rs:636
+#: src/gui/values.rs:666
 msgid "At Most"
 msgstr "Al massimo"
 
-#: src/gui/values.rs:641
+#: src/gui/values.rs:671
 msgid "No maximum: only At Least is kept"
 msgstr "Nessun massimo: viene mantenuto solo Almeno"
 
-#: src/gui/values.rs:647 src/gui/values.rs:696 src/gui/values.rs:718
+#: src/gui/values.rs:677 src/gui/values.rs:726 src/gui/values.rs:748
 msgid "No maximum"
 msgstr "Nessun massimo"
 
-#: src/gui/values.rs:651
+#: src/gui/values.rs:681
 msgid "At Least"
 msgstr "Almeno"
 
-#: src/gui/values.rs:652
+#: src/gui/values.rs:682
 msgid "0 means no minimum"
 msgstr "0 significa nessun minimo"
 
-#: src/gui/values.rs:673
+#: src/gui/values.rs:703
 #, rust-format
 msgid "{name} is no longer limited"
 msgstr "{name} non è più limitato"
 
-#: src/gui/values.rs:674
+#: src/gui/values.rs:704
 #, rust-format
 msgid "{name} is locked at {n}"
 msgstr "{name} è bloccato a {n}"
 
-#: src/gui/values.rs:675
+#: src/gui/values.rs:705
 #, rust-format
 msgid "{name} won't drop below {n}"
 msgstr "{name} non scenderà sotto {n}"
 
-#: src/gui/values.rs:676
+#: src/gui/values.rs:706
 #, rust-format
 msgid "{name} is kept {range}"
 msgstr "{name} è mantenuto {range}"
 
-#: src/gui/values.rs:695
+#: src/gui/values.rs:725
 msgid "Lower than At Least: the range isn't changed"
 msgstr "Minore di Almeno: l'intervallo non viene cambiato"
 
-#: src/gui/values.rs:821
+#: src/gui/values.rs:851
 msgid "Find Them"
 msgstr "Trovali"
 
-#: src/gui/values.rs:823
+#: src/gui/values.rs:853
 msgid "More Like This"
 msgstr "Altri come questo"
 
-#: src/gui/values.rs:824
+#: src/gui/values.rs:854
 msgid ""
 "The game's other values of this kind, like your other powers or other units: "
 "Ferret finds them through the code that changes this one while you use them."

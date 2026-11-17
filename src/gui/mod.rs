@@ -1049,6 +1049,23 @@ fn games_page(ui_list: &gtk::ListBox, stack: &gtk::Stack, error: &adw::StatusPag
         .description(tr!("Pick the game to attach to. Ferret only works with single-player games."))
         .build();
     group.add(ui_list);
+    // Steam's overlay freezes a game switched away from and back a few times (Steam's bug,
+    // steam-for-linux#13682; From Dust did with Ferret): said here until Steam fixes it (the
+    // user's ask). Linux only: it is the Linux client's bug.
+    let overlay = gtk::Box::builder().spacing(10).margin_top(18).visible(cfg!(unix)).build();
+    overlay.append(&gtk::Image::builder().icon_name("dialog-warning-symbolic").valign(gtk::Align::Start).css_classes(["warning"]).build());
+    overlay.append(
+        &gtk::Label::builder()
+            .label(tr!("Steam games: with Steam's overlay on, switching between the game and Ferret a few times can freeze the game. It's a bug in Steam right now. Turning the overlay off for that game in Steam avoids it."))
+            .wrap(true)
+            .xalign(0.0)
+            .hexpand(true)
+            .css_classes(["dim-label", "caption"])
+            .build(),
+    );
+    let content = gtk::Box::builder().orientation(gtk::Orientation::Vertical).build();
+    content.append(&group);
+    content.append(&overlay);
     let list = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
         .child(
@@ -1058,7 +1075,7 @@ fn games_page(ui_list: &gtk::ListBox, stack: &gtk::Stack, error: &adw::StatusPag
                 .margin_bottom(24)
                 .margin_start(12)
                 .margin_end(12)
-                .child(&group)
+                .child(&content)
                 .build(),
         )
         .build();
