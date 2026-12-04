@@ -96,6 +96,70 @@ mod velopack_updates {
     /// while the helper might be tracing a game).
     pub fn on_start() {
         VelopackApp::build().run();
+        std::thread::spawn(shortcuts_to_launcher);
+    }
+
+    /// Points Ferret's shortcuts (desktop, Start menu, pinned to the taskbar) at the launcher,
+    /// `Ferret.exe` in the install folder, which always starts the installed version. Velopack
+    /// makes them for `current\bin\ferret.exe`, inside the folder an update replaces, and leaves
+    /// alone a shortcut whose program exists, so once moved they stay. Only an installed Ferret
+    /// (`<install>\current\bin\ferret.exe` with the launcher there); done at every start because
+    /// Velopack adds its shortcuts after its install hook.
+    fn shortcuts_to_launcher() {
+        use windows::core::{Interface, GUID, HSTRING, PCWSTR};
+        use windows::Win32::System::Com::{
+            CoCreateInstance, CoInitializeEx, CoTaskMemFree, IPersistFile, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, STGM_READWRITE,
+        };
+        use windows::Win32::UI::Shell::{
+            IShellLinkW, SHGetKnownFolderPath, ShellLink, FOLDERID_Desktop, FOLDERID_Programs, FOLDERID_RoamingAppData, KNOWN_FOLDER_FLAG,
+        };
+        let Ok(exe) = std::env::current_exe() else { return };
+        let Some(root) = exe.ancestors().nth(3) else { return };
+        let launcher = root.join("Ferret.exe");
+        if !exe.starts_with(root.join("current")) || !launcher.is_file() || !root.join("Update.exe").is_file() {
+            return;
+        }
+        let folder = |id: &GUID| unsafe {
+            let p = SHGetKnownFolderPath(id, KNOWN_FOLDER_FLAG(0), None).ok()?;
+            let path = p.to_string().ok().map(std::path::PathBuf::from);
+            CoTaskMemFree(Some(p.as_ptr() as _));
+            path
+        };
+        let mut folders: Vec<std::path::PathBuf> = [&FOLDERID_Desktop, &FOLDERID_Programs].into_iter().filter_map(folder).collect();
+        if let Some(roaming) = folder(&FOLDERID_RoamingAppData) {
+            folders.push(roaming.join(r"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"));
+        }
+        let same = |a: &std::path::Path| a.to_string_lossy().replace('/', "\\").eq_ignore_ascii_case(&exe.to_string_lossy().replace('/', "\\"));
+        unsafe {
+            let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+            for dir in folders {
+                let Ok(files) = std::fs::read_dir(&dir) else { continue };
+                for file in files.flatten().map(|f| f.path()).filter(|f| f.extension().is_some_and(|e| e.eq_ignore_ascii_case("lnk"))) {
+                    let Ok(link) = CoCreateInstance::<_, IShellLinkW>(&ShellLink, None, CLSCTX_INPROC_SERVER) else { return };
+                    let Ok(stored) = link.cast::<IPersistFile>() else { return };
+                    let name = HSTRING::from(file.as_os_str());
+                    if stored.Load(PCWSTR(name.as_ptr()), STGM_READWRITE).is_err() {
+                        continue;
+                    }
+                    let mut target = [0u16; 1024];
+                    if link.GetPath(&mut target, std::ptr::null_mut(), 0).is_err() {
+                        continue;
+                    }
+                    let len = target.iter().position(|c| *c == 0).unwrap_or(0);
+                    if !same(std::path::Path::new(&String::from_utf16_lossy(&target[..len]))) {
+                        continue;
+                    }
+                    let to = HSTRING::from(launcher.as_os_str());
+                    let at = HSTRING::from(root.as_os_str());
+                    if link.SetPath(PCWSTR(to.as_ptr())).is_ok()
+                        && link.SetIconLocation(PCWSTR(to.as_ptr()), 0).is_ok()
+                        && link.SetWorkingDirectory(PCWSTR(at.as_ptr())).is_ok()
+                    {
+                        let _ = stored.Save(PCWSTR(name.as_ptr()), true);
+                    }
+                }
+            }
+        }
     }
 
     /// The feed: the update site's, or FERRET_UPDATE_FEED's (tests: a folder `vpk pack` wrote to).

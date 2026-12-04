@@ -72,13 +72,14 @@ cp data/windows/ferret.ico $out/
 
 # The installer, the portable zip and the update feed, by Velopack's vpk (update.rs): installs
 # per user into %LOCALAPPDATA%\Petru101.Ferret (not Ferret's data folder: an uninstall deletes
-# its own), a Start menu shortcut. The feed's folder keeps earlier releases (VPK_RELEASES), so
+# its own), a Start menu and a desktop shortcut (Ferret points both at the launcher when it
+# starts: update.rs). The feed's folder keeps earlier releases (VPK_RELEASES), so
 # each pack adds a delta from the one before; it is copied to the update site's windows/.
 releases=${VPK_RELEASES:-/c/dev/velopack-releases}
 mkdir -p "$releases"
 DOTNET_ROOT='C:\dev\dotnet' /c/dev/vpk/vpk.exe pack --packId Petru101.Ferret --packVersion "$ver" \
     --runtime win-x64 --packDir "$(cygpath -w "$PWD/$out")" --mainExe 'bin\ferret.exe' --packTitle Ferret --packAuthors 'Petru Mare' \
-    --icon "$(cygpath -w "$PWD/data/windows/ferret.ico")" --shortcuts StartMenuRoot --outputDir "$(cygpath -w "$releases")"
+    --icon "$(cygpath -w "$PWD/data/windows/ferret.ico")" --shortcuts Desktop,StartMenuRoot --outputDir "$(cygpath -w "$releases")"
 cp "$releases/Petru101.Ferret-win-Setup.exe" "dist/Ferret-$ver-setup.exe"
 cp "$releases/Petru101.Ferret-win-Portable.zip" "dist/Ferret-$ver-portable.zip"
 ls -la dist "$releases"
