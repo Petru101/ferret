@@ -50,12 +50,14 @@ pub fn menu_button() -> gtk::MenuButton {
     menu.append_section(None, &export);
     menu.append_section(None, &import);
     menu.append_section(None, &feedback_section());
-    gtk::MenuButton::builder()
+    let button = gtk::MenuButton::builder()
         .icon_name("open-menu-symbolic")
         .tooltip_text(tr!("Main Menu"))
         .menu_model(&menu)
         .primary(true)
-        .build()
+        .build();
+    super::style::add_to(&button, &menu);
+    button
 }
 
 /// Send Feedback, and Quit Ferret: closing the window keeps Ferret running hidden while it
@@ -70,12 +72,16 @@ fn feedback_section() -> gio::Menu {
 
 /// The games page's menu: feedback only (sharing needs a game).
 pub fn games_menu_button() -> gtk::MenuButton {
-    gtk::MenuButton::builder()
+    let menu = gio::Menu::new();
+    menu.append_section(None, &feedback_section());
+    let button = gtk::MenuButton::builder()
         .icon_name("open-menu-symbolic")
         .tooltip_text(tr!("Main Menu"))
-        .menu_model(&feedback_section())
+        .menu_model(&menu)
         .primary(true)
-        .build()
+        .build();
+    super::style::add_to(&button, &menu);
+    button
 }
 
 pub fn add_actions(app: &adw::Application, ui: &Rc<Ui>) {

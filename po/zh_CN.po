@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 06:07+0000\n"
+"POT-Creation-Date: 2026-12-04 01:07+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
@@ -964,15 +964,15 @@ msgid "A new version of Ferret is out."
 msgstr "Ferret 有新版本发布。"
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1397
+#: src/gui/mod.rs:1407
 msgid "Restart"
 msgstr "重启"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1397
+#: src/gui/about.rs:200 src/gui/mod.rs:1407
 msgid "A newer version of Ferret is installed"
 msgstr "已安装更新版本的 Ferret"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1574
+#: src/gui/about.rs:205 src/gui/mod.rs:1584
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} 已可安装"
@@ -1076,7 +1076,7 @@ msgstr ""
 "Ferret 的作者。Ferret 没有跟踪或使用统计，它用来读取数字的游戏画面也只留在这"
 "台电脑上。下面的每个站点都能看到你的网络地址。"
 
-#: src/gui/about.rs:294 src/gui/share.rs:66
+#: src/gui/about.rs:294 src/gui/share.rs:68
 msgid "About Ferret"
 msgstr "关于 Ferret"
 
@@ -1332,8 +1332,8 @@ msgstr "每次你打开游戏时，Ferret 都会按这个名称再次找到它�
 
 #: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:272
 #: src/gui/find.rs:2810 src/gui/guide.rs:165 src/gui/guide.rs:646
-#: src/gui/guide.rs:652 src/gui/share.rs:258 src/gui/share.rs:449
-#: src/gui/share.rs:477 src/gui/values.rs:162 src/gui/values.rs:203
+#: src/gui/guide.rs:652 src/gui/share.rs:264 src/gui/share.rs:455
+#: src/gui/share.rs:483 src/gui/values.rs:162 src/gui/values.rs:203
 msgid "Cancel"
 msgstr "取消"
 
@@ -1406,23 +1406,23 @@ msgstr ","
 msgid "All Types"
 msgstr "所有类型"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1690
+#: src/gui/find.rs:241 src/gui/mod.rs:1700
 msgid "2 Bytes"
 msgstr "2 字节"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1686
+#: src/gui/find.rs:242 src/gui/mod.rs:1696
 msgid "4 Bytes"
 msgstr "4 字节"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1687
+#: src/gui/find.rs:243 src/gui/mod.rs:1697
 msgid "Float"
 msgstr "单浮点"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1688
+#: src/gui/find.rs:244 src/gui/mod.rs:1698
 msgid "Double"
 msgstr "双浮点"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1689
+#: src/gui/find.rs:245 src/gui/mod.rs:1699
 msgid "Encoded 4 Bytes"
 msgstr "编码的 4 字节"
 
@@ -2679,11 +2679,11 @@ msgstr "检查中"
 msgid "Hands off: don't change anything in the game yet"
 msgstr "别动:先不要改变游戏中的任何东西"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:989
+#: src/gui/guide.rs:212 src/gui/mod.rs:990
 msgid "Click the number you want to find"
 msgstr "点击你想查找的数字"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:989
+#: src/gui/guide.rs:212 src/gui/mod.rs:990
 msgid "In the picture of your game below, or drag a box around it."
 msgstr "在下方的游戏画面中,或者在它周围拖出一个框。"
 
@@ -3039,70 +3039,70 @@ msgstr "不离开游戏就能开关限制和搜索。它们还没有设置:你�
 msgid "Set Up Hotkeys…"
 msgstr "设置快捷键……"
 
-#: src/gui/mod.rs:235
+#: src/gui/mod.rs:236
 #, rust-format
 msgid "Ferret hit a bug and stopped: {what}"
 msgstr "Ferret 遇到了一个错误并已停止:{what}"
 
-#: src/gui/mod.rs:329 src/gui/mod.rs:342
+#: src/gui/mod.rs:330 src/gui/mod.rs:343
 msgid "Ferret Is Still Running"
 msgstr "Ferret 仍在运行"
 
-#: src/gui/mod.rs:330 src/gui/mod.rs:343
+#: src/gui/mod.rs:331 src/gui/mod.rs:344
 #, rust-format
 msgid ""
 "It keeps {values} in range while you play, and quits when the game does."
 msgstr "它会在你玩游戏时让 {values} 保持在范围内,并在游戏退出时退出。"
 
-#: src/gui/mod.rs:331 src/gui/mod.rs:345 src/gui/mod.rs:645 src/gui/mod.rs:660
-#: src/gui/mod.rs:681 src/gui/mod.rs:695 src/gui/share.rs:67
+#: src/gui/mod.rs:332 src/gui/mod.rs:346 src/gui/mod.rs:646 src/gui/mod.rs:661
+#: src/gui/mod.rs:682 src/gui/mod.rs:696 src/gui/share.rs:69
 msgid "Quit Ferret"
 msgstr "退出 Ferret"
 
-#: src/gui/mod.rs:381
+#: src/gui/mod.rs:382
 #, rust-format
 msgid "To keep {values} in range while you play"
 msgstr "在你玩游戏时让 {values} 保持在范围内"
 
-#: src/gui/mod.rs:408
+#: src/gui/mod.rs:409
 #, rust-format
 msgid "Keeping {values} in range"
 msgstr "正在让 {values} 保持在范围内"
 
-#: src/gui/mod.rs:430 src/gui/mod.rs:431 src/gui/mod.rs:433 src/gui/mod.rs:434
-#: src/gui/mod.rs:435 src/gui/mod.rs:436
+#: src/gui/mod.rs:431 src/gui/mod.rs:432 src/gui/mod.rs:434 src/gui/mod.rs:435
+#: src/gui/mod.rs:436 src/gui/mod.rs:437
 msgid "Can't search yet"
 msgstr "还不能搜索"
 
-#: src/gui/mod.rs:430 src/gui/mod.rs:433
+#: src/gui/mod.rs:431 src/gui/mod.rs:434
 msgid "Open the game in Ferret first."
 msgstr "请先在 Ferret 中打开游戏。"
 
-#: src/gui/mod.rs:432
+#: src/gui/mod.rs:433
 msgid "Can't scan again yet"
 msgstr "还不能再次扫描"
 
-#: src/gui/mod.rs:511
+#: src/gui/mod.rs:512
 msgid "Allow With Your Password"
 msgstr "用密码允许"
 
-#: src/gui/mod.rs:544 src/gui/tips.rs:104
+#: src/gui/mod.rs:545 src/gui/tips.rs:103
 msgid "Close"
 msgstr "关闭"
 
-#: src/gui/mod.rs:562
+#: src/gui/mod.rs:563
 msgid ""
 "Only change values while you play alone and offline. If anti-cheat starts in "
 "the game, Ferret lets go of it at once."
 msgstr ""
 "只在单人离线游玩时修改数值。如果游戏中启动了反作弊,Ferret 会立刻放开它。"
 
-#: src/gui/mod.rs:565
+#: src/gui/mod.rs:566
 #, rust-format
 msgid "{name} has online features"
 msgstr "{name} 有联网功能"
 
-#: src/gui/mod.rs:579
+#: src/gui/mod.rs:580
 #, rust-format
 msgid ""
 "{name} uses {scrambler}, which keeps its numbers scrambled in memory. Ferret "
@@ -3113,32 +3113,32 @@ msgstr ""
 "其中的大部分:它找到的明文副本是游戏会改回去的诱饵,而修改它们可能会被游戏察"
 "觉。"
 
-#: src/gui/mod.rs:585
+#: src/gui/mod.rs:586
 #, rust-format
 msgid "{name} hides its numbers"
 msgstr "{name} 隐藏了它的数字"
 
-#: src/gui/mod.rs:639
+#: src/gui/mod.rs:640
 msgid "Valve Anti-Cheat"
 msgstr "Valve 反作弊（VAC）"
 
-#: src/gui/mod.rs:643
+#: src/gui/mod.rs:644
 #, rust-format
 msgid "{game} has anti-cheat"
 msgstr "{game} 有反作弊"
 
-#: src/gui/mod.rs:644
+#: src/gui/mod.rs:645
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while you play it."
 msgstr "有些反作弊会在整台电脑上查找作弊工具。玩这个游戏时请退出 Ferret。"
 
-#: src/gui/mod.rs:653
+#: src/gui/mod.rs:654
 #, rust-format
 msgid "Quit Ferret While You Play {game}?"
 msgstr "玩 {game} 时退出 Ferret？"
 
-#: src/gui/mod.rs:655
+#: src/gui/mod.rs:656
 #, rust-format
 msgid ""
 "{game} runs {anticheat}. Some anti-cheat looks for cheat tools anywhere on "
@@ -3150,27 +3150,27 @@ msgstr ""
 "的工具，并可能因此封号。Ferret 不会打开这个游戏，但最安全的做法是在玩它时退"
 "出 Ferret。"
 
-#: src/gui/mod.rs:660 src/gui/mod.rs:695
+#: src/gui/mod.rs:661 src/gui/mod.rs:696
 msgid "Keep Ferret Open"
 msgstr "保持 Ferret 打开"
 
-#: src/gui/mod.rs:679
+#: src/gui/mod.rs:680
 #, rust-format
 msgid "{anticheat} is running"
 msgstr "{anticheat} 正在运行"
 
-#: src/gui/mod.rs:680
+#: src/gui/mod.rs:681
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while it runs."
 msgstr "有些反作弊会在整台电脑上查找作弊工具。它运行期间请退出 Ferret。"
 
-#: src/gui/mod.rs:689
+#: src/gui/mod.rs:690
 #, rust-format
 msgid "Quit Ferret While {anticheat} Runs?"
 msgstr "在 {anticheat} 运行期间退出 Ferret？"
 
-#: src/gui/mod.rs:691
+#: src/gui/mod.rs:692
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Some anti-cheat looks for cheat "
@@ -3182,46 +3182,46 @@ msgstr ""
 "不碰它们游戏的工具，并可能因此封号。它运行期间 Ferret 不会打开任何游戏，但最"
 "安全的做法是退出 Ferret。"
 
-#: src/gui/mod.rs:715
+#: src/gui/mod.rs:716
 #, rust-format
 msgid "{name} started again: opening it"
 msgstr "{name} 再次启动了:正在打开"
 
-#: src/gui/mod.rs:737
+#: src/gui/mod.rs:738
 #, rust-format
 msgid "Process {pid}"
 msgstr "进程 {pid}"
 
-#: src/gui/mod.rs:739
+#: src/gui/mod.rs:740
 #, rust-format
 msgid "Steam app {id}"
 msgstr "Steam 应用 {id}"
 
-#: src/gui/mod.rs:752
+#: src/gui/mod.rs:753
 msgid "Needs your password"
 msgstr "需要你的密码"
 
-#: src/gui/mod.rs:753
+#: src/gui/mod.rs:754
 msgid "Blocked by your system until it restarts"
 msgstr "被系统阻止，重启前无法使用"
 
-#: src/gui/mod.rs:760
+#: src/gui/mod.rs:761
 #, rust-format
 msgid "{anticheat} is running. Ferret won't attach while anti-cheat runs."
 msgstr "{anticheat} 正在运行。反作弊运行期间 Ferret 不会连接。"
 
-#: src/gui/mod.rs:762
+#: src/gui/mod.rs:763
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Ferret won't attach to any game "
 "while it runs."
 msgstr "{anticheat} 正在你的电脑上运行。它运行期间 Ferret 不会连接任何游戏。"
 
-#: src/gui/mod.rs:764
+#: src/gui/mod.rs:765
 msgid "Online-only game. Ferret won't attach to online games."
 msgstr "仅限联网的游戏。Ferret 不会连接联网游戏。"
 
-#: src/gui/mod.rs:766
+#: src/gui/mod.rs:767
 msgid ""
 "Uses Valve Anti-Cheat. Ferret won't attach to it. Source games started with "
 "-insecure in their launch options are allowed."
@@ -3229,36 +3229,36 @@ msgstr ""
 "使用 Valve Anti-Cheat。Ferret 不会连接它。允许在启动选项中带 -insecure 启动"
 "的 Source 游戏。"
 
-#: src/gui/mod.rs:769
+#: src/gui/mod.rs:770
 msgid ""
 "This game flags edited characters when they go online. Ferret won't attach "
 "to it."
 msgstr "这个游戏会在角色联网时标记被修改过的角色。Ferret 不会连接它。"
 
-#: src/gui/mod.rs:778
+#: src/gui/mod.rs:779
 msgid "Online features"
 msgstr "联网功能"
 
-#: src/gui/mod.rs:799 src/gui/phase.rs:44
+#: src/gui/mod.rs:800 src/gui/phase.rs:44
 #, rust-format
 msgid "Opening {game}…"
 msgstr "正在打开 {game}……"
 
-#: src/gui/mod.rs:878
+#: src/gui/mod.rs:879
 #, rust-format
 msgid "{name} closed. Ferret opens it again when it starts."
 msgstr "{name} 已关闭。它再次启动时 Ferret 会重新打开它。"
 
-#: src/gui/mod.rs:879
+#: src/gui/mod.rs:880
 #, rust-format
 msgid "{name} closed"
 msgstr "{name} 已关闭"
 
-#: src/gui/mod.rs:879
+#: src/gui/mod.rs:880
 msgid "Ferret opens it again when it starts."
 msgstr "它再次启动时 Ferret 会重新打开它。"
 
-#: src/gui/mod.rs:885
+#: src/gui/mod.rs:886
 #, rust-format
 msgid ""
 "Ferret's helper stopped and started again. {name} keeps its values in range; "
@@ -3267,17 +3267,17 @@ msgstr ""
 "Ferret 的辅助程序停止后已重新启动。{name} 的数值仍保持在范围内;正在进行的搜索"
 "需要重新开始。"
 
-#: src/gui/mod.rs:894 src/gui/mod.rs:905
+#: src/gui/mod.rs:895 src/gui/mod.rs:906
 #, rust-format
 msgid "Ferret let go of {name}"
 msgstr "Ferret 已放开 {name}"
 
-#: src/gui/mod.rs:894
+#: src/gui/mod.rs:895
 #, rust-format
 msgid "Ferret's helper stopped, and the new one couldn't open the game: {why}"
 msgstr "Ferret 的辅助程序停止了,新的辅助程序无法打开游戏:{why}"
 
-#: src/gui/mod.rs:908
+#: src/gui/mod.rs:909
 #, rust-format
 msgid ""
 "{anticheat} started in {name}. Ferret stopped keeping values in range and "
@@ -3286,7 +3286,7 @@ msgstr ""
 "{anticheat} 在 {name} 中启动了。Ferret 已停止让数值保持在范围内,并且在反作弊"
 "运行期间不会修改游戏中的任何东西。"
 
-#: src/gui/mod.rs:914
+#: src/gui/mod.rs:915
 #, rust-format
 msgid ""
 "{anticheat} started on your computer. Ferret stopped keeping values in range "
@@ -3295,184 +3295,186 @@ msgstr ""
 "{anticheat} 在你的电脑上启动了。Ferret 已停止让数值保持在范围内，并且在反作弊"
 "运行期间不会修改 {name} 中的任何东西。"
 
-#: src/gui/mod.rs:976
+#: src/gui/mod.rs:977
 msgid "Saved"
 msgstr "已保存"
 
-#: src/gui/mod.rs:984
+#: src/gui/mod.rs:985
 msgid "More like this"
 msgstr "更多同类"
 
-#: src/gui/mod.rs:985
+#: src/gui/mod.rs:986
 msgid "Nothing saved"
 msgstr "未保存任何内容"
 
-#: src/gui/mod.rs:998
+#: src/gui/mod.rs:999
 msgid "Limits on"
 msgstr "限制已开启"
 
-#: src/gui/mod.rs:998
+#: src/gui/mod.rs:999
 #, rust-format
 msgid "Ferret keeps {values} in range again."
 msgstr "Ferret 会再次让 {values} 保持在范围内。"
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1000
 msgid "Limits off"
 msgstr "限制已关闭"
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1000
 #, rust-format
 msgid "{values} can change freely until you turn limits on again."
 msgstr "在你重新开启限制之前,{values} 可以自由变化。"
 
-#: src/gui/mod.rs:1007
+#: src/gui/mod.rs:1008
 msgid "Limits"
 msgstr "限制"
 
-#: src/gui/mod.rs:1026
+#: src/gui/mod.rs:1027
 msgid "Ferret Can't Open This Game"
 msgstr "Ferret 无法打开这个游戏"
 
-#: src/gui/mod.rs:1048
+#: src/gui/mod.rs:1049
 msgid "Running games"
 msgstr "正在运行的游戏"
 
-#: src/gui/mod.rs:1049
+#: src/gui/mod.rs:1050
 msgid "Pick the game to attach to. Ferret only works with single-player games."
 msgstr "选择要连接的游戏。Ferret 只适用于单人游戏。"
 
-#: src/gui/mod.rs:1059
+#: src/gui/mod.rs:1060
 msgid ""
 "Steam games: with Steam's overlay on, switching between the game and Ferret "
 "a few times can freeze the game. It's a bug in Steam right now. Turning the "
 "overlay off for that game in Steam avoids it."
-msgstr "Steam 游戏:开启 Steam 界面叠加时,在游戏和 Ferret 之间来回切换几次可能会让游戏卡死。这是 Steam 目前的一个错误。在 Steam 里为该游戏关闭界面叠加即可避免。"
+msgstr ""
+"Steam 游戏:开启 Steam 界面叠加时,在游戏和 Ferret 之间来回切换几次可能会让游戏"
+"卡死。这是 Steam 目前的一个错误。在 Steam 里为该游戏关闭界面叠加即可避免。"
 
-#: src/gui/mod.rs:1084
+#: src/gui/mod.rs:1085
 msgid "No Games Running"
 msgstr "没有正在运行的游戏"
 
-#: src/gui/mod.rs:1085
+#: src/gui/mod.rs:1086
 msgid "Start a game and it shows up here."
 msgstr "启动一个游戏,它就会显示在这里。"
 
-#: src/gui/mod.rs:1377
+#: src/gui/mod.rs:1387
 msgid "Values"
 msgstr "数值"
 
-#: src/gui/mod.rs:1378
+#: src/gui/mod.rs:1388
 msgid "Find Value"
 msgstr "查找数值"
 
-#: src/gui/mod.rs:1380
+#: src/gui/mod.rs:1390
 msgid "Browse"
 msgstr "浏览"
 
-#: src/gui/mod.rs:1432
+#: src/gui/mod.rs:1442
 msgid "Game"
 msgstr "游戏"
 
-#: src/gui/mod.rs:1438
+#: src/gui/mod.rs:1448
 msgid "Ferret Could Not Start"
 msgstr "Ferret 无法启动"
 
-#: src/gui/mod.rs:1441
+#: src/gui/mod.rs:1451
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/gui/mod.rs:1663
+#: src/gui/mod.rs:1673
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names}和{last}"
 
-#: src/gui/mod.rs:1691
+#: src/gui/mod.rs:1701
 msgid "GameMaker number"
 msgstr "GameMaker 数字"
 
-#: src/gui/mod.rs:1692
+#: src/gui/mod.rs:1702
 msgid "Lua number"
 msgstr "Lua 数字"
 
-#: src/gui/mod.rs:1693
+#: src/gui/mod.rs:1703
 msgid "Python number"
 msgstr "Python 数字"
 
-#: src/gui/mod.rs:1694
+#: src/gui/mod.rs:1704
 msgid "JavaScript whole number"
 msgstr "JavaScript 整数"
 
-#: src/gui/mod.rs:1695
+#: src/gui/mod.rs:1705
 msgid "on/off flag"
 msgstr "开关值"
 
-#: src/gui/mod.rs:1696
+#: src/gui/mod.rs:1706
 msgid "JavaScript on/off flag"
 msgstr "JavaScript 开关值"
 
-#: src/gui/mod.rs:1697
+#: src/gui/mod.rs:1707
 msgid "Lua on/off flag"
 msgstr "Lua 开关值"
 
-#: src/gui/mod.rs:1698
+#: src/gui/mod.rs:1708
 msgid "Python on/off flag"
 msgstr "Python 开关值"
 
-#: src/gui/mod.rs:1699
+#: src/gui/mod.rs:1709
 msgid "1-byte whole number"
 msgstr "1 字节整数"
 
-#: src/gui/mod.rs:1700
+#: src/gui/mod.rs:1710
 msgid "8-byte whole number"
 msgstr "8 字节整数"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1711
 msgid "JavaScript number"
 msgstr "JavaScript 数字"
 
-#: src/gui/mod.rs:1708
+#: src/gui/mod.rs:1718
 msgid "On"
 msgstr "开启"
 
-#: src/gui/mod.rs:1709 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/mod.rs:1719 src/gui/values.rs:114 src/gui/values.rs:139
 #: src/gui/values.rs:645
 msgid "Off"
 msgstr "关闭"
 
-#: src/gui/mod.rs:1718
+#: src/gui/mod.rs:1728
 #, rust-format
 msgid "at most {max}"
 msgstr "至多 {max}"
 
-#: src/gui/mod.rs:1719
+#: src/gui/mod.rs:1729
 #, rust-format
 msgid "at least {min}"
 msgstr "至少 {min}"
 
-#: src/gui/mod.rs:1720
+#: src/gui/mod.rs:1730
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "在 {min} 到 {max} 之间"
 
-#: src/gui/mod.rs:1721
+#: src/gui/mod.rs:1731
 msgid "unlimited"
 msgstr "无限制"
 
-#: src/gui/mod.rs:1727
+#: src/gui/mod.rs:1737
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
 msgstr[0] "{n} 类位置"
 
-#: src/gui/mod.rs:1734
+#: src/gui/mod.rs:1744
 msgid "It can be played with other people."
 msgstr "可以和其他人一起玩。"
 
-#: src/gui/mod.rs:1737
+#: src/gui/mod.rs:1747
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "它自带 {anticheat},目前没有运行。"
 
-#: src/gui/mod.rs:1741
+#: src/gui/mod.rs:1751
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3480,11 +3482,11 @@ msgstr ""
 "发行商会标记存档被修改过的账号：被标记的账号可能会被排除在排行榜、活动或合作"
 "模式之外。"
 
-#: src/gui/mod.rs:1746
+#: src/gui/mod.rs:1756
 msgid "Its scores go on online leaderboards that other players see."
 msgstr "它的分数会上传到其他玩家能看到的在线排行榜。"
 
-#: src/gui/mod.rs:1750
+#: src/gui/mod.rs:1760
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -3526,79 +3528,79 @@ msgstr "导入数值……"
 msgid "Paste Values"
 msgstr "粘贴数值"
 
-#: src/gui/share.rs:55 src/gui/share.rs:75
+#: src/gui/share.rs:55 src/gui/share.rs:79
 msgid "Main Menu"
 msgstr "主菜单"
 
-#: src/gui/share.rs:65
+#: src/gui/share.rs:67
 msgid "Send Feedback…"
 msgstr "发送反馈……"
 
-#: src/gui/share.rs:99
+#: src/gui/share.rs:105
 msgid "Nothing to paste: copy a game's values first"
 msgstr "没有可粘贴的内容:请先复制某个游戏的数值"
 
-#: src/gui/share.rs:106
+#: src/gui/share.rs:112
 msgid "Ferret Files"
 msgstr "Ferret 文件"
 
-#: src/gui/share.rs:109
+#: src/gui/share.rs:115
 msgid "All Files"
 msgstr "所有文件"
 
-#: src/gui/share.rs:114
+#: src/gui/share.rs:120
 msgid "Import Values"
 msgstr "导入数值"
 
-#: src/gui/share.rs:122
+#: src/gui/share.rs:128
 msgid "This is too big to be a Ferret file"
 msgstr "这太大了,不可能是 Ferret 文件"
 
-#: src/gui/share.rs:127
+#: src/gui/share.rs:133
 #, rust-format
 msgid "Could not read the file: {e}"
 msgstr "无法读取文件:{e}"
 
-#: src/gui/share.rs:147
+#: src/gui/share.rs:153
 msgid "Nothing Exported"
 msgstr "没有导出任何内容"
 
-#: src/gui/share.rs:156
+#: src/gui/share.rs:162
 msgid "Some Values Stayed Out"
 msgstr "有些数值没有包含进去"
 
-#: src/gui/share.rs:165
+#: src/gui/share.rs:171
 #, rust-format
 msgid "Copied {n} value: paste it anywhere"
 msgid_plural "Copied {n} values: paste them anywhere"
 msgstr[0] "已复制 {n} 个数值:可以粘贴到任何地方"
 
-#: src/gui/share.rs:169
+#: src/gui/share.rs:175
 msgid "Export Values"
 msgstr "导出数值"
 
-#: src/gui/share.rs:181
+#: src/gui/share.rs:187
 #, rust-format
 msgid "Exported {n} value"
 msgid_plural "Exported {n} values"
 msgstr[0] "已导出 {n} 个数值"
 
-#: src/gui/share.rs:184
+#: src/gui/share.rs:190
 #, rust-format
 msgid "Could not export: {e}"
 msgstr "无法导出:{e}"
 
-#: src/gui/share.rs:195
+#: src/gui/share.rs:201
 msgid "Nothing Imported"
 msgstr "没有导入任何内容"
 
-#: src/gui/share.rs:198
+#: src/gui/share.rs:204
 #, rust-format
 msgid "Imported {n} Value"
 msgid_plural "Imported {n} Values"
 msgstr[0] "已导入 {n} 个数值"
 
-#: src/gui/share.rs:200
+#: src/gui/share.rs:206
 #, rust-format
 msgid ""
 "{names}. Check it in the Values tab: if the game shows the number Ferret "
@@ -3610,22 +3612,22 @@ msgstr[0] ""
 "{names}。请在“数值”标签页中逐个检查:如果游戏显示的数字和 Ferret 读到的一样,就"
 "在那里说明。在你确认之前 Ferret 不会修改它们。"
 
-#: src/gui/share.rs:208
+#: src/gui/share.rs:214
 msgid "It comes from another version of the game, so it may not be found."
 msgid_plural ""
 "They come from another version of the game, so some may not be found."
 msgstr[0] "它们来自游戏的另一个版本,所以有些可能找不到。"
 
-#: src/gui/share.rs:215
+#: src/gui/share.rs:221
 #, rust-format
 msgid "You have a value called {theirs} already: the imported one is {now}."
 msgstr "你已经有一个名为 {theirs} 的数值：导入的这个叫 {now}。"
 
-#: src/gui/share.rs:218
+#: src/gui/share.rs:224
 msgid "Not imported:"
 msgstr "未导入:"
 
-#: src/gui/share.rs:228
+#: src/gui/share.rs:234
 msgid ""
 "Anyone using Ferret can download these for this game. Only values you "
 "confirmed are in it, and nothing about you or your computer."
@@ -3633,113 +3635,113 @@ msgstr ""
 "任何使用 Ferret 的人都可以为这个游戏下载它们。其中只有你确认过的数值,没有任何"
 "关于你或你电脑的信息。"
 
-#: src/gui/share.rs:248
+#: src/gui/share.rs:254
 #, rust-format
 msgid "Left out: {values}"
 msgstr "未包含:{values}"
 
-#: src/gui/share.rs:257 src/gui/share.rs:293
+#: src/gui/share.rs:263 src/gui/share.rs:299
 msgid "Share"
 msgstr "共享"
 
-#: src/gui/share.rs:265
+#: src/gui/share.rs:271
 msgid "Share These Values?"
 msgstr "共享这些数值?"
 
-#: src/gui/share.rs:276
+#: src/gui/share.rs:282
 msgid "Sharing…"
 msgstr "正在共享……"
 
-#: src/gui/share.rs:286
+#: src/gui/share.rs:292
 msgid "Thanks for Sharing"
 msgstr "感谢共享"
 
-#: src/gui/share.rs:287
+#: src/gui/share.rs:293
 msgid "Players of this game find them in Browse Shared Values now. Their id:"
 msgstr "这个游戏的玩家现在可以在“浏览共享的数值”中找到它们。它们的编号:"
 
-#: src/gui/share.rs:306
+#: src/gui/share.rs:312
 msgid "Nobody has said whether it works yet"
 msgstr "还没有人说过它是否有效"
 
-#: src/gui/share.rs:307
+#: src/gui/share.rs:313
 #, rust-format
 msgid "Worked for {n} player"
 msgid_plural "Worked for {n} players"
 msgstr[0] "对 {n} 位玩家有效"
 
-#: src/gui/share.rs:308
+#: src/gui/share.rs:314
 #, rust-format
 msgid "Didn't work for {n} player"
 msgid_plural "Didn't work for {n} players"
 msgstr[0] "对 {n} 位玩家无效"
 
-#: src/gui/share.rs:309
+#: src/gui/share.rs:315
 #, rust-format
 msgid "Worked for {n} player, not for {failed}"
 msgid_plural "Worked for {n} players, not for {failed}"
 msgstr[0] "对 {n} 位玩家有效,对 {failed} 位无效"
 
-#: src/gui/share.rs:311
+#: src/gui/share.rs:317
 #, rust-format
 msgid "Shared {day}"
 msgstr "共享于 {day}"
 
-#: src/gui/share.rs:313
+#: src/gui/share.rs:319
 msgid "Your version of the game"
 msgstr "你的游戏版本"
 
-#: src/gui/share.rs:314
+#: src/gui/share.rs:320
 msgid "Another version of the game"
 msgstr "游戏的另一个版本"
 
-#: src/gui/share.rs:318
+#: src/gui/share.rs:324
 msgid "Shared by you"
 msgstr "由你共享"
 
-#: src/gui/share.rs:331
+#: src/gui/share.rs:337
 msgid "Looking for Shared Values…"
 msgstr "正在查找共享的数值……"
 
-#: src/gui/share.rs:334
+#: src/gui/share.rs:340
 msgid "Nothing Shared Yet"
 msgstr "还没有共享"
 
-#: src/gui/share.rs:335
+#: src/gui/share.rs:341
 msgid ""
 "Nobody has shared values for this game yet. Once you find some, you could be "
 "the first."
 msgstr "还没有人为这个游戏共享过数值。等你找到一些,你可能就是第一个。"
 
-#: src/gui/share.rs:337
+#: src/gui/share.rs:343
 msgid "Couldn't Look"
 msgstr "无法查找"
 
-#: src/gui/share.rs:347
+#: src/gui/share.rs:353
 msgid "Share Yours"
 msgstr "共享你的"
 
-#: src/gui/share.rs:353
+#: src/gui/share.rs:359
 msgid "Shared Values"
 msgstr "共享的数值"
 
-#: src/gui/share.rs:393 src/gui/share.rs:477
+#: src/gui/share.rs:399 src/gui/share.rs:483
 msgid "Delete"
 msgstr "删除"
 
-#: src/gui/share.rs:394
+#: src/gui/share.rs:400
 msgid "Import"
 msgstr "导入"
 
-#: src/gui/share.rs:399 src/gui/share.rs:449
+#: src/gui/share.rs:405 src/gui/share.rs:455
 msgid "Report"
 msgstr "举报"
 
-#: src/gui/share.rs:444
+#: src/gui/share.rs:450
 msgid "Report This Upload?"
 msgstr "举报这个上传?"
 
-#: src/gui/share.rs:446
+#: src/gui/share.rs:452
 msgid ""
 "For rude names, or values that are clearly junk. Reports from three players "
 "take it off the list until Ferret's developer looks at it."
@@ -3747,26 +3749,38 @@ msgstr ""
 "用于不文明的名称,或明显是垃圾的数值。三位玩家举报后,它会从列表中移除,直到 "
 "Ferret 的开发者查看为止。"
 
-#: src/gui/share.rs:460
+#: src/gui/share.rs:466
 msgid "Reported"
 msgstr "已举报"
 
-#: src/gui/share.rs:474
+#: src/gui/share.rs:480
 msgid "Delete Your Upload?"
 msgstr "删除你的上传?"
 
-#: src/gui/share.rs:475
+#: src/gui/share.rs:481
 msgid ""
 "Players who imported it keep what they have; nobody else can find it anymore."
 msgstr "已经导入的玩家会保留他们已有的;其他人将无法再找到它。"
 
-#: src/gui/share.rs:490
+#: src/gui/share.rs:496
 msgid "Couldn't Delete It"
 msgstr "无法删除"
 
-#: src/gui/share.rs:491
+#: src/gui/share.rs:497
 msgid "OK"
 msgstr "确定"
+
+#: src/gui/style.rs:89
+msgid "Follow System Style"
+msgstr "跟随系统样式"
+
+#: src/gui/style.rs:89
+msgid "Light Style"
+msgstr "浅色样式"
+
+#: src/gui/style.rs:89
+msgid "Dark Style"
+msgstr "深色样式"
 
 #: src/gui/tips.rs:34
 msgid ""
@@ -3794,7 +3808,7 @@ msgstr ""
 "提示：有些开关就是游戏的剧情：切换游戏还没进行到的开关可能让你无法继续，而且"
 "游戏会把它和其他内容一起保存。切换之前先保存游戏，出问题时再把它切换回来。"
 
-#: src/gui/tips.rs:101
+#: src/gui/tips.rs:100
 msgid "Don't Show Again"
 msgstr "不再显示"
 

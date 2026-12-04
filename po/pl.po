@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 06:07+0000\n"
+"POT-Creation-Date: 2026-12-04 01:07+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Polish\n"
 "Language: pl\n"
@@ -1076,15 +1076,15 @@ msgid "A new version of Ferret is out."
 msgstr "Wyszła nowa wersja Ferret."
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1397
+#: src/gui/mod.rs:1407
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1397
+#: src/gui/about.rs:200 src/gui/mod.rs:1407
 msgid "A newer version of Ferret is installed"
 msgstr "Zainstalowano nowszą wersję Ferreta"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1574
+#: src/gui/about.rs:205 src/gui/mod.rs:1584
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} jest gotowy do instalacji"
@@ -1194,7 +1194,7 @@ msgstr ""
 "statystyk użycia, a obrazy gry, z których odczytuje liczby, zostają na tym "
 "komputerze. Każda strona poniżej widzi twój adres internetowy."
 
-#: src/gui/about.rs:294 src/gui/share.rs:66
+#: src/gui/about.rs:294 src/gui/share.rs:68
 msgid "About Ferret"
 msgstr "O Ferret"
 
@@ -1470,8 +1470,8 @@ msgstr "Ferret znajdzie ją pod tą nazwą za każdym razem, gdy otworzysz grę.
 
 #: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:272
 #: src/gui/find.rs:2810 src/gui/guide.rs:165 src/gui/guide.rs:646
-#: src/gui/guide.rs:652 src/gui/share.rs:258 src/gui/share.rs:449
-#: src/gui/share.rs:477 src/gui/values.rs:162 src/gui/values.rs:203
+#: src/gui/guide.rs:652 src/gui/share.rs:264 src/gui/share.rs:455
+#: src/gui/share.rs:483 src/gui/values.rs:162 src/gui/values.rs:203
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -1547,23 +1547,23 @@ msgstr " "
 msgid "All Types"
 msgstr "Wszystkie typy"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1690
+#: src/gui/find.rs:241 src/gui/mod.rs:1700
 msgid "2 Bytes"
 msgstr "2 bajty"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1686
+#: src/gui/find.rs:242 src/gui/mod.rs:1696
 msgid "4 Bytes"
 msgstr "4 bajty"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1687
+#: src/gui/find.rs:243 src/gui/mod.rs:1697
 msgid "Float"
 msgstr "Float"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1688
+#: src/gui/find.rs:244 src/gui/mod.rs:1698
 msgid "Double"
 msgstr "Double"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1689
+#: src/gui/find.rs:245 src/gui/mod.rs:1699
 msgid "Encoded 4 Bytes"
 msgstr "Zakodowane 4 bajty"
 
@@ -2944,11 +2944,11 @@ msgstr "Sprawdzanie"
 msgid "Hands off: don't change anything in the game yet"
 msgstr "Nie ruszaj: nie zmieniaj jeszcze niczego w grze"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:989
+#: src/gui/guide.rs:212 src/gui/mod.rs:990
 msgid "Click the number you want to find"
 msgstr "Kliknij liczbę, którą chcesz znaleźć"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:989
+#: src/gui/guide.rs:212 src/gui/mod.rs:990
 msgid "In the picture of your game below, or drag a box around it."
 msgstr "Na obrazie gry poniżej albo zaznacz ją ramką."
 
@@ -3370,59 +3370,59 @@ msgstr ""
 msgid "Set Up Hotkeys…"
 msgstr "Skonfiguruj skróty…"
 
-#: src/gui/mod.rs:235
+#: src/gui/mod.rs:236
 #, rust-format
 msgid "Ferret hit a bug and stopped: {what}"
 msgstr "Ferret natrafił na błąd i się zatrzymał: {what}"
 
-#: src/gui/mod.rs:329 src/gui/mod.rs:342
+#: src/gui/mod.rs:330 src/gui/mod.rs:343
 msgid "Ferret Is Still Running"
 msgstr "Ferret nadal działa"
 
-#: src/gui/mod.rs:330 src/gui/mod.rs:343
+#: src/gui/mod.rs:331 src/gui/mod.rs:344
 #, rust-format
 msgid ""
 "It keeps {values} in range while you play, and quits when the game does."
 msgstr ""
 "Utrzymuje {values} w zakresie podczas gry i kończy działanie razem z grą."
 
-#: src/gui/mod.rs:331 src/gui/mod.rs:345 src/gui/mod.rs:645 src/gui/mod.rs:660
-#: src/gui/mod.rs:681 src/gui/mod.rs:695 src/gui/share.rs:67
+#: src/gui/mod.rs:332 src/gui/mod.rs:346 src/gui/mod.rs:646 src/gui/mod.rs:661
+#: src/gui/mod.rs:682 src/gui/mod.rs:696 src/gui/share.rs:69
 msgid "Quit Ferret"
 msgstr "Zakończ Ferreta"
 
-#: src/gui/mod.rs:381
+#: src/gui/mod.rs:382
 #, rust-format
 msgid "To keep {values} in range while you play"
 msgstr "Aby utrzymać {values} w zakresie podczas gry"
 
-#: src/gui/mod.rs:408
+#: src/gui/mod.rs:409
 #, rust-format
 msgid "Keeping {values} in range"
 msgstr "Utrzymuje {values} w zakresie"
 
-#: src/gui/mod.rs:430 src/gui/mod.rs:431 src/gui/mod.rs:433 src/gui/mod.rs:434
-#: src/gui/mod.rs:435 src/gui/mod.rs:436
+#: src/gui/mod.rs:431 src/gui/mod.rs:432 src/gui/mod.rs:434 src/gui/mod.rs:435
+#: src/gui/mod.rs:436 src/gui/mod.rs:437
 msgid "Can't search yet"
 msgstr "Nie można jeszcze szukać"
 
-#: src/gui/mod.rs:430 src/gui/mod.rs:433
+#: src/gui/mod.rs:431 src/gui/mod.rs:434
 msgid "Open the game in Ferret first."
 msgstr "Najpierw otwórz grę w Ferrecie."
 
-#: src/gui/mod.rs:432
+#: src/gui/mod.rs:433
 msgid "Can't scan again yet"
 msgstr "Nie można jeszcze skanować ponownie"
 
-#: src/gui/mod.rs:511
+#: src/gui/mod.rs:512
 msgid "Allow With Your Password"
 msgstr "Zezwól hasłem"
 
-#: src/gui/mod.rs:544 src/gui/tips.rs:104
+#: src/gui/mod.rs:545 src/gui/tips.rs:103
 msgid "Close"
 msgstr "Zamknij"
 
-#: src/gui/mod.rs:562
+#: src/gui/mod.rs:563
 msgid ""
 "Only change values while you play alone and offline. If anti-cheat starts in "
 "the game, Ferret lets go of it at once."
@@ -3430,12 +3430,12 @@ msgstr ""
 "Zmieniaj wartości tylko, gdy grasz sam i offline. Jeśli w grze uruchomi się "
 "anti-cheat, Ferret od razu ją puszcza."
 
-#: src/gui/mod.rs:565
+#: src/gui/mod.rs:566
 #, rust-format
 msgid "{name} has online features"
 msgstr "{name} ma funkcje online"
 
-#: src/gui/mod.rs:579
+#: src/gui/mod.rs:580
 #, rust-format
 msgid ""
 "{name} uses {scrambler}, which keeps its numbers scrambled in memory. Ferret "
@@ -3447,21 +3447,21 @@ msgstr ""
 "to przynęty przywracane przez grę, a ich zmiana może zostać przez grę "
 "zauważona."
 
-#: src/gui/mod.rs:585
+#: src/gui/mod.rs:586
 #, rust-format
 msgid "{name} hides its numbers"
 msgstr "{name} ukrywa swoje liczby"
 
-#: src/gui/mod.rs:639
+#: src/gui/mod.rs:640
 msgid "Valve Anti-Cheat"
 msgstr "Valve Anti-Cheat"
 
-#: src/gui/mod.rs:643
+#: src/gui/mod.rs:644
 #, rust-format
 msgid "{game} has anti-cheat"
 msgstr "{game} ma anti-cheat"
 
-#: src/gui/mod.rs:644
+#: src/gui/mod.rs:645
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while you play it."
@@ -3469,12 +3469,12 @@ msgstr ""
 "Niektóre systemy anti-cheat szukają narzędzi do oszukiwania na całym "
 "komputerze. Zamknij Ferret, gdy w to grasz."
 
-#: src/gui/mod.rs:653
+#: src/gui/mod.rs:654
 #, rust-format
 msgid "Quit Ferret While You Play {game}?"
 msgstr "Zamknąć Ferret, gdy grasz w {game}?"
 
-#: src/gui/mod.rs:655
+#: src/gui/mod.rs:656
 #, rust-format
 msgid ""
 "{game} runs {anticheat}. Some anti-cheat looks for cheat tools anywhere on "
@@ -3487,16 +3487,16 @@ msgstr ""
 "mogą za nie banować. Ferret nie otworzy tej gry, ale najbezpieczniej jest "
 "zamknąć Ferret, gdy w nią grasz."
 
-#: src/gui/mod.rs:660 src/gui/mod.rs:695
+#: src/gui/mod.rs:661 src/gui/mod.rs:696
 msgid "Keep Ferret Open"
 msgstr "Zostaw Ferret otwarty"
 
-#: src/gui/mod.rs:679
+#: src/gui/mod.rs:680
 #, rust-format
 msgid "{anticheat} is running"
 msgstr "{anticheat} działa"
 
-#: src/gui/mod.rs:680
+#: src/gui/mod.rs:681
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while it runs."
@@ -3504,12 +3504,12 @@ msgstr ""
 "Niektóre systemy anti-cheat szukają narzędzi do oszukiwania na całym "
 "komputerze. Zamknij Ferret, dopóki działa."
 
-#: src/gui/mod.rs:689
+#: src/gui/mod.rs:690
 #, rust-format
 msgid "Quit Ferret While {anticheat} Runs?"
 msgstr "Zamknąć Ferret, dopóki działa {anticheat}?"
 
-#: src/gui/mod.rs:691
+#: src/gui/mod.rs:692
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Some anti-cheat looks for cheat "
@@ -3522,35 +3522,35 @@ msgstr ""
 "dotykają ich gry, i mogą za nie banować. Ferret nie otworzy żadnej gry, "
 "dopóki działa, ale najbezpieczniej jest zamknąć Ferret."
 
-#: src/gui/mod.rs:715
+#: src/gui/mod.rs:716
 #, rust-format
 msgid "{name} started again: opening it"
 msgstr "{name} uruchomiono ponownie: otwieranie"
 
-#: src/gui/mod.rs:737
+#: src/gui/mod.rs:738
 #, rust-format
 msgid "Process {pid}"
 msgstr "Proces {pid}"
 
-#: src/gui/mod.rs:739
+#: src/gui/mod.rs:740
 #, rust-format
 msgid "Steam app {id}"
 msgstr "Aplikacja Steam {id}"
 
-#: src/gui/mod.rs:752
+#: src/gui/mod.rs:753
 msgid "Needs your password"
 msgstr "Wymaga twojego hasła"
 
-#: src/gui/mod.rs:753
+#: src/gui/mod.rs:754
 msgid "Blocked by your system until it restarts"
 msgstr "Zablokowane przez system do ponownego uruchomienia"
 
-#: src/gui/mod.rs:760
+#: src/gui/mod.rs:761
 #, rust-format
 msgid "{anticheat} is running. Ferret won't attach while anti-cheat runs."
 msgstr "{anticheat} działa. Ferret nie podłącza się, gdy działa anti-cheat."
 
-#: src/gui/mod.rs:762
+#: src/gui/mod.rs:763
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Ferret won't attach to any game "
@@ -3559,11 +3559,11 @@ msgstr ""
 "{anticheat} działa na twoim komputerze. Ferret nie podłączy się do żadnej "
 "gry, dopóki działa."
 
-#: src/gui/mod.rs:764
+#: src/gui/mod.rs:765
 msgid "Online-only game. Ferret won't attach to online games."
 msgstr "Gra tylko online. Ferret nie podłącza się do gier online."
 
-#: src/gui/mod.rs:766
+#: src/gui/mod.rs:767
 msgid ""
 "Uses Valve Anti-Cheat. Ferret won't attach to it. Source games started with "
 "-insecure in their launch options are allowed."
@@ -3571,7 +3571,7 @@ msgstr ""
 "Używa Valve Anti-Cheat. Ferret się do niej nie podłącza. Gry na silniku "
 "Source uruchomione z -insecure w opcjach uruchamiania są dozwolone."
 
-#: src/gui/mod.rs:769
+#: src/gui/mod.rs:770
 msgid ""
 "This game flags edited characters when they go online. Ferret won't attach "
 "to it."
@@ -3579,30 +3579,30 @@ msgstr ""
 "Ta gra oznacza edytowane postacie, gdy wchodzą do sieci. Ferret się do niej "
 "nie podłącza."
 
-#: src/gui/mod.rs:778
+#: src/gui/mod.rs:779
 msgid "Online features"
 msgstr "Funkcje online"
 
-#: src/gui/mod.rs:799 src/gui/phase.rs:44
+#: src/gui/mod.rs:800 src/gui/phase.rs:44
 #, rust-format
 msgid "Opening {game}…"
 msgstr "Otwieranie {game}…"
 
-#: src/gui/mod.rs:878
+#: src/gui/mod.rs:879
 #, rust-format
 msgid "{name} closed. Ferret opens it again when it starts."
 msgstr "Zamknięto {name}. Ferret otworzy ją ponownie, gdy się uruchomi."
 
-#: src/gui/mod.rs:879
+#: src/gui/mod.rs:880
 #, rust-format
 msgid "{name} closed"
 msgstr "Zamknięto {name}"
 
-#: src/gui/mod.rs:879
+#: src/gui/mod.rs:880
 msgid "Ferret opens it again when it starts."
 msgstr "Ferret otworzy ją ponownie, gdy się uruchomi."
 
-#: src/gui/mod.rs:885
+#: src/gui/mod.rs:886
 #, rust-format
 msgid ""
 "Ferret's helper stopped and started again. {name} keeps its values in range; "
@@ -3611,18 +3611,18 @@ msgstr ""
 "Program pomocniczy Ferreta zatrzymał się i uruchomił ponownie. {name} nadal "
 "trzyma swoje wartości w zakresie; wyszukiwanie zaczyna się od nowa."
 
-#: src/gui/mod.rs:894 src/gui/mod.rs:905
+#: src/gui/mod.rs:895 src/gui/mod.rs:906
 #, rust-format
 msgid "Ferret let go of {name}"
 msgstr "Ferret puścił {name}"
 
-#: src/gui/mod.rs:894
+#: src/gui/mod.rs:895
 #, rust-format
 msgid "Ferret's helper stopped, and the new one couldn't open the game: {why}"
 msgstr ""
 "Program pomocniczy Ferreta zatrzymał się, a nowy nie mógł otworzyć gry: {why}"
 
-#: src/gui/mod.rs:908
+#: src/gui/mod.rs:909
 #, rust-format
 msgid ""
 "{anticheat} started in {name}. Ferret stopped keeping values in range and "
@@ -3631,7 +3631,7 @@ msgstr ""
 "{anticheat} uruchomił się w {name}. Ferret przestał utrzymywać wartości w "
 "zakresie i nie zmieni niczego w grze, dopóki działa anti-cheat."
 
-#: src/gui/mod.rs:914
+#: src/gui/mod.rs:915
 #, rust-format
 msgid ""
 "{anticheat} started on your computer. Ferret stopped keeping values in range "
@@ -3640,172 +3640,175 @@ msgstr ""
 "{anticheat} uruchomił się na twoim komputerze. Ferret przestał utrzymywać "
 "wartości w zakresie i nie zmieni niczego w {name}, dopóki działa anti-cheat."
 
-#: src/gui/mod.rs:976
+#: src/gui/mod.rs:977
 msgid "Saved"
 msgstr "Zapisano"
 
-#: src/gui/mod.rs:984
+#: src/gui/mod.rs:985
 msgid "More like this"
 msgstr "Więcej takich"
 
-#: src/gui/mod.rs:985
+#: src/gui/mod.rs:986
 msgid "Nothing saved"
 msgstr "Nic nie zapisano"
 
-#: src/gui/mod.rs:998
+#: src/gui/mod.rs:999
 msgid "Limits on"
 msgstr "Limity włączone"
 
-#: src/gui/mod.rs:998
+#: src/gui/mod.rs:999
 #, rust-format
 msgid "Ferret keeps {values} in range again."
 msgstr "Ferret znowu utrzymuje {values} w zakresie."
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1000
 msgid "Limits off"
 msgstr "Limity wyłączone"
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1000
 #, rust-format
 msgid "{values} can change freely until you turn limits on again."
 msgstr ""
 "{values} może się swobodnie zmieniać, dopóki nie włączysz limitów ponownie."
 
-#: src/gui/mod.rs:1007
+#: src/gui/mod.rs:1008
 msgid "Limits"
 msgstr "Limity"
 
-#: src/gui/mod.rs:1026
+#: src/gui/mod.rs:1027
 msgid "Ferret Can't Open This Game"
 msgstr "Ferret nie może otworzyć tej gry"
 
-#: src/gui/mod.rs:1048
+#: src/gui/mod.rs:1049
 msgid "Running games"
 msgstr "Uruchomione gry"
 
-#: src/gui/mod.rs:1049
+#: src/gui/mod.rs:1050
 msgid "Pick the game to attach to. Ferret only works with single-player games."
 msgstr ""
 "Wybierz grę, do której chcesz się podłączyć. Ferret działa tylko z grami "
 "jednoosobowymi."
 
-#: src/gui/mod.rs:1059
+#: src/gui/mod.rs:1060
 msgid ""
 "Steam games: with Steam's overlay on, switching between the game and Ferret "
 "a few times can freeze the game. It's a bug in Steam right now. Turning the "
 "overlay off for that game in Steam avoids it."
-msgstr "Gry ze Steama: przy włączonej nakładce Steam kilkukrotne przełączanie się między grą a Ferretem może zawiesić grę. To obecnie błąd Steama. Wyłączenie nakładki dla tej gry w Steamie pozwala tego uniknąć."
+msgstr ""
+"Gry ze Steama: przy włączonej nakładce Steam kilkukrotne przełączanie się "
+"między grą a Ferretem może zawiesić grę. To obecnie błąd Steama. Wyłączenie "
+"nakładki dla tej gry w Steamie pozwala tego uniknąć."
 
-#: src/gui/mod.rs:1084
+#: src/gui/mod.rs:1085
 msgid "No Games Running"
 msgstr "Brak uruchomionych gier"
 
-#: src/gui/mod.rs:1085
+#: src/gui/mod.rs:1086
 msgid "Start a game and it shows up here."
 msgstr "Uruchom grę, a pojawi się tutaj."
 
-#: src/gui/mod.rs:1377
+#: src/gui/mod.rs:1387
 msgid "Values"
 msgstr "Wartości"
 
-#: src/gui/mod.rs:1378
+#: src/gui/mod.rs:1388
 msgid "Find Value"
 msgstr "Znajdź wartość"
 
-#: src/gui/mod.rs:1380
+#: src/gui/mod.rs:1390
 msgid "Browse"
 msgstr "Przeglądaj"
 
-#: src/gui/mod.rs:1432
+#: src/gui/mod.rs:1442
 msgid "Game"
 msgstr "Gra"
 
-#: src/gui/mod.rs:1438
+#: src/gui/mod.rs:1448
 msgid "Ferret Could Not Start"
 msgstr "Nie udało się uruchomić Ferreta"
 
-#: src/gui/mod.rs:1441
+#: src/gui/mod.rs:1451
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: src/gui/mod.rs:1663
+#: src/gui/mod.rs:1673
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names} i {last}"
 
-#: src/gui/mod.rs:1691
+#: src/gui/mod.rs:1701
 msgid "GameMaker number"
 msgstr "Liczba GameMakera"
 
-#: src/gui/mod.rs:1692
+#: src/gui/mod.rs:1702
 msgid "Lua number"
 msgstr "Liczba Lua"
 
-#: src/gui/mod.rs:1693
+#: src/gui/mod.rs:1703
 msgid "Python number"
 msgstr "Liczba Pythona"
 
-#: src/gui/mod.rs:1694
+#: src/gui/mod.rs:1704
 msgid "JavaScript whole number"
 msgstr "Liczba całkowita JavaScriptu"
 
-#: src/gui/mod.rs:1695
+#: src/gui/mod.rs:1705
 msgid "on/off flag"
 msgstr "wartość włącz/wyłącz"
 
-#: src/gui/mod.rs:1696
+#: src/gui/mod.rs:1706
 msgid "JavaScript on/off flag"
 msgstr "wartość włącz/wyłącz JavaScriptu"
 
-#: src/gui/mod.rs:1697
+#: src/gui/mod.rs:1707
 msgid "Lua on/off flag"
 msgstr "wartość włącz/wyłącz Lua"
 
-#: src/gui/mod.rs:1698
+#: src/gui/mod.rs:1708
 msgid "Python on/off flag"
 msgstr "wartość włącz/wyłącz Pythona"
 
-#: src/gui/mod.rs:1699
+#: src/gui/mod.rs:1709
 msgid "1-byte whole number"
 msgstr "liczba całkowita 1-bajtowa"
 
-#: src/gui/mod.rs:1700
+#: src/gui/mod.rs:1710
 msgid "8-byte whole number"
 msgstr "8-bajtowa liczba całkowita"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1711
 msgid "JavaScript number"
 msgstr "liczba JavaScript"
 
-#: src/gui/mod.rs:1708
+#: src/gui/mod.rs:1718
 msgid "On"
 msgstr "Włączone"
 
-#: src/gui/mod.rs:1709 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/mod.rs:1719 src/gui/values.rs:114 src/gui/values.rs:139
 #: src/gui/values.rs:645
 msgid "Off"
 msgstr "Wyłączone"
 
-#: src/gui/mod.rs:1718
+#: src/gui/mod.rs:1728
 #, rust-format
 msgid "at most {max}"
 msgstr "co najwyżej {max}"
 
-#: src/gui/mod.rs:1719
+#: src/gui/mod.rs:1729
 #, rust-format
 msgid "at least {min}"
 msgstr "co najmniej {min}"
 
-#: src/gui/mod.rs:1720
+#: src/gui/mod.rs:1730
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "między {min} a {max}"
 
-#: src/gui/mod.rs:1721
+#: src/gui/mod.rs:1731
 msgid "unlimited"
 msgstr "bez limitu"
 
-#: src/gui/mod.rs:1727
+#: src/gui/mod.rs:1737
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
@@ -3813,16 +3816,16 @@ msgstr[0] "{n} rodzaj miejsca"
 msgstr[1] "{n} rodzaje miejsc"
 msgstr[2] "{n} rodzajów miejsc"
 
-#: src/gui/mod.rs:1734
+#: src/gui/mod.rs:1744
 msgid "It can be played with other people."
 msgstr "Można w nią grać z innymi ludźmi."
 
-#: src/gui/mod.rs:1737
+#: src/gui/mod.rs:1747
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "Zawiera {anticheat}, który teraz nie działa."
 
-#: src/gui/mod.rs:1741
+#: src/gui/mod.rs:1751
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3830,11 +3833,11 @@ msgstr ""
 "Wydawca oznacza konta, których zapisy zostały zmienione: oznaczone konto "
 "może zostać wykluczone z rankingów, wydarzeń lub kooperacji."
 
-#: src/gui/mod.rs:1746
+#: src/gui/mod.rs:1756
 msgid "Its scores go on online leaderboards that other players see."
 msgstr "Wyniki trafiają do rankingów online, które widzą inni gracze."
 
-#: src/gui/mod.rs:1750
+#: src/gui/mod.rs:1760
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -3877,48 +3880,48 @@ msgstr "Importuj wartości…"
 msgid "Paste Values"
 msgstr "Wklej wartości"
 
-#: src/gui/share.rs:55 src/gui/share.rs:75
+#: src/gui/share.rs:55 src/gui/share.rs:79
 msgid "Main Menu"
 msgstr "Menu główne"
 
-#: src/gui/share.rs:65
+#: src/gui/share.rs:67
 msgid "Send Feedback…"
 msgstr "Wyślij opinię…"
 
-#: src/gui/share.rs:99
+#: src/gui/share.rs:105
 msgid "Nothing to paste: copy a game's values first"
 msgstr "Nie ma czego wkleić: najpierw skopiuj wartości jakiejś gry"
 
-#: src/gui/share.rs:106
+#: src/gui/share.rs:112
 msgid "Ferret Files"
 msgstr "Pliki Ferreta"
 
-#: src/gui/share.rs:109
+#: src/gui/share.rs:115
 msgid "All Files"
 msgstr "Wszystkie pliki"
 
-#: src/gui/share.rs:114
+#: src/gui/share.rs:120
 msgid "Import Values"
 msgstr "Importuj wartości"
 
-#: src/gui/share.rs:122
+#: src/gui/share.rs:128
 msgid "This is too big to be a Ferret file"
 msgstr "To jest za duże jak na plik Ferreta"
 
-#: src/gui/share.rs:127
+#: src/gui/share.rs:133
 #, rust-format
 msgid "Could not read the file: {e}"
 msgstr "Nie udało się odczytać pliku: {e}"
 
-#: src/gui/share.rs:147
+#: src/gui/share.rs:153
 msgid "Nothing Exported"
 msgstr "Nic nie wyeksportowano"
 
-#: src/gui/share.rs:156
+#: src/gui/share.rs:162
 msgid "Some Values Stayed Out"
 msgstr "Niektóre wartości pominięto"
 
-#: src/gui/share.rs:165
+#: src/gui/share.rs:171
 #, rust-format
 msgid "Copied {n} value: paste it anywhere"
 msgid_plural "Copied {n} values: paste them anywhere"
@@ -3926,11 +3929,11 @@ msgstr[0] "Skopiowano {n} wartość: wklej ją gdziekolwiek"
 msgstr[1] "Skopiowano {n} wartości: wklej je gdziekolwiek"
 msgstr[2] "Skopiowano {n} wartości: wklej je gdziekolwiek"
 
-#: src/gui/share.rs:169
+#: src/gui/share.rs:175
 msgid "Export Values"
 msgstr "Eksportuj wartości"
 
-#: src/gui/share.rs:181
+#: src/gui/share.rs:187
 #, rust-format
 msgid "Exported {n} value"
 msgid_plural "Exported {n} values"
@@ -3938,16 +3941,16 @@ msgstr[0] "Wyeksportowano {n} wartość"
 msgstr[1] "Wyeksportowano {n} wartości"
 msgstr[2] "Wyeksportowano {n} wartości"
 
-#: src/gui/share.rs:184
+#: src/gui/share.rs:190
 #, rust-format
 msgid "Could not export: {e}"
 msgstr "Nie udało się wyeksportować: {e}"
 
-#: src/gui/share.rs:195
+#: src/gui/share.rs:201
 msgid "Nothing Imported"
 msgstr "Nic nie zaimportowano"
 
-#: src/gui/share.rs:198
+#: src/gui/share.rs:204
 #, rust-format
 msgid "Imported {n} Value"
 msgid_plural "Imported {n} Values"
@@ -3955,7 +3958,7 @@ msgstr[0] "Zaimportowano {n} wartość"
 msgstr[1] "Zaimportowano {n} wartości"
 msgstr[2] "Zaimportowano {n} wartości"
 
-#: src/gui/share.rs:200
+#: src/gui/share.rs:206
 #, rust-format
 msgid ""
 "{names}. Check it in the Values tab: if the game shows the number Ferret "
@@ -3973,7 +3976,7 @@ msgstr[2] ""
 "{names}. Sprawdź każdą w karcie Wartości: jeśli gra pokazuje liczbę, którą "
 "czyta Ferret, powiedz to tam. Ferret ich nie zmieni, dopóki tego nie zrobisz."
 
-#: src/gui/share.rs:208
+#: src/gui/share.rs:214
 msgid "It comes from another version of the game, so it may not be found."
 msgid_plural ""
 "They come from another version of the game, so some may not be found."
@@ -3983,16 +3986,16 @@ msgstr[1] ""
 msgstr[2] ""
 "Pochodzą z innej wersji gry, więc niektóre mogą nie zostać znalezione."
 
-#: src/gui/share.rs:215
+#: src/gui/share.rs:221
 #, rust-format
 msgid "You have a value called {theirs} already: the imported one is {now}."
 msgstr "Masz już wartość o nazwie {theirs}: zaimportowana nazywa się {now}."
 
-#: src/gui/share.rs:218
+#: src/gui/share.rs:224
 msgid "Not imported:"
 msgstr "Nie zaimportowano:"
 
-#: src/gui/share.rs:228
+#: src/gui/share.rs:234
 msgid ""
 "Anyone using Ferret can download these for this game. Only values you "
 "confirmed are in it, and nothing about you or your computer."
@@ -4000,38 +4003,38 @@ msgstr ""
 "Każdy, kto używa Ferreta, może je pobrać dla tej gry. Zawierają tylko "
 "wartości, które potwierdziłeś, i nic o tobie ani twoim komputerze."
 
-#: src/gui/share.rs:248
+#: src/gui/share.rs:254
 #, rust-format
 msgid "Left out: {values}"
 msgstr "Pominięto: {values}"
 
-#: src/gui/share.rs:257 src/gui/share.rs:293
+#: src/gui/share.rs:263 src/gui/share.rs:299
 msgid "Share"
 msgstr "Udostępnij"
 
-#: src/gui/share.rs:265
+#: src/gui/share.rs:271
 msgid "Share These Values?"
 msgstr "Udostępnić te wartości?"
 
-#: src/gui/share.rs:276
+#: src/gui/share.rs:282
 msgid "Sharing…"
 msgstr "Udostępnianie…"
 
-#: src/gui/share.rs:286
+#: src/gui/share.rs:292
 msgid "Thanks for Sharing"
 msgstr "Dzięki za udostępnienie"
 
-#: src/gui/share.rs:287
+#: src/gui/share.rs:293
 msgid "Players of this game find them in Browse Shared Values now. Their id:"
 msgstr ""
 "Gracze tej gry znajdą je teraz w Przeglądaj udostępnione wartości. Ich "
 "identyfikator:"
 
-#: src/gui/share.rs:306
+#: src/gui/share.rs:312
 msgid "Nobody has said whether it works yet"
 msgstr "Nikt jeszcze nie powiedział, czy to działa"
 
-#: src/gui/share.rs:307
+#: src/gui/share.rs:313
 #, rust-format
 msgid "Worked for {n} player"
 msgid_plural "Worked for {n} players"
@@ -4039,7 +4042,7 @@ msgstr[0] "Zadziałało u {n} gracza"
 msgstr[1] "Zadziałało u {n} graczy"
 msgstr[2] "Zadziałało u {n} graczy"
 
-#: src/gui/share.rs:308
+#: src/gui/share.rs:314
 #, rust-format
 msgid "Didn't work for {n} player"
 msgid_plural "Didn't work for {n} players"
@@ -4047,7 +4050,7 @@ msgstr[0] "Nie zadziałało u {n} gracza"
 msgstr[1] "Nie zadziałało u {n} graczy"
 msgstr[2] "Nie zadziałało u {n} graczy"
 
-#: src/gui/share.rs:309
+#: src/gui/share.rs:315
 #, rust-format
 msgid "Worked for {n} player, not for {failed}"
 msgid_plural "Worked for {n} players, not for {failed}"
@@ -4055,32 +4058,32 @@ msgstr[0] "Zadziałało u {n} gracza, u {failed} nie"
 msgstr[1] "Zadziałało u {n} graczy, u {failed} nie"
 msgstr[2] "Zadziałało u {n} graczy, u {failed} nie"
 
-#: src/gui/share.rs:311
+#: src/gui/share.rs:317
 #, rust-format
 msgid "Shared {day}"
 msgstr "Udostępniono {day}"
 
-#: src/gui/share.rs:313
+#: src/gui/share.rs:319
 msgid "Your version of the game"
 msgstr "Twoja wersja gry"
 
-#: src/gui/share.rs:314
+#: src/gui/share.rs:320
 msgid "Another version of the game"
 msgstr "Inna wersja gry"
 
-#: src/gui/share.rs:318
+#: src/gui/share.rs:324
 msgid "Shared by you"
 msgstr "Udostępnione przez ciebie"
 
-#: src/gui/share.rs:331
+#: src/gui/share.rs:337
 msgid "Looking for Shared Values…"
 msgstr "Szukanie udostępnionych wartości…"
 
-#: src/gui/share.rs:334
+#: src/gui/share.rs:340
 msgid "Nothing Shared Yet"
 msgstr "Jeszcze nic nie udostępniono"
 
-#: src/gui/share.rs:335
+#: src/gui/share.rs:341
 msgid ""
 "Nobody has shared values for this game yet. Once you find some, you could be "
 "the first."
@@ -4088,35 +4091,35 @@ msgstr ""
 "Nikt jeszcze nie udostępnił wartości dla tej gry. Gdy jakieś znajdziesz, "
 "możesz być pierwszy."
 
-#: src/gui/share.rs:337
+#: src/gui/share.rs:343
 msgid "Couldn't Look"
 msgstr "Nie udało się sprawdzić"
 
-#: src/gui/share.rs:347
+#: src/gui/share.rs:353
 msgid "Share Yours"
 msgstr "Udostępnij swoje"
 
-#: src/gui/share.rs:353
+#: src/gui/share.rs:359
 msgid "Shared Values"
 msgstr "Udostępnione wartości"
 
-#: src/gui/share.rs:393 src/gui/share.rs:477
+#: src/gui/share.rs:399 src/gui/share.rs:483
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/gui/share.rs:394
+#: src/gui/share.rs:400
 msgid "Import"
 msgstr "Importuj"
 
-#: src/gui/share.rs:399 src/gui/share.rs:449
+#: src/gui/share.rs:405 src/gui/share.rs:455
 msgid "Report"
 msgstr "Zgłoś"
 
-#: src/gui/share.rs:444
+#: src/gui/share.rs:450
 msgid "Report This Upload?"
 msgstr "Zgłosić to udostępnienie?"
 
-#: src/gui/share.rs:446
+#: src/gui/share.rs:452
 msgid ""
 "For rude names, or values that are clearly junk. Reports from three players "
 "take it off the list until Ferret's developer looks at it."
@@ -4124,28 +4127,40 @@ msgstr ""
 "Za obraźliwe nazwy albo wartości, które są oczywistymi śmieciami. Zgłoszenia "
 "od trzech graczy usuwają je z listy, dopóki twórca Ferreta go nie sprawdzi."
 
-#: src/gui/share.rs:460
+#: src/gui/share.rs:466
 msgid "Reported"
 msgstr "Zgłoszono"
 
-#: src/gui/share.rs:474
+#: src/gui/share.rs:480
 msgid "Delete Your Upload?"
 msgstr "Usunąć twoje udostępnienie?"
 
-#: src/gui/share.rs:475
+#: src/gui/share.rs:481
 msgid ""
 "Players who imported it keep what they have; nobody else can find it anymore."
 msgstr ""
 "Gracze, którzy je zaimportowali, zachowają to, co mają; nikt inny nie będzie "
 "mógł go już znaleźć."
 
-#: src/gui/share.rs:490
+#: src/gui/share.rs:496
 msgid "Couldn't Delete It"
 msgstr "Nie udało się usunąć"
 
-#: src/gui/share.rs:491
+#: src/gui/share.rs:497
 msgid "OK"
 msgstr "OK"
+
+#: src/gui/style.rs:89
+msgid "Follow System Style"
+msgstr "Zgodnie ze stylem systemu"
+
+#: src/gui/style.rs:89
+msgid "Light Style"
+msgstr "Styl jasny"
+
+#: src/gui/style.rs:89
+msgid "Dark Style"
+msgstr "Styl ciemny"
 
 #: src/gui/tips.rs:34
 msgid ""
@@ -4177,7 +4192,7 @@ msgstr ""
 "go razem z całą resztą. Zapisz grę, zanim go przełączysz, i przełącz go z "
 "powrotem, jeśli coś pójdzie nie tak."
 
-#: src/gui/tips.rs:101
+#: src/gui/tips.rs:100
 msgid "Don't Show Again"
 msgstr "Nie pokazuj ponownie"
 

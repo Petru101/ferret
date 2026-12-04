@@ -12,6 +12,7 @@ mod notify;
 mod guide;
 mod phase;
 mod share;
+mod style;
 mod tips;
 mod values;
 
@@ -1202,6 +1203,10 @@ fn add_debug_actions(app: &adw::Application, ui: &Rc<Ui>) {
     action("stop", Box::new(|ui, _| ui.find.stop()));
     action("reset", Box::new(|ui, _| ui.find.start_over()));
     action("unpick", Box::new(|ui, _| ui.find.unpick()));
+    // The main menu's style buttons: system, light or dark.
+    action("style", Box::new(|_, name| {
+        style::choose(name.trim());
+    }));
     action("undo", Box::new(|ui, _| ui.find.undo()));
     action("redo", Box::new(|ui, _| ui.find.redo()));
     action("name", Box::new(|ui, name| ui.find.type_name(&name)));
@@ -1328,6 +1333,10 @@ fn load_css() {
          @keyframes nudge { from { box-shadow: 0 0 0 0 alpha(@accent_bg_color, 0.9); } \
          to { box-shadow: 0 0 0 12px alpha(@accent_bg_color, 0); } } \
          button.nudge { animation: nudge 1.3s ease-out infinite; } \
+         .style-choice { padding: 2px; min-width: 0; min-height: 0; border-radius: 9999px; background: none; \
+         box-shadow: inset 0 0 0 1px alpha(currentColor, 0.15); } \
+         .style-choice:hover { box-shadow: inset 0 0 0 1px alpha(currentColor, 0.15), 0 0 0 2px alpha(#9141ac, 0.4); } \
+         .style-choice:checked { background: none; box-shadow: 0 0 0 2px #9141ac; } \
          toggle-group.keep-modes > toggle:checked { background-color: mix(@window_bg_color, #9141ac, 0.32); } \
          button.door { padding: 18px; border-radius: 12px; } \
          button.door label { font-weight: normal; } \
@@ -1350,6 +1359,7 @@ fn load_css() {
 
 fn build(app: &adw::Application) {
     load_css();
+    style::apply_saved();
     let cancel = Arc::new(AtomicBool::new(false));
     let scan_now = Arc::new(AtomicBool::new(false));
     let (worker, events) = start_worker(cancel.clone(), scan_now.clone());

@@ -13,6 +13,7 @@ src/gui/mod.rs
 src/gui/notify.rs
 src/gui/phase.rs
 src/gui/share.rs
+src/gui/style.rs
 src/gui/tips.rs
 src/gui/values.rs
 src/library.rs
