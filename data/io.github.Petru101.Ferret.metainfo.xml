@@ -62,6 +62,11 @@
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.0.1" date="2026-12-04">
+      <description>
+        <p>Keeping a value is now four plain choices on its card: Off, Lock, Don't Drop and Custom. The main menu has buttons for light and dark. Saved values can be dragged into your own order, values at a fixed place in the game come back right every time, and games are listed by their app-menu name. On Windows the installer also makes a desktop shortcut.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-11-15">
       <description>
         <p>Version 1.0. The Find Value tab now asks what you want to find and shows one way to search at a time: a number on screen, a number you type, or something with no number. New for values with no number that change only when you use them, like nitrous: say whether it went down, went up or stayed the same. Browse lists the numbers of many more games by name: web games (Electron and NW.js), GameMaker, Godot games written in C#, Java games and more Unity games. Saved values are found again without stopping the game.</p>
