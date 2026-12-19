@@ -106,7 +106,7 @@ fn look_up(env: &HashMap<String, String>, steam_id: Option<u32>) -> About {
         .iter()
         .any(|&(_, steam, epic)| ids.steam == Some(steam) || ids.namespace.as_deref() == Some(epic));
     a.listed = listed_anti_cheat(&heroic, &ids, a.name.as_deref());
-    // VAC games Steam hasn't shown yet (not in appinfo.vdf): AreWeAntiCheatYet's word for it.
+    // VAC games Steam hasn't shown yet (not in its files about games): AreWeAntiCheatYet's word for it.
     a.vac |= a.listed.as_deref().is_some_and(|l| l.split(" / ").any(|ac| ac == "VAC" || ac == "Valve Anti-Cheat"));
     a
 }

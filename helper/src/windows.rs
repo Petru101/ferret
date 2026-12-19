@@ -423,7 +423,7 @@ pub fn drop_root(_as_user: Option<&str>) -> Result<(), String> {
     Ok(())
 }
 
-/// Where Steam keeps its files (appcache/appinfo.vdf): the folder Steam itself records for the
+/// Where Steam keeps its files (appcache/appinfo): the folder Steam itself records for the
 /// player (HKCU\Software\Valve\Steam, SteamPath, written with forward slashes), and its
 /// default one.
 pub fn steam_roots() -> Vec<PathBuf> {
