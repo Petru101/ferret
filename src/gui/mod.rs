@@ -1354,6 +1354,14 @@ fn load_css() {
     );
     if let Some(display) = gtk::gdk::Display::default() {
         gtk::style_context_add_provider_for_display(&display, &css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
+        // GTK leaves specks of a text's old letter tops beside it when the text changes (GTK issue
+        // 8340: it repaints inside bounds up to 1 px smaller than what it drew; a saved value's
+        // name got a line over its first letter). A background on every label and text field, too
+        // faint to see, makes GTK repaint their whole box. Below the theme, so labels it styles
+        // keep their look. High Tide does the same.
+        let repaint = gtk::CssProvider::new();
+        repaint.load_from_string("label, text { background-color: rgb(0 0 0 / 0.4%); }");
+        gtk::style_context_add_provider_for_display(&display, &repaint, gtk::STYLE_PROVIDER_PRIORITY_THEME - 100);
     }
 }
 

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 01:07+0000\n"
+"POT-Creation-Date: 2026-12-20 13:51+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
@@ -665,7 +665,17 @@ msgstr ""
 "现在在游戏中改变一次这个数字(用掉一些或捡起一些):Ferret 会观察是游戏的哪段代"
 "码修改了它,这是之后再次找到它最可靠的方法。“取消”会用其他方式保存它。"
 
-#: src/core.rs:5253
+#: src/core.rs:5221
+msgid ""
+"Ferret is checking the code that changed it. A few more seconds: don't "
+"change anything in the game."
+msgstr "Ferret 正在检查改变它的代码。再等几秒:不要改变游戏中的任何东西。"
+
+#: src/core.rs:5236
+msgid "Saving it. Don't change anything in the game."
+msgstr "正在保存。不要改变游戏中的任何东西。"
+
+#: src/core.rs:5263
 #, rust-format
 msgid ""
 "Now change the number in the game once (pick some up or use some): Ferret "
@@ -679,7 +689,7 @@ msgstr[0] ""
 "现在在游戏中改变一次这个数字(捡起一些或用掉一些):Ferret 会等待并观察游戏从 "
 "{n} 个位置中的哪一个继续计数。“停止等待”会改为列出它们供你逐个尝试。"
 
-#: src/core.rs:5438
+#: src/core.rs:5448
 msgid ""
 "The game undid Ferret's test. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -687,7 +697,7 @@ msgstr ""
 "游戏撤销了 Ferret 的测试。正在寻找游戏为这个数字保留的校验副本:让它在游戏中变"
 "化。"
 
-#: src/core.rs:5469
+#: src/core.rs:5479
 msgid ""
 "The game undid Ferret's tests. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -695,104 +705,104 @@ msgstr ""
 "游戏撤销了 Ferret 的测试。正在寻找游戏为这个数字保留的校验副本:让它在游戏中变"
 "化。"
 
-#: src/core.rs:5549
+#: src/core.rs:5559
 #, rust-format
 msgid "The one place left holds {held}, not the {n} on screen."
 msgstr "最后剩下的位置是 {held},不是屏幕上的 {n}。"
 
-#: src/core.rs:5573
+#: src/core.rs:5583
 msgid "could not read the number"
 msgstr "无法读取数字"
 
-#: src/core.rs:5811
+#: src/core.rs:5821
 msgid "The icons are all empty, hidden or keep changing."
 msgstr "图标全是空的、被遮挡了,或者一直在变。"
 
-#: src/core.rs:5812
+#: src/core.rs:5822
 msgid "The bar is empty, hidden or keeps moving."
 msgstr "进度条是空的、被遮挡了,或者一直在动。"
 
-#: src/core.rs:5908
+#: src/core.rs:5918
 msgid ""
 "Stopped before the icons changed. Press Start again and let them change in "
 "the game."
 msgstr "在图标变化之前停止了。请再次点击“开始”,并让它们在游戏中变化。"
 
-#: src/core.rs:5909
+#: src/core.rs:5919
 msgid ""
 "Stopped before the bar moved. Press Start again and let the bar change in "
 "the game."
 msgstr "在进度条变化之前停止了。请再次点击“开始”,并让进度条在游戏中变化。"
 
-#: src/core.rs:5942
+#: src/core.rs:5952
 msgid "The one place left kept a test value, but the icons didn't show it."
 msgstr "最后剩下的位置保持了测试值,但图标没有显示出来。"
 
-#: src/core.rs:5943
+#: src/core.rs:5953
 msgid "The one place left kept a test value, but the bar didn't show it."
 msgstr "最后剩下的位置保持了测试值,但进度条没有显示出来。"
 
-#: src/core.rs:6022
+#: src/core.rs:6032
 msgid ""
 "Nothing to narrow down yet: press Start or type the number the game shows."
 msgstr "还没有可以缩小的结果:请点击“开始”或输入游戏显示的数字。"
 
-#: src/core.rs:6025
+#: src/core.rs:6035
 msgid "No number picked: type the number the game shows instead."
 msgstr "没有选择数字:请改为输入游戏显示的数字。"
 
-#: src/core.rs:6033
+#: src/core.rs:6043
 msgid ""
 "The icons are all empty, hidden or changing: try again while they show and "
 "stay still."
 msgstr "图标全是空的、被遮挡了或正在变化:请在它们可见且不动时重试。"
 
-#: src/core.rs:6034
+#: src/core.rs:6044
 msgid ""
 "The bar is empty, hidden or moving: try again while it shows and stays still."
 msgstr "进度条是空的、被遮挡了或正在变化:请在它可见且不动时重试。"
 
-#: src/core.rs:6038
+#: src/core.rs:6048
 msgid ""
 "Nothing in the game's memory changed like the icons did. Press Start Over "
 "and search again."
 msgstr "游戏内存中没有任何东西像图标那样变化。请点击“重新开始”再搜索一次。"
 
-#: src/core.rs:6039
+#: src/core.rs:6049
 msgid ""
 "Nothing in the game's memory moved like the bar did. Press Start Over and "
 "search again."
 msgstr "游戏内存中没有任何东西像进度条那样变化。请点击“重新开始”再搜索一次。"
 
-#: src/core.rs:6054
+#: src/core.rs:6064
 msgid "Can't read the number now (is it on screen?). Type it below instead."
 msgstr "现在无法读取数字(它在屏幕上吗?)。请在下方输入它。"
 
-#: src/core.rs:6097 src/core.rs:6138
+#: src/core.rs:6107 src/core.rs:6148
 msgid "Nothing to compare with yet. Choose Something with no number first."
 msgstr "还没有可比较的内容。请先选择“没有数字的东西”。"
 
-#: src/core.rs:6114 src/core.rs:6146
+#: src/core.rs:6124 src/core.rs:6156
 msgid "The copy of the game's memory is gone. Start Over to make a new one."
 msgstr "游戏内存的副本已经没有了。点击“重新开始”重新复制一份。"
 
-#: src/core.rs:6201
+#: src/core.rs:6211
 msgid ""
 "Stopped before anything was narrowed down. Press It's Moving while it "
 "changes on its own."
 msgstr "在缩小范围前就停止了。在它自己变化时按“在变化”。"
 
-#: src/core.rs:6202
+#: src/core.rs:6212
 msgid "Ferret only knows that it moved when you said it did."
 msgstr "Ferret 只知道它在你说的时候变化了。"
 
-#: src/core.rs:6250
+#: src/core.rs:6260
 msgid ""
 "Almost everything in the game's memory is 0: type the number once the game "
 "shows another one."
 msgstr "游戏内存里几乎全是 0：等游戏显示别的数字时再输入。"
 
-#: src/core.rs:6265
+#: src/core.rs:6275
 #, rust-format
 msgid "{n} is nowhere in the game's memory"
 msgstr "游戏内存中找不到 {n}"
@@ -964,15 +974,15 @@ msgid "A new version of Ferret is out."
 msgstr "Ferret 有新版本发布。"
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1407
+#: src/gui/mod.rs:1415
 msgid "Restart"
 msgstr "重启"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1407
+#: src/gui/about.rs:200 src/gui/mod.rs:1415
 msgid "A newer version of Ferret is installed"
 msgstr "已安装更新版本的 Ferret"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1584
+#: src/gui/about.rs:205 src/gui/mod.rs:1592
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} 已可安装"
@@ -1406,23 +1416,23 @@ msgstr ","
 msgid "All Types"
 msgstr "所有类型"
 
-#: src/gui/find.rs:241 src/gui/mod.rs:1700
+#: src/gui/find.rs:241 src/gui/mod.rs:1708
 msgid "2 Bytes"
 msgstr "2 字节"
 
-#: src/gui/find.rs:242 src/gui/mod.rs:1696
+#: src/gui/find.rs:242 src/gui/mod.rs:1704
 msgid "4 Bytes"
 msgstr "4 字节"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1697
+#: src/gui/find.rs:243 src/gui/mod.rs:1705
 msgid "Float"
 msgstr "单浮点"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1698
+#: src/gui/find.rs:244 src/gui/mod.rs:1706
 msgid "Double"
 msgstr "双浮点"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1699
+#: src/gui/find.rs:245 src/gui/mod.rs:1707
 msgid "Encoded 4 Bytes"
 msgstr "编码的 4 字节"
 
@@ -3358,123 +3368,123 @@ msgstr "没有正在运行的游戏"
 msgid "Start a game and it shows up here."
 msgstr "启动一个游戏,它就会显示在这里。"
 
-#: src/gui/mod.rs:1387
+#: src/gui/mod.rs:1395
 msgid "Values"
 msgstr "数值"
 
-#: src/gui/mod.rs:1388
+#: src/gui/mod.rs:1396
 msgid "Find Value"
 msgstr "查找数值"
 
-#: src/gui/mod.rs:1390
+#: src/gui/mod.rs:1398
 msgid "Browse"
 msgstr "浏览"
 
-#: src/gui/mod.rs:1442
+#: src/gui/mod.rs:1450
 msgid "Game"
 msgstr "游戏"
 
-#: src/gui/mod.rs:1448
+#: src/gui/mod.rs:1456
 msgid "Ferret Could Not Start"
 msgstr "Ferret 无法启动"
 
-#: src/gui/mod.rs:1451
+#: src/gui/mod.rs:1459
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/gui/mod.rs:1673
+#: src/gui/mod.rs:1681
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names}和{last}"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1709
 msgid "GameMaker number"
 msgstr "GameMaker 数字"
 
-#: src/gui/mod.rs:1702
+#: src/gui/mod.rs:1710
 msgid "Lua number"
 msgstr "Lua 数字"
 
-#: src/gui/mod.rs:1703
+#: src/gui/mod.rs:1711
 msgid "Python number"
 msgstr "Python 数字"
 
-#: src/gui/mod.rs:1704
+#: src/gui/mod.rs:1712
 msgid "JavaScript whole number"
 msgstr "JavaScript 整数"
 
-#: src/gui/mod.rs:1705
+#: src/gui/mod.rs:1713
 msgid "on/off flag"
 msgstr "开关值"
 
-#: src/gui/mod.rs:1706
+#: src/gui/mod.rs:1714
 msgid "JavaScript on/off flag"
 msgstr "JavaScript 开关值"
 
-#: src/gui/mod.rs:1707
+#: src/gui/mod.rs:1715
 msgid "Lua on/off flag"
 msgstr "Lua 开关值"
 
-#: src/gui/mod.rs:1708
+#: src/gui/mod.rs:1716
 msgid "Python on/off flag"
 msgstr "Python 开关值"
 
-#: src/gui/mod.rs:1709
+#: src/gui/mod.rs:1717
 msgid "1-byte whole number"
 msgstr "1 字节整数"
 
-#: src/gui/mod.rs:1710
+#: src/gui/mod.rs:1718
 msgid "8-byte whole number"
 msgstr "8 字节整数"
 
-#: src/gui/mod.rs:1711
+#: src/gui/mod.rs:1719
 msgid "JavaScript number"
 msgstr "JavaScript 数字"
 
-#: src/gui/mod.rs:1718
+#: src/gui/mod.rs:1726
 msgid "On"
 msgstr "开启"
 
-#: src/gui/mod.rs:1719 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/mod.rs:1727 src/gui/values.rs:114 src/gui/values.rs:139
 #: src/gui/values.rs:645
 msgid "Off"
 msgstr "关闭"
 
-#: src/gui/mod.rs:1728
+#: src/gui/mod.rs:1736
 #, rust-format
 msgid "at most {max}"
 msgstr "至多 {max}"
 
-#: src/gui/mod.rs:1729
+#: src/gui/mod.rs:1737
 #, rust-format
 msgid "at least {min}"
 msgstr "至少 {min}"
 
-#: src/gui/mod.rs:1730
+#: src/gui/mod.rs:1738
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "在 {min} 到 {max} 之间"
 
-#: src/gui/mod.rs:1731
+#: src/gui/mod.rs:1739
 msgid "unlimited"
 msgstr "无限制"
 
-#: src/gui/mod.rs:1737
+#: src/gui/mod.rs:1745
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
 msgstr[0] "{n} 类位置"
 
-#: src/gui/mod.rs:1744
+#: src/gui/mod.rs:1752
 msgid "It can be played with other people."
 msgstr "可以和其他人一起玩。"
 
-#: src/gui/mod.rs:1747
+#: src/gui/mod.rs:1755
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "它自带 {anticheat},目前没有运行。"
 
-#: src/gui/mod.rs:1751
+#: src/gui/mod.rs:1759
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3482,11 +3492,11 @@ msgstr ""
 "发行商会标记存档被修改过的账号：被标记的账号可能会被排除在排行榜、活动或合作"
 "模式之外。"
 
-#: src/gui/mod.rs:1756
+#: src/gui/mod.rs:1764
 msgid "Its scores go on online leaderboards that other players see."
 msgstr "它的分数会上传到其他玩家能看到的在线排行榜。"
 
-#: src/gui/mod.rs:1760
+#: src/gui/mod.rs:1768
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -4303,6 +4313,12 @@ msgstr "无法读取更新列表的签名：{e}"
 #: src/update.rs:67
 msgid "the update list's signature doesn't match Ferret's key"
 msgstr "更新列表的签名与 Ferret 的密钥不匹配"
+
+#~ msgid ""
+#~ "Got it: the game changed it. Ferret is checking the code that did. Don't "
+#~ "change anything in the game."
+#~ msgstr ""
+#~ "收到:游戏改变了它。Ferret 正在检查改变它的代码。不要改变游戏中的任何东西。"
 
 #~ msgid "Keep in Range"
 #~ msgstr "保持在范围内"
