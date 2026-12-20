@@ -1319,6 +1319,8 @@ const ENGINE_NAMESPACES: &[&str] = &[
     "UnityEngine", "Unity", "TMPro", "System", "Cinemachine", "Rewired", "DG", "Steamworks", "FMOD", "FMODUnity", "AK", "Photon", "Mirror",
     "Sirenix", "I2", "Doozy", "UnityStandardAssets", "Febucci", "Kino", "Obi", "Pathfinding", "Rewired_", "MoreMountains",
 ];
+/// Numbers of one array or list shown in the list.
+const MAX_LIST_NUMBERS: u64 = 16;
 /// Levels of subclasses below MonoBehaviour looked for.
 const MAX_DEPTH: usize = 10;
 /// MonoTypeEnum (IL2CPP's is the same): a bool (one byte, 0 or 1), 2-byte, 4-byte ints,
@@ -1425,6 +1427,47 @@ impl Mono<'_> {
         let mut chain: Vec<u64> = self.chain(k).into_iter().take_while(|c| !stop.contains(c)).collect();
         chain.retain(|&c| self.name(c).is_some_and(|(ns, _)| !engine_namespace(&ns)));
         chain.into_iter().flat_map(|c| self.declared(c)).filter(|f| f.2 & NOT_IN_OBJECT == 0 && self.kind(f.3) == Some(TYPE_GENERICINST)).map(|f| (f.0, f.1)).collect()
+    }
+
+    /// The fields of an object of class `k` (the game's own classes') that hold another
+    /// object, an array or a list: name and offset.
+    fn ref_fields(&self, k: u64, stop: &[u64]) -> Vec<(String, u64)> {
+        let mut chain: Vec<u64> = self.chain(k).into_iter().take_while(|c| !stop.contains(c)).collect();
+        chain.retain(|&c| self.name(c).is_some_and(|(ns, _)| !engine_namespace(&ns)));
+        chain.reverse();
+        let refs = [TYPE_CLASS, TYPE_GENERICINST, TYPE_SZARRAY];
+        chain.into_iter().flat_map(|c| self.declared(c)).filter(|f| f.2 & NOT_IN_OBJECT == 0 && self.kind(f.3).is_some_and(|t| refs.contains(&t))).map(|f| (f.0, f.1)).collect()
+    }
+
+    /// The numbers an array or `List<T>` of plain numbers keeps (`int[] resources`): index,
+    /// address, helper type; the first `MAX_LIST_NUMBERS` (a list of a thousand is data, not
+    /// the player's numbers).
+    fn list_numbers(&self, held: u64) -> Vec<(u64, u64, &'static str)> {
+        let found = || -> Option<Vec<(u64, u64, &'static str)>> {
+            let list = self.list_items(held);
+            let array = list.unwrap_or(held);
+            let (elem, len) = self.array(array)?;
+            let (ns, name) = self.name(elem)?;
+            let kind = match (ns.as_str(), name.as_str()) {
+                ("System", "Int32" | "UInt32") => "i32",
+                ("System", "Single") => "f32",
+                ("System", "Double") => "f64",
+                ("System", "Int16" | "UInt16") => "u16",
+                _ => return None,
+            };
+            let size = self.number_size(elem)?;
+            // A List's array is longer than what it holds: its `_size` says how many.
+            let count = match list {
+                Some(_) => {
+                    let mut n = [0u8; 4];
+                    self.mem.read_exact_at(&mut n, held + self.offset(self.class_of(held)?, "_size")?).ok()?;
+                    (u32::from_le_bytes(n) as u64).min(len)
+                }
+                None => len,
+            };
+            Some((0..count.min(MAX_LIST_NUMBERS)).map(|i| (i, array + 4 * self.lay.w + i * size, kind)).collect())
+        };
+        found().unwrap_or_default()
     }
 
     /// The native GameObject of a live Unity component and its name.
@@ -1605,7 +1648,9 @@ pub fn player(heap: &Heap) -> Option<Vec<crate::ue::ListedObject>> {
     // At most `ue::MAX_LISTED` numbers (Creeper World 4 has ~8000 in a mission): the game's
     // are cut, never the player's (they come first).
     let mut total = 0;
-    let list = items
+    // (object, class, the field holding it, its holder's age, its holder's class)
+    let mut held: Vec<(u64, u64, String, (bool, u32), String)> = Vec::new();
+    let mut list: Vec<crate::ue::ListedObject> = items
         .into_iter()
         .filter_map(|(k, obj, g)| {
             let (ns, class) = m.name(k)?;
@@ -1624,6 +1669,18 @@ pub fn player(heap: &Heap) -> Option<Vec<crate::ue::ListedObject>> {
                     fields.push(crate::ue::Listed { label, addr, kind });
                 }
             }
+            // The numbers its arrays and lists keep ("resources[1]"), and the plain objects
+            // it holds, listed after it (Circle Empires: `General.locallyControlledPlayer`,
+            // a `Player` with the wood, food and gold in a `List<int>`).
+            for (field, off) in m.ref_fields(k, &base) {
+                let Some(v) = m.word(obj + off).filter(|&v| v >= 0x10000) else { continue };
+                for (i, addr, kind) in m.list_numbers(v) {
+                    fields.push(crate::ue::Listed { label: format!("{}[{i}]", Mono::shown_name(&field)), addr, kind });
+                }
+                if let Some(k2) = m.class_of(v).filter(|&k2| m.native(v, k2).is_none() && m.name(k2).is_some_and(|(ns, _)| !engine_namespace(&ns))) {
+                    held.push((v, k2, field, m.age(obj, k), class.clone()));
+                }
+            }
             let more = !main(k, &g);
             if fields.is_empty() || more && total + fields.len() > crate::ue::MAX_LISTED {
                 return None;
@@ -1639,7 +1696,40 @@ pub fn player(heap: &Heap) -> Option<Vec<crate::ue::ListedObject>> {
             })
         })
         .collect();
-    Some(list)
+    // Each held object once, by its oldest holder (a manager over a button made for this
+    // screen), the player's first.
+    held.sort_by(|a, b| a.0.cmp(&b.0).then(a.3.cmp(&b.3)));
+    held.dedup_by_key(|h| h.0);
+    let mut own = Vec::new();
+    for (v, k2, field, _, holder) in held {
+        let Some((ns, class)) = m.name(k2) else { continue };
+        let mut fields: Vec<crate::ue::Listed> = m.numbers(k2, &[]).into_iter().map(|(label, off, kind)| crate::ue::Listed { label, addr: v + off, kind }).collect();
+        for (f, off) in m.ref_fields(k2, &[]) {
+            let Some(inner) = m.word(v + off).filter(|&x| x >= 0x10000) else { continue };
+            for (i, addr, kind) in m.list_numbers(inner) {
+                fields.push(crate::ue::Listed { label: format!("{}[{i}]", Mono::shown_name(&f)), addr, kind });
+            }
+        }
+        let more = !player_like(&field) && !player_like(&class);
+        if fields.is_empty() || more && total + fields.len() > crate::ue::MAX_LISTED {
+            continue;
+        }
+        total += fields.len();
+        let object = crate::ue::ListedObject {
+            more,
+            role: "linked",
+            owner: Some(holder),
+            class: if ns.is_empty() { class } else { format!("{ns}.{class}") },
+            name: Mono::shown_name(&field),
+            fields,
+        };
+        match more {
+            true => list.push(object),
+            false => own.push(object),
+        }
+    }
+    own.append(&mut list);
+    Some(own)
 }
 
 #[cfg(test)]
