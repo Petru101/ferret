@@ -962,6 +962,7 @@ fn write_value(mem: &Mem, addr: u64, kind: Kind, v: f64) -> io::Result<()> {
 /// Writes a number, and the check copy given.
 fn write_guarded(mem: &Mem, addr: u64, kind: Kind, v: f64, guard: Option<Guard>) -> io::Result<()> {
     write_plain(mem, addr, kind, v)?;
+    pointers::wrote(addr);
     match guard {
         Some(g) => write_guard(mem, addr, v, g),
         None => Ok(()),
@@ -1460,7 +1461,7 @@ fn limiter_loop(shared: SharedLimiter) {
                 *modules = pointers::modules(*pid, mem);
             }
             for l in limits.iter_mut().filter(|l| find && !l.paths.is_empty() && (l.paused.is_none() || l.retry_at <= now)) {
-                match pointers::vote(mem, modules, *width, &l.paths, l.addr, &l.left, &l.came) {
+                match pointers::vote(mem, modules, *width, &l.paths, l.kind.size(), l.addr, &l.left, &l.came) {
                     Some(v) if !v.clear() => {
                         l.paused = Some("its pointer paths don't agree on where it is, not writing");
                         l.retry_at = now + Duration::from_secs(1);
@@ -4666,7 +4667,7 @@ fn cmd_follow(out: &mut impl Write, s: &Session, arg: &str) -> io::Result<()> {
             None => writeln!(out, "{i}: broken")?,
         }
     }
-    match pointers::vote(mem, &mods, s.width, &paths, at, &left, &came) {
+    match pointers::vote(mem, &mods, s.width, &paths, kind.size(), at, &left, &came) {
         Some(v) => {
             writeln!(out, "best {}", s.describe(v.addr, kind))?;
             let clear = if v.clear() { "clear" } else { "unclear" };

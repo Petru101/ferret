@@ -7,7 +7,10 @@
 // down from where its stack starts: "[stack]-1a8,...". Rust programs (Ruffle) keep their state
 // there, reachable from no global.
 
+use std::collections::HashMap;
 use std::fs;
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
 use crate::mem::Mem;
 use std::io;
 
@@ -248,13 +251,97 @@ const MOVED_SHARE: usize = 32;
 /// The address most of `paths` lead to now, and which paths lead there. Paths that stopped
 /// working or lead elsewhere went through something that changed. `at`: where the value was
 /// last found in this run (0: not yet), `left`: the places it moved away from in this run,
-/// `came`: which paths led to `at` when last followed (empty: not known).
-pub fn vote(mem: &Mem, mods: &[Module], width: usize, paths: &[PtrPath], at: u64, left: &[u64], came: &[bool]) -> Option<Vote> {
+/// `came`: which paths led to `at` when last followed (empty: not known); `size`: the value's
+/// bytes.
+pub fn vote(mem: &Mem, mods: &[Module], width: usize, paths: &[PtrPath], size: usize, at: u64, left: &[u64], came: &[bool]) -> Option<Vote> {
     let ends: Vec<Option<u64>> = paths.iter().map(|p| p.follow(mem, mods, width)).collect();
     // Only Windows' heap (and Wine's) leaves freed objects readable; elsewhere paths through
     // them break, and the most paths lead to where the value is now.
     let windows = mods.iter().any(|m| m.name.eq_ignore_ascii_case("ntdll.dll"));
-    if windows { tally(paths, &ends, at, left, came) } else { tally(paths, &ends, 0, &[], &[]) }
+    let word = |addr: u64| {
+        // The value's own bytes, no neighbour's.
+        let mut b = [0; 8];
+        mem.read_exact_at(&mut b[..size.min(8)], addr).ok().map(|_| b)
+    };
+    if !windows {
+        return tally(paths, &ends, 0, &[], &[], &mut |_| true);
+    }
+    let now = Instant::now();
+    let busy = used_lately(at, word(at), now);
+    tally(paths, &ends, at, left, came, &mut |new| moved(at, new, word(at), word(new), busy))
+}
+
+/// How long after the game changed a value's place a move away from it isn't believed yet.
+const USED_LATELY: Duration = Duration::from_secs(3);
+
+/// Per place a value is in: what it held at the last look, when the game last changed it, and
+/// whether Ferret wrote to it since.
+static PLACES: Mutex<Option<HashMap<u64, (Option<[u8; 8]>, Option<Instant>, bool)>>> = Mutex::new(None);
+
+/// Whether the game changed the value's place within `USED_LATELY` (looked at on every vote).
+fn used_lately(at: u64, holds: Option<[u8; 8]>, now: Instant) -> bool {
+    let mut places = PLACES.lock().unwrap();
+    let (was, changed, written) = places.get_or_insert_with(HashMap::new).entry(at).or_insert((holds, None, false));
+    if *was != holds && !*written {
+        *changed = Some(now);
+    }
+    (*was, *written) = (holds, false);
+    changed.is_some_and(|t| now.duration_since(t) < USED_LATELY)
+}
+
+/// What has been seen of a value's place and a place its paths may have moved to (`moved`).
+struct Watched {
+    at: Option<[u8; 8]>,
+    new: Option<[u8; 8]>,
+    at_changed: bool,
+    new_changed: bool,
+    /// Ferret wrote to it since it was last read: that change isn't the game's.
+    at_written: bool,
+    new_written: bool,
+}
+
+/// By (where the value is, the place it may have moved to).
+static WATCHED: Mutex<Option<HashMap<(u64, u64), Watched>>> = Mutex::new(None);
+
+/// Ferret itself wrote a value at `addr` (a Set, a limit, a test): no sign of the game using it.
+pub fn wrote(addr: u64) {
+    for ((at, new), w) in WATCHED.lock().unwrap().iter_mut().flatten() {
+        w.at_written |= *at == addr;
+        w.new_written |= *new == addr;
+    }
+    if let Some(place) = PLACES.lock().unwrap().as_mut().and_then(|p| p.get_mut(&addr)) {
+        place.2 = true;
+    }
+}
+
+/// Whether a value at `at` may be taken to have moved to `new`, the place enough paths lead to
+/// now. The game shows it: it goes on changing the place the value is in. A move when the game
+/// changed the new place; none while it changed only the old one since the new one showed up.
+/// When it changed neither: a move, unless the game changed the old place a moment ago
+/// (`busy`), or the new place holds 0 and the old one a number (a value isn't moved into an
+/// empty place: if it really is 0 there, the game's next change of it shows the move). Why:
+/// Circle Empires' food, saved by 3000 pointer paths, with 1067 still leading to it and
+/// counting with every unit fed, was given up for a place 120 paths had drifted to, which held
+/// 0: the card showed 0 and Set wrote there.
+fn moved(at: u64, new: u64, at_now: Option<[u8; 8]>, new_now: Option<[u8; 8]>, busy: bool) -> bool {
+    let mut watched = WATCHED.lock().unwrap();
+    let w = watched.get_or_insert_with(HashMap::new).entry((at, new)).or_insert(Watched {
+        at: at_now,
+        new: new_now,
+        at_changed: false,
+        new_changed: false,
+        at_written: false,
+        new_written: false,
+    });
+    w.at_changed |= w.at != at_now && !w.at_written;
+    w.new_changed |= w.new != new_now && !w.new_written;
+    (w.at, w.new, w.at_written, w.new_written) = (at_now, new_now, false, false);
+    let empty = |word: Option<[u8; 8]>| word.is_none_or(|b| b == [0; 8]);
+    match (w.at_changed, w.new_changed) {
+        (_, true) => true,
+        (true, false) => false,
+        (false, false) => !busy && !(empty(new_now) && !empty(at_now)),
+    }
 }
 
 /// `vote` on where the paths lead now. Windows keeps freed memory readable, so after the game
@@ -262,11 +349,12 @@ pub fn vote(mem: &Mem, mods: &[Module], width: usize, paths: &[PtrPath], at: u64
 /// them than follow the game (paths-test: 2866 of 2998, through the leftovers of ntdll's, the C
 /// runtime's and the game's own bookkeeping). So a place the value moved away from only wins when
 /// nothing else does, and a new place beats where it was when the paths leading there clearly
-/// agree, start in more than one module and are more than a stray few. A place it left counts
+/// agree, start in more than one module, are more than a stray few and the game isn't still
+/// using the old place (`moved`). A place it left counts
 /// again when more of the paths that led to `at` (`came`) lead there now than still lead to
 /// `at`: the heap gave the value back a freed block (Wine's did, paths-test on Proton: the room's
 /// third block was its first one).
-fn tally(paths: &[PtrPath], ends: &[Option<u64>], at: u64, left: &[u64], came: &[bool]) -> Option<Vote> {
+fn tally(paths: &[PtrPath], ends: &[Option<u64>], at: u64, left: &[u64], came: &[bool], moved: &mut dyn FnMut(u64) -> bool) -> Option<Vote> {
     let mut counts: Vec<(u64, usize)> = Vec::new();
     for e in ends.iter().flatten() {
         match counts.iter_mut().find(|(a, _)| a == e) {
@@ -280,12 +368,19 @@ fn tally(paths: &[PtrPath], ends: &[Option<u64>], at: u64, left: &[u64], came: &
     let pool = if live.is_empty() { &counts } else { &live };
     let vote = |addr: u64, next: usize| Vote { addr, leads: ends.iter().map(|e| *e == Some(addr)).collect(), next };
     let stayed = pool.iter().find(|(a, _)| at != 0 && *a == at).map_or(0, |(_, n)| *n);
-    if let Some((addr, n)) = top(pool, &[at]).filter(|_| stayed > 0) {
-        let next = top(pool, &[at, addr]).map_or(0, |(_, n)| n);
+    // The new places in turn, most paths first: one `moved` refuses (junk some paths drifted
+    // to) mustn't hide the place the value did move to behind it.
+    let mut not = vec![at];
+    while let Some((addr, n)) = top(pool, &not).filter(|_| stayed > 0 && not.len() <= 3) {
+        not.push(addr);
+        let next = top(pool, &not).map_or(0, |(_, n)| n);
         let mut modules: Vec<&str> = paths.iter().zip(ends).filter(|(_, e)| **e == Some(addr)).map(|(p, _)| p.module.as_str()).collect();
         modules.sort_unstable();
         modules.dedup();
-        if n >= 2 && n > 2 * next && n * MOVED_SHARE >= stayed && modules.len() >= 2 {
+        if !(n >= 2 && n > 2 * next && n * MOVED_SHARE >= stayed && modules.len() >= 2) {
+            break;
+        }
+        if moved(addr) {
             return Some(vote(addr, next));
         }
     }
@@ -639,15 +734,15 @@ mod tests {
             .collect();
         let ends = [Some(old), Some(old), Some(old), Some(new), Some(old), Some(new), Some(junk)];
         // Not knowing where it was, the most paths win.
-        assert_eq!(tally(&paths, &ends, 0, &[], &[]).unwrap().addr, old);
+        assert_eq!(tally(&paths, &ends, 0, &[], &[], &mut |_| true).unwrap().addr, old);
         // Half as many again leading somewhere else: no clear move.
-        assert_eq!(tally(&paths, &ends, old, &[], &[]).unwrap().addr, old);
+        assert_eq!(tally(&paths, &ends, old, &[], &[], &mut |_| true).unwrap().addr, old);
         // The game moved it: the paths that followed win, clearly.
         let ends = [Some(old), Some(old), Some(old), Some(new), Some(old), Some(new), None];
-        let v = tally(&paths, &ends, old, &[], &[]).unwrap();
+        let v = tally(&paths, &ends, old, &[], &[], &mut |_| true).unwrap();
         assert_eq!((v.addr, v.clear()), (new, true));
         // Next time it's at the new place, and the old one is a place it left.
-        let v = tally(&paths, &ends, new, &[old], &[]).unwrap();
+        let v = tally(&paths, &ends, new, &[old], &[], &mut |_| true).unwrap();
         assert_eq!((v.addr, v.clear()), (new, true));
         // Paths from one module agreeing on a new place are no move.
         let ends = [Some(old), Some(old), Some(old), Some(old), Some(old), Some(junk), Some(junk)];
@@ -655,12 +750,12 @@ mod tests {
             .iter()
             .map(|t| PtrPath::parse(t).unwrap())
             .collect();
-        assert_eq!(tally(&paths, &ends, old, &[], &[]).unwrap().addr, old);
+        assert_eq!(tally(&paths, &ends, old, &[], &[], &mut |_| true).unwrap().addr, old);
         // Nor are a stray few against thousands.
         let many: Vec<PtrPath> = (0..100).map(|i| PtrPath::parse(&format!("m{}.dll+{i:x},0", i % 3)).unwrap()).collect();
         let mut ends = vec![Some(old); 100];
         (ends[0], ends[1]) = (Some(junk), Some(junk));
-        assert_eq!(tally(&many, &ends, old, &[], &[]).unwrap().addr, old);
+        assert_eq!(tally(&many, &ends, old, &[], &[], &mut |_| true).unwrap().addr, old);
     }
 
     #[test]
@@ -673,10 +768,63 @@ mod tests {
         // The first three paths led to `at`; the game put the value back where it was first.
         let came = [true, true, true, false, false, false, false, false, false, false];
         let ends = [Some(old), Some(old), Some(old), Some(old), Some(old), Some(old), Some(old), Some(old), Some(junk), Some(junk)];
-        assert_eq!(tally(&paths, &ends, at, &[old], &[]).unwrap().addr, junk);
-        assert_eq!(tally(&paths, &ends, at, &[old], &came).unwrap().addr, old);
+        assert_eq!(tally(&paths, &ends, at, &[old], &[], &mut |_| true).unwrap().addr, junk);
+        assert_eq!(tally(&paths, &ends, at, &[old], &came, &mut |_| true).unwrap().addr, old);
         // They followed it somewhere new instead: the old place's leftovers still don't count.
         let ends = [Some(new), Some(new), Some(new), Some(old), Some(old), Some(old), Some(old), Some(old), Some(at), Some(at)];
-        assert_eq!(tally(&paths, &ends, at, &[old], &came).unwrap().addr, new);
+        assert_eq!(tally(&paths, &ends, at, &[old], &came, &mut |_| true).unwrap().addr, new);
+    }
+
+    #[test]
+    fn a_place_the_game_still_changes_did_not_move() {
+        let t = Instant::now();
+        let word = |n: u64| Some(n.to_le_bytes());
+        let later = |ms: u64| t + Duration::from_millis(ms);
+        // The value counts where it is, now and then, and the new place holds 0: no move, ever.
+        let (at, junk) = (0x7000_1000, 0x7000_2000);
+        assert!(!moved(at, junk, word(700), word(0), false));
+        assert!(!moved(at, junk, word(700), word(0), false));
+        assert!(!moved(at, junk, word(699), word(0), true));
+        assert!(!moved(at, junk, word(699), word(0), false));
+        // The game moved it and nothing changes since: followed at the first look.
+        assert!(moved(0x7000_3000, 0x7000_4000, word(84), word(90), false));
+        // A double's low half is all zeros: not an empty place.
+        assert!(moved(0x7000_3100, 0x7000_4100, Some(84f64.to_le_bytes()), Some(90f64.to_le_bytes()), false));
+        // The old place was changed a moment ago: not yet; then the game writes the new one.
+        let (old, new) = (0x7000_5000, 0x7000_6000);
+        assert!(!moved(old, new, word(50), word(50), true));
+        assert!(moved(old, new, word(50), word(49), true));
+        // Junk that holds a number, while the value goes on counting: never.
+        let (at, junk) = (0x7000_7000, 0x7000_8000);
+        assert!(!moved(at, junk, word(50), word(7), true));
+        assert!(!moved(at, junk, word(49), word(7), true));
+        assert!(!moved(at, junk, word(49), word(7), false));
+        // Ferret's own write to the old place (the player's Set) is no sign of the game.
+        let (old, new) = (0x7000_9000, 0x7000_a000);
+        assert!(!moved(old, new, word(50), word(50), true));
+        wrote(old);
+        assert!(moved(old, new, word(999), word(50), false));
+        // When the game last changed a place: its own changes count, Ferret's don't.
+        let place = 0x7000_b000;
+        assert!(!used_lately(place, word(5), t));
+        assert!(used_lately(place, word(6), later(1000)));
+        assert!(used_lately(place, word(6), later(3500)));
+        assert!(!used_lately(place, word(6), later(4000)));
+        wrote(place);
+        assert!(!used_lately(place, word(900), later(5000)));
+        // The move rule asks it: junk that 2 of 7 paths agree on doesn't win while the value counts.
+        let paths: Vec<PtrPath> = ["a.dll+1,8", "b.dll+2,8", "c.exe+3,8", "a.dll+4,8", "b.dll+5,8", "c.exe+6,8", "a.dll+7,8"].iter().map(|t| PtrPath::parse(t).unwrap()).collect();
+        let ends = [Some(at), Some(at), Some(at), Some(at), Some(at), Some(junk), Some(junk)];
+        let v = tally(&paths, &ends, at, &[], &[], &mut |_| false).unwrap();
+        assert_eq!((v.addr, v.clear()), (at, true));
+        assert_eq!(tally(&paths, &ends, at, &[], &[], &mut |_| true).unwrap().addr, junk);
+        // Junk refused, and the place it did move to behind it: that one wins.
+        let (old, new, junk) = (0x1000, 0x2000, 0x3000);
+        let paths: Vec<PtrPath> = (0..40).map(|i| PtrPath::parse(&format!("m{}.dll+{i:x},0", i % 3)).unwrap()).collect();
+        let mut ends = vec![Some(old); 40];
+        ends[..12].fill(Some(junk));
+        ends[12..16].fill(Some(new));
+        assert_eq!(tally(&paths, &ends, old, &[], &[], &mut |a| a != junk).unwrap().addr, new);
+        assert_eq!(tally(&paths, &ends, old, &[], &[], &mut |_| false).unwrap().addr, old);
     }
 }
