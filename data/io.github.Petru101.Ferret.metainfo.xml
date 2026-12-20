@@ -62,6 +62,11 @@
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.0.3" date="2026-12-20">
+      <description>
+        <p>Unity games that keep numbers in a list (wood, food and gold in Circle Empires) now have them in Browse, and saved ones come back in every new match. A value Ferret follows through the game's memory is no longer mistaken for moved while the game still uses its place. The line at the bottom of the Find tab stays true while a value is being saved.</p>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-19">
       <description>
         <p>Steam changed how it stores what it knows about your games (19 December 2026). Ferret reads the new files: Steam games get their names back in the list, online-only games are refused again, and the warnings for games with online features and leaderboards are back.</p>
