@@ -3954,7 +3954,8 @@ impl Core {
     /// The one place `ends` lead to that holds the value's number from last time (`last`), its
     /// value, and the paths (helper form) that lead there. `None` when no place or several do.
     fn held_last(&mut self, entry: &Entry, paths: &[String], ends: &[Option<u64>]) -> Option<(Loc, i64, Vec<String>)> {
-        let last = entry.last?;
+        // Not a 0: half of memory holds one (Circle Empires' food was guessed at an empty place).
+        let last = entry.last.filter(|l| l.abs() >= 0.5)?;
         let mut places: Vec<Loc> = ends.iter().flatten().map(|&addr| Loc { addr, kind: entry.kind }).collect();
         places.sort_by_key(|l| l.addr);
         places.dedup();

@@ -188,7 +188,7 @@ impl MonoPath {
         let via = steps.iter().map(|s| Step::parse(s)).collect::<Option<Vec<_>>>()?;
         let ns_ok = namespace.is_empty() || namespace.split('.').all(ident);
         let runtime_ok = via.is_empty() || runtime == Runtime::Mono;
-        (ns_ok && runtime_ok && ident(class) && ident(keyed(field).0)).then(|| MonoPath { runtime, namespace: namespace.into(), class: class.into(), via, field: field.into() })
+        (ns_ok && runtime_ok && ident(class) && field.split('/').all(|f| ident(keyed(f).0))).then(|| MonoPath { runtime, namespace: namespace.into(), class: class.into(), via, field: field.into() })
     }
 
     /// The class and the steps after it: "Main.player[0].inventory[type=9]".
@@ -589,7 +589,77 @@ impl<'a> Mono<'a> {
     /// it points to keeps under it.
     fn keyed_at(&self, pid: u32, at: u64, key: Option<Key>) -> Option<u64> {
         let Some(key) = key else { return Some(at) };
-        self.dict_numbers(pid, self.word(at)?).into_iter().find(|e| e.0 == key).map(|e| e.1)
+        let held = self.word(at)?;
+        self.dict_numbers(pid, held).into_iter().find(|e| e.0 == key).map(|e| e.1).or_else(|| match key {
+            Key::Int(i) => self.number_at(held, u64::try_from(i).ok()?),
+            Key::Text(_) => None,
+        })
+    }
+
+    /// Where a path's last part leads from the object it starts at: its field, or through
+    /// objects it holds (`locallyControlledPlayer/resources[1]`: each part but the last a
+    /// field holding an object).
+    fn own_walk(&self, pid: u32, obj: u64, field: &str) -> Option<u64> {
+        let mut parts: Vec<&str> = field.split('/').collect();
+        let last = parts.pop()?;
+        let mut obj = obj;
+        for part in parts {
+            obj = self.word(obj + self.offset(self.class_of(obj)?, part)?).filter(|&o| o >= 0x10000)?;
+        }
+        let (field, key) = keyed(last);
+        self.keyed_at(pid, obj + self.offset(self.class_of(obj)?, field)?, key)
+    }
+
+    /// How many bytes an array's element takes when its class is a plain number's.
+    fn number_size(&self, elem: u64) -> Option<u64> {
+        let (ns, name) = self.name(elem)?;
+        match (ns.as_str(), name.as_str()) {
+            ("System", "Int32" | "UInt32" | "Single") => Some(4),
+            ("System", "Double" | "Int64" | "UInt64") => Some(8),
+            ("System", "Int16" | "UInt16") => Some(2),
+            _ => None,
+        }
+    }
+
+    /// Where the `i`-th number of an array of plain numbers is (`int[] resources`).
+    fn number_at(&self, array: u64, i: u64) -> Option<u64> {
+        let array = self.list_items(array).unwrap_or(array);
+        let (elem, len) = self.array(array)?;
+        let size = self.number_size(elem)?;
+        (i < len).then_some(array + 4 * self.lay.w + i * size)
+    }
+
+    /// The array a `List<T>` keeps its items in.
+    fn list_items(&self, list: u64) -> Option<u64> {
+        let k = self.class_of(list).filter(|&k| self.name(k).is_some_and(|n| n.1 == "List`1"))?;
+        self.word(list + self.offset(k, "_items")?)
+    }
+
+    /// The array of plain numbers `target` is an element of, and which one. Circle Empires
+    /// keeps wood, food and gold as an `int[]` of the player's object: no field of any
+    /// object is at their place, so no class named them.
+    fn number_slot(&self, target: u64) -> Option<(u64, u64)> {
+        let w = self.lay.w;
+        let start = target - target % w;
+        let array = (0..MAX_OBJECT).step_by(w as usize).find_map(|back| start.checked_sub(back).filter(|&o| self.class_of(o).is_some() || self.array(o).is_some()))?;
+        let (elem, len) = self.array(array)?;
+        let size = self.number_size(elem)?;
+        let off = target.checked_sub(array + 4 * w)?;
+        (off % size == 0 && off / size < len).then_some((array, off / size))
+    }
+
+    /// The object whose field holds the array of numbers `target` is in, its class, and the
+    /// value as a path writes it: `resources[1]`. A live object over a leftover.
+    fn array_holder(&self, target: u64) -> Option<(u64, u64, String)> {
+        let (array, i) = self.number_slot(target)?;
+        // A `List<int>`'s own array: the field holding the list.
+        let held = |a: u64| -> Vec<(u64, u64, String)> { self.heap.referrers(&[a]).into_iter().filter_map(|x| self.holder(x)).collect() };
+        let mut owners: Vec<(u64, u64, String)> = held(array).into_iter().flat_map(|(o, k, f)| match self.list_items(o) == Some(array) {
+            true => held(o),
+            false => vec![(o, k, f)],
+        }).collect();
+        owners.sort_by_key(|&(o, k, _)| !self.live(o, k));
+        owners.into_iter().next().map(|(o, k, f)| (o, k, format!("{f}[{i}]")))
     }
 
     /// The numbers a `Dictionary<K, V>` keeps under whole-number keys (an enum's too) or
@@ -801,7 +871,7 @@ pub fn discover(heap: &Heap, target: u64) -> Option<(MonoPath, Vec<u64>)> {
     }
     let lay = layout_near(heap, target)?;
     let m = Mono::new(heap, lay);
-    let (obj, k, field) = m.holder(target)?;
+    let (obj, k, field) = m.holder(target).or_else(|| m.array_holder(target))?;
     let (namespace, class) = m.name(k)?;
     if !m.live(obj, k) {
         return None;
@@ -822,10 +892,31 @@ pub fn discover(heap: &Heap, target: u64) -> Option<(MonoPath, Vec<u64>)> {
     // A Unity object can be told live from a leftover, so its class's objects are few: by the
     // class first. Other C# keeps many alike (Terraria: 256 Players, every item): by a static
     // field first.
+    // A plain C# object a Unity object holds in a field (Circle Empires: `Player`, six of
+    // them, the human's in `General.locallyControlledPlayer`): by that Unity object's class,
+    // the one with the fewest live objects, then the oldest (a manager over a button made for
+    // this screen). Before the statics: that search took 87 s there and found nothing.
+    let by_owner = || {
+        let mut found: Vec<((usize, (bool, u32)), MonoPath, Vec<u64>)> = heap
+            .referrers(&[obj])
+            .into_iter()
+            .filter_map(|x| {
+                let (o, k2, f) = m.holder(x)?;
+                m.native(o, k2).filter(|_| m.live(o, k2))?;
+                let (namespace, class) = m.name(k2)?;
+                let path = MonoPath { runtime: lay.runtime, namespace, class, via: Vec::new(), field: format!("{f}/{field}") };
+                let roots = find_roots(heap, &path);
+                let leads = walk(heap, &roots, &path);
+                (leads.len() <= MAX_PLACES && leads.contains(&target)).then(|| ((roots.len(), m.age(o, k2)), path, leads))
+            })
+            .collect();
+        found.sort_by(|a, b| a.0.cmp(&b.0));
+        found.into_iter().next().map(|(_, path, leads)| (path, leads))
+    };
     match (lay.runtime, m.native(obj, k).is_some()) {
         (Runtime::Il2cpp, _) => by_class(),
         (Runtime::Mono, true) => by_class().or_else(|| static_discover(heap, &m, obj, &field, target)),
-        (Runtime::Mono, false) => static_discover(heap, &m, obj, &field, target).or_else(by_class),
+        (Runtime::Mono, false) => by_owner().or_else(|| static_discover(heap, &m, obj, &field, target)).or_else(by_class),
     }
 }
 
@@ -1201,8 +1292,7 @@ pub fn walk(heap: &Heap, roots: &[u64], path: &MonoPath) -> Vec<u64> {
         .iter()
         .map(|&obj| {
             let k = m.class_of(obj).filter(|&k| m.is(k, path) && m.live(obj, k))?;
-            let (field, key) = keyed(&path.field);
-            Some((m.age(obj, k), m.keyed_at(heap.pid, obj + m.offset(k, field)?, key)?))
+            Some((m.age(obj, k), m.own_walk(heap.pid, obj, &path.field)?))
         })
         .collect();
     let Some(mut leads) = leads else { return Vec::new() };
@@ -1585,6 +1675,9 @@ mod tests {
         assert_eq!((keyed(&p.field), p.text()), (("techLevels", Some(Key::Text("Energy Eff.".into()))), t.to_owned()));
         assert_eq!(Key::Text("Energy Eff.".into()).text(), "\"Energy%20Eff%2E\"");
         assert_eq!(keyed("hp"), ("hp", None));
+        let t = "mono:General.locallyControlledPlayer/resources[1]";
+        let p = MonoPath::parse(t).unwrap();
+        assert_eq!((p.class.as_str(), p.via.len(), p.field.as_str(), p.text()), ("General", 0, "locallyControlledPlayer/resources[1]", t.to_owned()));
         let t = "mono:Terraria::Main.player[0].statLife";
         let p = MonoPath::parse(t).unwrap();
         assert_eq!((p.class.as_str(), p.via.clone(), p.field.as_str()), ("Main", vec![Step { field: "player".into(), pick: Some(Pick::At(0)) }], "statLife"));
