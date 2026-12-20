@@ -2761,11 +2761,10 @@ impl FindView {
             return;
         }
         self.result.set_sensitive(false);
-        self.guide.wait(
-            guide::SAVE,
-            &tr!("Saving {name}", name),
-            &tr!("Ferret is working out how the game gets to it (about 10 seconds). Don't change it in the game yet."),
-        );
+        let hint = tr!("Ferret is working out how the game gets to it (about 10 seconds). Don't change it in the game yet.");
+        self.guide.wait(guide::SAVE, &tr!("Saving {name}", name), &hint);
+        // The line at the bottom too: it still showed the step before ("change it once").
+        self.set_status(&hint);
         self.worker.run(move |core| {
             let saved = core.save(&name);
             Event::Saved(saved.map(|confirmed| {
