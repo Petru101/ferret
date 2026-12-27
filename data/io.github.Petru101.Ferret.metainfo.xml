@@ -62,6 +62,11 @@
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.0.4" date="2026-12-27">
+      <description>
+        <p>Some fullscreen games minimize themselves when you switch to Ferret, and their picture could come out black. Ferret now asks you to go back to the game for a moment and takes the picture by itself. A new capture reads the box you picked before again, instead of showing the old number. The name box starts empty for every new find.</p>
+      </description>
+    </release>
     <release version="1.0.3" date="2026-12-20">
       <description>
         <p>Unity games that keep numbers in a list (wood, food and gold in Circle Empires) now have them in Browse, and saved ones come back in every new match. A value Ferret follows through the game's memory is no longer mistaken for moved while the game still uses its place. The line at the bottom of the Find tab stays true while a value is being saved.</p>
