@@ -163,6 +163,8 @@ pub struct FindView {
     digits_hint: gtk::Label,
     worker: Worker,
     cancel: Arc<AtomicBool>,
+    /// A capture waits for the game to be back on screen (its picture was black).
+    hidden_wait: Cell<bool>,
     scan_now: Arc<AtomicBool>,
     again: gtk::Button,
 }
@@ -820,6 +822,7 @@ impl FindView {
             digits_hint,
             worker,
             cancel,
+            hidden_wait: Cell::new(false),
             scan_now,
             again,
         });
@@ -1354,6 +1357,10 @@ impl FindView {
             self.set_door(1);
         }
         self.root.set_visible_child_name("pick");
+        // An earlier capture still waits for the game to be on screen: this one takes over.
+        if self.hidden_wait.get() {
+            interrupt(&self.cancel, &self.stop);
+        }
         let note = match cfg!(windows) {
             true => String::new(),
             false => tr!("The first time, your desktop asks which window to share."),
@@ -1363,6 +1370,10 @@ impl FindView {
     }
 
     pub fn numbers(&self, r: Result<(PathBuf, Vec<Word>), String>) {
+        // Shown while the capture waited for the game (`Phase::GameHidden`).
+        self.hidden_wait.set(false);
+        self.stop.set_visible(false);
+        self.stop.set_label(&tr!("Stop"));
         match r.and_then(|(frame, words)| {
             gdk::Texture::from_filename(&frame).map(|t| (t, words)).map_err(|e| e.to_string())
         }) {
@@ -1370,6 +1381,10 @@ impl FindView {
                 self.set_frame(texture);
                 self.log(&format!("{} numbers found on screen", words.len()));
                 *self.words.borrow_mut() = words;
+                // The box picked before was read again (`Core::reread`).
+                if self.selection.borrow().is_some() {
+                    self.show_crop();
+                }
                 self.root.set_visible_child_name("pick");
                 // Nothing is picked for the player, even with one number on screen: they may want
                 // a bar there, and a pick they didn't make read like Ferret doing things on its own.
@@ -1389,6 +1404,13 @@ impl FindView {
                 self.guide.pick(&tr!("Could not capture the game window"), &e);
                 self.log(&e);
             }
+        }
+    }
+
+    /// The small picture of the box as last read.
+    fn show_crop(&self) {
+        if let Ok(t) = gdk::Texture::from_filename(core::cache_dir().join("area.png")) {
+            self.crop.set_paintable(Some(&t));
         }
     }
 
@@ -1415,9 +1437,7 @@ impl FindView {
         if area.is_some() {
             *self.selection.borrow_mut() = area;
         }
-        if let Ok(t) = gdk::Texture::from_filename(core::cache_dir().join("area.png")) {
-            self.crop.set_paintable(Some(&t));
-        }
+        self.show_crop();
         // The read comes from a fresh frame: show that one, the game may have changed since the
         // capture (Forager's furnace used up ore while the player picked numbers).
         if let Ok(t) = gdk::Texture::from_filename(core::cache_dir().join("picked.png")) {
@@ -1773,6 +1793,13 @@ impl FindView {
             core::Phase::Following(..) => {}
             core::Phase::BarReady if start_runs => self.guide.bar_ready(),
             core::Phase::BarReady => {}
+            core::Phase::GameHidden => {
+                self.hidden_wait.set(true);
+                self.stop.set_label(&tr!("Stop Waiting"));
+                self.stop.set_visible(true);
+                self.guide.game_hidden();
+            }
+            core::Phase::PictureTaken => self.guide.picture_taken(),
             core::Phase::BoxChanging => self.guide.ended(
                 Look::Pick,
                 guide::PICK,
@@ -2277,7 +2304,9 @@ impl FindView {
     /// Stops a running Start (the matches so far are kept).
     pub fn stop(&self) {
         if self.stop.is_visible() && !self.cancel.load(Ordering::Relaxed) {
-            self.guide.wait(guide::PICK, &tr!("Stopping…"), &tr!("Ferret puts back any test values it wrote first."));
+            // Waiting for a picture has written nothing.
+            let hint = if self.hidden_wait.get() { String::new() } else { tr!("Ferret puts back any test values it wrote first.") };
+            self.guide.wait(guide::PICK, &tr!("Stopping…"), &hint);
         }
         self.cancel.store(true, Ordering::Relaxed);
     }
