@@ -23,6 +23,9 @@ use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemIntero
 use windows::Win32::System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED};
 use windows::Win32::UI::WindowsAndMessaging::{EnumWindows, GetWindow, GetWindowRect, GetWindowThreadProcessId, IsWindowVisible, GW_OWNER};
 
+/// Frames Windows keeps for the next look.
+const WAITING: i32 = 2;
+
 pub struct WindowCapture {
     device: ID3D11Device,
     context: ID3D11DeviceContext,
@@ -102,7 +105,7 @@ impl WindowCapture {
         let winrt: IDirect3DDevice = unsafe { CreateDirect3D11DeviceFromDXGIDevice(&dxgi) }.map_err(err)?.cast().map_err(err)?;
         let interop = windows::core::factory::<GraphicsCaptureItem, IGraphicsCaptureItemInterop>().map_err(err)?;
         let item: GraphicsCaptureItem = unsafe { interop.CreateForWindow(hwnd) }.map_err(err)?;
-        let pool = Direct3D11CaptureFramePool::CreateFreeThreaded(&winrt, DirectXPixelFormat::B8G8R8A8UIntNormalized, 2, item.Size().map_err(err)?)
+        let pool = Direct3D11CaptureFramePool::CreateFreeThreaded(&winrt, DirectXPixelFormat::B8G8R8A8UIntNormalized, WAITING, item.Size().map_err(err)?)
             .map_err(err)?;
         let session = pool.CreateCaptureSession(&item).map_err(err)?;
         session.SetIsCursorCaptureEnabled(false).ok();
@@ -120,9 +123,25 @@ impl WindowCapture {
 
     /// The newest frame, as RGB, when one came since the last look.
     fn newest(&self) -> Result<Option<(u32, u32, Vec<u8>)>, String> {
-        let mut frame = None;
+        let (mut frame, mut waiting) = (None, 0);
         while let Ok(f) = self.pool.TryGetNextFrame() {
             frame = Some(f);
+            waiting += 1;
+        }
+        // With all places taken Windows threw the frames after them away: these are from right
+        // after the last look, however long ago. The next one shows the window as it is now.
+        let start = Instant::now();
+        while waiting >= WAITING && start.elapsed() < Duration::from_millis(300) {
+            if let Ok(f) = self.pool.TryGetNextFrame() {
+                frame = Some(f);
+                // It can show a window halfway through drawing itself: the ones right after don't.
+                std::thread::sleep(Duration::from_millis(40));
+                while let Ok(f) = self.pool.TryGetNextFrame() {
+                    frame = Some(f);
+                }
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(5));
         }
         let Some(frame) = frame else { return Ok(None) };
         let size = frame.ContentSize().map_err(err)?;
@@ -156,7 +175,7 @@ impl WindowCapture {
                 .map_err(err)?
                 .cast()
                 .map_err(err)?;
-            self.pool.Recreate(&winrt, DirectXPixelFormat::B8G8R8A8UIntNormalized, 2, size).ok();
+            self.pool.Recreate(&winrt, DirectXPixelFormat::B8G8R8A8UIntNormalized, WAITING, size).ok();
         }
         Ok(Some((w, h, rgb)))
     }
