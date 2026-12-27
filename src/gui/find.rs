@@ -1833,18 +1833,26 @@ impl FindView {
                 self.already_saved(&name);
                 self.name.set_text(&name);
             }
-            None => self.guide.ended(
-                Look::Found,
-                guide::SAVE,
-                &tr!("Found it!"),
-                &tr!("It's at {place}. Give it a name and save it, so Ferret finds it again next time.", place = at),
-                &tr!("Switch to Ferret to give it a name and keep it."),
-            ),
+            None => {
+                // A name typed for an earlier find that was never saved isn't this one's.
+                self.name.set_text("");
+                self.found_guide(&at);
+            }
         }
         self.log_found(&format!("Found it: {at}"));
         self.result.set_visible(true);
         self.name.grab_focus();
         self.nudge(Some(&self.save));
+    }
+
+    fn found_guide(&self, at: &str) {
+        self.guide.ended(
+                Look::Found,
+                guide::SAVE,
+                &tr!("Found it!"),
+                &tr!("It's at {place}. Give it a name and save it, so Ferret finds it again next time.", place = at),
+                &tr!("Switch to Ferret to give it a name and keep it."),
+        );
     }
 
     pub fn type_number(&self, text: &str) {
@@ -2337,6 +2345,7 @@ impl FindView {
     /// Says what to do after Start Over; again once it's done, over what a search it stopped
     /// said.
     pub fn started_over(&self) {
+        self.name.set_text("");
         self.to_intro();
     }
 
