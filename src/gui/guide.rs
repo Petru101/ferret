@@ -630,6 +630,34 @@ impl Guide {
         });
     }
 
+    /// The game's picture is black (it minimized itself): the player goes back to it for a
+    /// moment. Blinks until the picture is taken or Stop Waiting.
+    pub fn game_hidden(self: &Rc<Self>) {
+        let shown = self.show(
+            Look::Go,
+            PICK,
+            &tr!("Your turn: go back to the game for a moment"),
+            &tr!(
+                "Its picture is black: some games lose it when they minimize themselves. Once the game is \
+                 on screen, Ferret takes a new picture by itself and tells you."
+            ),
+            None,
+        );
+        self.tell(
+            &tr!("Stay in the game for a moment"),
+            &tr!("Ferret is taking its picture."),
+            Some(tr!("Stop Waiting")),
+            None,
+            true,
+        );
+        self.blink(shown, |_| {});
+    }
+
+    /// The picture is taken, with the player still in the game.
+    pub fn picture_taken(&self) {
+        self.notify.send(&tr!("Got the picture"), &tr!("Go back to Ferret and pick the number in it."), None, Some(6));
+    }
+
     /// Saving: the player changes the number so Ferret sees which code does. No countdown (the
     /// player may need a while to get to where it changes); blinks until Cancel or the change.
     pub fn save_turn(self: &Rc<Self>) {

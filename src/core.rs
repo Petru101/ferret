@@ -530,6 +530,11 @@ pub enum Phase {
     Following(usize),
     /// The copy is taken: the bar has to change in the game before anything narrows down.
     BarReady,
+    /// The game's picture came out black (it minimized itself): the player goes back to it and
+    /// Ferret takes the picture then.
+    GameHidden,
+    /// The game was on screen again: the picture is taken.
+    PictureTaken,
 }
 
 /// One of the places still matching a search, as the matches list shows it.
@@ -1563,6 +1568,9 @@ struct Game {
     java: bool,
 }
 
+/// How long a capture waits for a minimized game to be back on screen.
+const PICTURE_WAIT: Duration = Duration::from_secs(180);
+
 /// How long a restore waits for the code of values saved by code pattern (all of them at once,
 /// 4 instructions at a time). Values whose code doesn't run meanwhile (ammo: only when firing;
 /// a Mono game compiles code when it first runs it, Particle Fleet's omni isn't there at the
@@ -1715,6 +1723,8 @@ pub struct Core {
     /// Looks for better ways to find saved values, in the background (started when needed).
     upgrader: Option<Upgrader>,
     capture: Option<WindowCapture>,
+    /// `shown.png` is this game's picture the player picks in.
+    pictured: bool,
     words: Vec<Word>,
     area: Option<Rect>,
     /// How the watched area looked when it was picked: reads and learning only happen while it
@@ -1832,6 +1842,7 @@ impl Core {
             picked: None,
             moved_to: None,
             capture: None,
+            pictured: false,
             words: Vec::new(),
             area: None,
             picked_look: None,
@@ -2118,6 +2129,7 @@ impl Core {
         // nothing anymore.
         if self.game.as_ref().map(|g| g.pid) != Some(pid) {
             self.capture = None;
+            self.pictured = false;
         }
         let stamps = self.helper.call("build");
         let build = stamps.iter().find_map(|l| l.strip_prefix("build ")).map(str::to_owned);
@@ -4153,11 +4165,67 @@ impl Core {
         Ok(out)
     }
 
+    /// A frame to pick the number in. A game that minimizes itself when the player switches to
+    /// Ferret may have lost its picture (KWin then hands out a black one until the game is back
+    /// on screen, sometimes): waits for the player to go back to it.
+    fn picture(&mut self) -> Result<PathBuf, String> {
+        let frame = self.frame()?;
+        // (The text interface has nobody to ask.)
+        if self.on_phase.is_none() || !ocr::blank(&frame) {
+            return Ok(frame);
+        }
+        self.cancel.store(false, Ordering::Relaxed);
+        self.say("the game's picture is black (minimized?): waiting for the game to be on screen");
+        self.phase(Phase::GameHidden);
+        let start = Instant::now();
+        let mut seen = false;
+        loop {
+            std::thread::sleep(Duration::from_millis(300));
+            self.run_side_jobs();
+            if self.cancel.load(Ordering::Relaxed) || start.elapsed() > PICTURE_WAIT {
+                return Err(tr!("The game's picture was black. Capture again, then go back to the game for a moment."));
+            }
+            let frame = self.frame()?;
+            // The second one: the first may be from while the game was still coming back.
+            if ocr::blank(&frame) {
+                seen = false;
+            } else if std::mem::replace(&mut seen, true) {
+                self.say("the game is on screen: picture taken");
+                self.phase(Phase::PictureTaken);
+                return Ok(frame);
+            }
+        }
+    }
+
     /// Captures a frame and finds every number in it.
     pub fn numbers(&mut self) -> Result<(PathBuf, Vec<Word>), String> {
-        let frame = self.frame()?;
+        let frame = self.picture()?;
+        self.pictured = fs::copy(&frame, cache_dir().join("shown.png")).is_ok();
         self.words = ocr::numbers(&frame, Some(&self.font))?;
+        self.reread(&frame);
         Ok((frame, self.words.clone()))
+    }
+
+    /// Reads the box picked before in a new capture: the number read there last may be gone.
+    fn reread(&mut self, frame: &Path) {
+        let Some(area) = self.area.filter(|_| self.bar.is_none()) else { return };
+        let shows = ocr::Look::of(frame, area).is_ok_and(|now| self.picked_look.as_ref().is_none_or(|picked| now.like(picked)));
+        let read = match shows {
+            true => ocr::read_number_at(frame, area, &cache_dir().join("area.png"), Some(&self.font)).ok().flatten(),
+            false => {
+                if let Ok(img) = image::open(frame) {
+                    ocr::save_crop(&img.to_rgb8(), area, &cache_dir().join("area.png"));
+                }
+                None
+            }
+        };
+        self.say(&match &read {
+            Some((n, _)) => format!("the box picked before reads {n} in the new picture"),
+            None => "no number in the box picked before in the new picture".into(),
+        });
+        if let Some(f) = self.on_read.as_mut() {
+            f(read.as_ref().map(|(n, _)| n));
+        }
     }
 
     pub fn word_area(&self, i: usize) -> Option<Rect> {
@@ -4268,6 +4336,16 @@ impl Core {
         Ok((count, shown))
     }
 
+    /// The window shows `frame`, unless it's black (a minimized game's): the last picture stays.
+    fn show_frame(&mut self, frame: &Path) {
+        if ocr::blank(frame) {
+            return;
+        }
+        if let Some(f) = self.on_frame.as_mut() {
+            f(frame, self.area);
+        }
+    }
+
     /// Reads the number inside the watched area of a fresh frame.
     pub fn read(&mut self) -> Result<Option<Shown>, String> {
         Ok(self.read_learned()?.map(|(n, _)| n))
@@ -4284,9 +4362,7 @@ impl Core {
     /// isn't the number, and the readers would make one up.
     fn read_frame(&mut self, frame: &Path) -> Result<Option<(Shown, bool)>, String> {
         let area = self.area.ok_or("no area picked yet")?;
-        if let Some(f) = self.on_frame.as_mut() {
-            f(frame, self.area);
-        }
+        self.show_frame(frame);
         let shows = self.shows_picked(frame);
         let read = if shows {
             ocr::read_number_at(frame, area, &cache_dir().join("area.png"), Some(&self.font))?
@@ -4308,14 +4384,18 @@ impl Core {
     /// player when that changes.
     fn shows_picked(&mut self, frame: &Path) -> bool {
         let (Some(area), Some(picked)) = (self.area, self.picked_look.as_ref()) else { return true };
-        let shows = ocr::Look::of(frame, area).is_ok_and(|now| now.like(picked));
+        // (Black is like a box picked on a dark ground.)
+        let black = ocr::blank(frame);
+        let shows = !black && ocr::Look::of(frame, area).is_ok_and(|now| now.like(picked));
         if shows == self.hidden {
             self.hidden = !shows;
-            if !shows {
+            if !shows && !black {
                 self.hides += 1;
             }
             let msg = if shows {
                 n_!("The number is back in the box.")
+            } else if black {
+                n_!("The game's picture is black while it's minimized. Go back to the game: Ferret goes on by itself.")
             } else if self.hides >= 3 {
                 n_!(
                     "The box keeps changing: it may take in something that moves or blinks around the \
@@ -4329,7 +4409,7 @@ impl Core {
             };
             self.say(msg);
             self.status(&gettext(msg));
-            if !shows && self.hides == 3 {
+            if !shows && !black && self.hides == 3 {
                 self.phase(Phase::BoxChanging);
             }
         }
@@ -4346,6 +4426,11 @@ impl Core {
     pub fn read_picked(&mut self) -> Result<Option<(Shown, bool)>, String> {
         let area = self.area.ok_or("no area picked yet")?;
         let frame = self.frame()?;
+        // The game minimized itself again and lost its picture: read the one the player picked in.
+        if self.pictured && ocr::blank(&frame) {
+            self.say("the game's picture is black now: reading the number in the picture taken before");
+            fs::copy(cache_dir().join("shown.png"), &frame).map_err(|e| e.to_string())?;
+        }
         // The window got smaller since the capture the box was drawn on (or the game moved).
         if let Ok((w, h)) = image::image_dimensions(&frame) {
             if area.x >= w || area.y >= h {
@@ -4373,6 +4458,11 @@ impl Core {
             return;
         }
         let path = digits_path(&game.exe);
+        // (Not from the picture before it went black either: the number may have changed since.)
+        if ocr::blank(frame) {
+            self.say("digits not learned: the game's picture is black now (minimized?)");
+            return;
+        }
         // Scenery learned as digits gets read as numbers everywhere.
         if self.picked_look.as_ref().is_some_and(|picked| !ocr::Look::of(frame, area).is_ok_and(|now| now.like(picked))) {
             self.say(&format!("digits not learned: the box doesn't show {n} now (it looks different from when you picked it)"));
@@ -5733,9 +5823,7 @@ impl Core {
     /// How full the bar is in a fresh frame, and how far off that may be (shares of the whole).
     fn read_bar(&mut self) -> Result<(f64, f64), String> {
         let frame = self.frame()?;
-        if let Some(f) = self.on_frame.as_mut() {
-            f(&frame, self.area);
-        }
+        self.show_frame(&frame);
         let img = image::open(&frame).map_err(|e| e.to_string())?.to_rgb8();
         Ok(self.bar.as_ref().ok_or("no bar picked")?.fill(&img))
     }
@@ -6009,15 +6097,12 @@ impl Core {
         if self.area.is_some() {
             let frame = self.frame()?;
             self.learn(&frame, &n, false);
-            let area = self.area;
-            if let Some(f) = self.on_frame.as_mut() {
-                f(&frame, area);
-            }
+            self.show_frame(&frame);
         } else if self.capture.is_some() {
             // Only to show the game as it is now (without a session, a grab would open the
             // desktop's window picker).
-            if let (Ok(frame), Some(f)) = (self.frame(), self.on_frame.as_mut()) {
-                f(&frame, None);
+            if let Ok(frame) = self.frame() {
+                self.show_frame(&frame);
             }
         }
         self.typed_search(n)

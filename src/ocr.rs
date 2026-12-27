@@ -754,6 +754,14 @@ impl Look {
     }
 }
 
+/// Saves `area` of the picture, enlarged: the small picture of the box in the window.
+pub fn save_crop(img: &RgbImage, area: Rect, out: &Path) {
+    let x = area.x.min(img.width().saturating_sub(1));
+    let y = area.y.min(img.height().saturating_sub(1));
+    let crop = imageops::crop_imm(img, x, y, area.w.min(img.width() - x).max(1), area.h.min(img.height() - y).max(1)).to_image();
+    imageops::resize(&crop, crop.width() * SCALE, crop.height() * SCALE, imageops::FilterType::Nearest).save(out).ok();
+}
+
 /// Reads the number inside `area` of the frame, strictly inside it: what is around the
 /// rectangle (an icon, a label, a slot border) is where misreads come from. PaddleOCR reads it;
 /// the read is sure (true) when the learned digits read the same there. When they read another
@@ -761,10 +769,7 @@ impl Look {
 /// player. `debug` receives the crop.
 pub fn read_number_at(frame: &Path, area: Rect, debug: &Path, font: Option<&Font>) -> Result<Option<(Shown, bool)>, String> {
     let img = image::open(frame).map_err(|e| e.to_string())?.to_rgb8();
-    let x = area.x.min(img.width().saturating_sub(1));
-    let y = area.y.min(img.height().saturating_sub(1));
-    let crop = imageops::crop_imm(&img, x, y, area.w.min(img.width() - x).max(1), area.h.min(img.height() - y).max(1)).to_image();
-    imageops::resize(&crop, crop.width() * SCALE, crop.height() * SCALE, imageops::FilterType::Nearest).save(debug).ok();
+    save_crop(&img, area, debug);
     let read = crate::reader::read_box(&img, area)?;
     let Some(font) = font.filter(|f| !f.is_empty()) else { return Ok(read.map(|n| (n, false))) };
     // Not where the rectangle's edge cuts a glyph beside the number.
@@ -963,6 +968,41 @@ fn finder_glyphs(img: &RgbImage, font: &Font, area: Rect, glyphs: &[Glyph]) -> O
         .into_iter()
         .filter_map(|c| spots.iter().map(|s| at(c, *s).cloned()).collect::<Option<Vec<Glyph>>>())
         .max_by_key(|gs| gs.iter().map(|g| g.ink.iter().filter(|i| **i).count()).sum::<usize>())
+}
+
+/// Whether `frame` is black all over: no game picture (its window is minimized). A few pixels may
+/// be lit: KWin's black frames have one, in the top left corner. Black packs so well that a bigger
+/// file needn't be opened, which keeps this cheap.
+pub fn blank(frame: &Path) -> bool {
+    let (Ok((w, h)), Ok(file)) = (image::image_dimensions(frame), frame.metadata()) else { return false };
+    file.len() <= 4096 + u64::from(w) * u64::from(h) / 64
+        && image::open(frame).is_ok_and(|img| img.to_rgb8().pixels().filter(|p| p.0.iter().any(|&c| c > 12)).nth(8).is_none())
+}
+
+#[cfg(test)]
+mod blank_tests {
+    use image::{Rgb, RgbImage};
+
+    #[test]
+    fn only_a_picture_black_all_over_is_blank() {
+        let file = |name: &str, img: &RgbImage| {
+            let p = std::env::temp_dir().join(format!("ferret-blank-{}-{name}.png", std::process::id()));
+            img.save(&p).unwrap();
+            let blank = super::blank(&p);
+            std::fs::remove_file(p).ok();
+            blank
+        };
+        // As KWin hands it out: black but for the first pixel.
+        let mut img = RgbImage::new(640, 360);
+        img.put_pixel(0, 0, Rgb([177, 52, 64]));
+        assert!(file("black", &img));
+        // A dark game with one small number: a "1".
+        for y in 200..210 {
+            img.put_pixel(300, y, Rgb([90, 90, 90]));
+        }
+        assert!(!file("number", &img));
+        assert!(!super::blank(std::path::Path::new("/nonexistent.png")));
+    }
 }
 
 #[cfg(test)]
