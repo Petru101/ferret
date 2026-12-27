@@ -2159,6 +2159,20 @@ const NOT_GAMES: &[&str] = &[
     "ferret-helper.exe",
 ];
 
+/// A browser, or a program started without a window (`--headless`). A hidden browser for testing
+/// web pages (Playwright's) loads no toolkit and runs from the home folder, so it passed for a
+/// game. By the program's file: Chromium writes its whole command line over its own name.
+fn nothing_to_play(program: &str, cmdline: &str) -> bool {
+    let program = program.trim_end_matches(" (deleted)").to_ascii_lowercase();
+    let name = program.rsplit('/').next().unwrap_or_default();
+    [
+        "chrome", "chromium", "chromium-browser", "chrome-headless-shell", "headless_shell", "msedge", "brave", "firefox", "firefox-bin",
+    ]
+    .contains(&name)
+        || program.contains("/ms-playwright/")
+        || cmdline.split(' ').any(|a| a == "--headless" || a.starts_with("--headless="))
+}
+
 /// Native games outside Steam: a GPU driver is loaded (the program draws with OpenGL or Vulkan;
 /// the plain libGL/libEGL/libvulkan front ends also load in programs that never draw), or one
 /// of the ways games draw without the GPU: SDL (pygame), Java's AWT (Java2D games), or any
@@ -2167,7 +2181,8 @@ const NOT_GAMES: &[&str] = &[
 /// unless a library only games load is there too: Allegro's dialog add-on brings GTK 3 into
 /// every game using it (Darkness Looming).
 fn draws_like_a_game(pid: u32) -> bool {
-    if cmdline(pid).contains(" --type=") {
+    let line = cmdline(pid);
+    if line.contains(" --type=") || nothing_to_play(&os::exe(pid).unwrap_or_default().to_string_lossy(), &line) {
         return false;
     }
     let Ok(regions) = maps(pid) else { return false };
@@ -5349,7 +5364,18 @@ fn exit_untraced() -> ! {
 
 #[cfg(test)]
 mod tests {
-    use super::{dosbox_game, heap_block, parse_pattern, run_game, udk_game, unreal_project, wine_launcher, Kind, Patterns};
+    use super::{dosbox_game, heap_block, nothing_to_play, parse_pattern, run_game, udk_game, unreal_project, wine_launcher, Kind, Patterns};
+
+    #[test]
+    fn browsers_and_windowless_programs_are_not_games() {
+        let chrome = "/home/me/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome";
+        assert!(nothing_to_play(chrome, "chrome --headless --user-data-dir=/tmp/playwright_chromiumdev_profile-x"));
+        assert!(nothing_to_play("/home/me/chrome-linux64/chrome (deleted)", ""));
+        assert!(nothing_to_play("/home/me/.cache/ms-playwright/webkit-2300/minibrowser-wpe/bin/MiniBrowser", ""));
+        assert!(nothing_to_play("/home/me/game/game.x86_64", "./game.x86_64 --headless"));
+        assert!(!nothing_to_play("/home/me/game/game.x86_64", "./game.x86_64 --fullscreen"));
+        assert!(!nothing_to_play("/home/me/chrome/ChromeRacer", "./ChromeRacer --headless-horseman"));
+    }
 
     #[test]
     fn unreal_project_names() {
