@@ -49,6 +49,9 @@ done
 game "earn 3"
 until tail -n +"$((before + 1))" "$out" | grep -q "^found it\|^error\|candidates left"; do sleep 0.3; done
 tail -n +"$((before + 1))" "$out" | tee "$d/out"
+# The one the game changed counts once the number did too.
+grep -q "type the number it shows now" "$d/out" || fail "the new number wasn't asked for"
+"$live" type 1008 | tee "$d/out"
 grep -q "^found it" "$d/out" || fail "gold not found"
 game "show"
 tail -n1 "$d/log" | grep -q "gold=1008 " || fail "the test write on gold wasn't undone (or the 3 earned were lost)"

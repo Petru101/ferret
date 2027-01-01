@@ -166,6 +166,12 @@ pub struct FindView {
     /// A capture waits for the game to be back on screen (its picture was black).
     hidden_wait: Cell<bool>,
     scan_now: Arc<AtomicBool>,
+    /// `Core::drop_save`, and whether a save runs (`make_way`).
+    drop_save: Arc<AtomicBool>,
+    saving: Cell<bool>,
+    /// The typing door's last number ended its search with a find: the next one starts a new
+    /// search, and the list of steps says so.
+    was_found: Cell<bool>,
     again: gtk::Button,
 }
 
@@ -281,7 +287,7 @@ fn ask_drop(worker: &Worker, loc: core::Loc, value: &str, parent: &impl IsA<gtk:
 }
 
 impl FindView {
-    pub fn new(worker: Worker, cancel: Arc<AtomicBool>, scan_now: Arc<AtomicBool>, guide: Rc<Guide>) -> Rc<Self> {
+    pub fn new(worker: Worker, cancel: Arc<AtomicBool>, scan_now: Arc<AtomicBool>, drop_save: Arc<AtomicBool>, guide: Rc<Guide>) -> Rc<Self> {
         let picture = gtk::Picture::builder()
             .content_fit(gtk::ContentFit::ScaleDown)
             .can_shrink(true)
@@ -824,6 +830,9 @@ impl FindView {
             cancel,
             hidden_wait: Cell::new(false),
             scan_now,
+            drop_save,
+            saving: Cell::new(false),
+            was_found: Cell::new(false),
             again,
         });
 
@@ -1018,6 +1027,7 @@ impl FindView {
         self.want_bar.set(false);
         self.pending_kind.set(0);
         self.so_far.set_label("");
+        self.was_found.set(false);
         self.status.set_label(&tr!("Ready."));
         self.status.set_tooltip_text(None);
         self.status_set.set(false);
@@ -1357,6 +1367,7 @@ impl FindView {
             self.set_door(1);
         }
         self.root.set_visible_child_name("pick");
+        self.drop_running_save();
         // An earlier capture still waits for the game to be on screen: this one takes over.
         if self.hidden_wait.get() {
             interrupt(&self.cancel, &self.stop);
@@ -1618,6 +1629,7 @@ impl FindView {
         if self.unconfirmed.borrow().is_some() {
             return;
         }
+        self.drop_running_save();
         self.one_by_one.replace(None);
         self.moving.set(false);
         // Start follows the screen: an older typed number isn't what it shows now.
@@ -1658,7 +1670,8 @@ impl FindView {
             Ok(AutoResult::Found(loc)) => self.found(loc),
             Ok(AutoResult::Unsure(why)) => self.unsure(&why),
             Ok(AutoResult::PutBack(n)) => self.all_put_back(n),
-            Ok(AutoResult::Several(n)) => {
+            // (Check and StartedOver: typed numbers' only.)
+            Ok(AutoResult::Several(n) | AutoResult::Check(n) | AutoResult::StartedOver(_, n, _)) => {
                 let text = self.count_text(n);
                 match n <= 20 {
                     true => {
@@ -1763,6 +1776,8 @@ impl FindView {
     pub fn phase(&self, p: core::Phase) {
         let start_runs = self.typed.is_editable() && self.stop.is_visible() && !self.cancel.load(Ordering::Relaxed);
         match p {
+            // A dropped save's last words, sent before it knew: the card is the new step's now.
+            core::Phase::SaveTurn | core::Phase::SaveSeen(_) if self.saving.get() && self.drop_save.load(Ordering::SeqCst) => {}
             core::Phase::Scanning(n, done) => self.guide.scanning(&n, done),
             core::Phase::Ready(n) if start_runs => {
                 self.last_count.set(Some(n));
@@ -1812,6 +1827,7 @@ impl FindView {
 
     /// A job panicked: whatever was running ends, so the page doesn't wait for it forever.
     pub fn bug(&self, msg: &str) {
+        self.saving.set(false);
         self.typed_searching(false);
         self.auto_done(Err(msg.to_owned()));
         // Not "The search stopped": it may not have been a search (a pick crashed once, and the
@@ -1868,6 +1884,7 @@ impl FindView {
             return;
         };
         interrupt(&self.cancel, &self.stop);
+        self.drop_running_save();
         self.one_by_one.replace(None);
         self.moving.set(false);
         // (The D-Bus `type` action doesn't go through a door.)
@@ -1896,10 +1913,13 @@ impl FindView {
         // What each typed number left, for the typing door.
         let left = match &r {
             Ok(AutoResult::Found(_)) => tr!("found it"),
-            Ok(AutoResult::Several(n)) | Ok(AutoResult::PutBack(n)) => ntr!("{n} place matches", "{n} places match", *n, n = grouped(*n)),
+            Ok(AutoResult::Several(n)) if self.was_found.get() => tr!("new search: {count}", count = places_match(*n)),
+            Ok(AutoResult::Several(n)) | Ok(AutoResult::PutBack(n)) | Ok(AutoResult::Check(n)) => places_match(*n),
+            Ok(AutoResult::StartedOver(_, n, _)) => tr!("nothing found, new search: {count}", count = places_match(*n)),
             Ok(AutoResult::Unsure(_)) => ntr!("{n} place matches", "{n} places match", 1, n = grouped(1)),
             Err(_) => String::new(),
         };
+        self.was_found.set(matches!(r, Ok(AutoResult::Found(_))));
         if !left.is_empty() {
             let typed = self.last_typed.borrow().clone();
             let before = self.so_far.label();
@@ -1933,6 +1953,7 @@ impl FindView {
             }
             return;
         }
+        self.drop_running_save();
         self.result.set_visible(false);
         self.again.set_sensitive(false);
         self.typed_searching(true);
@@ -1971,6 +1992,21 @@ impl FindView {
                 self.all_put_back(n);
                 self.show_again(true);
             }
+            Ok(AutoResult::Check(n)) => {
+                self.count_text(n);
+                self.guide.check_now();
+                self.list_matches(n);
+                self.show_again(true);
+            }
+            Ok(AutoResult::StartedOver(why, n, times)) => {
+                // (Not "3 -> 16,101 places match": a new search's places.)
+                self.last_count.set(None);
+                let text = self.count_text(n);
+                self.guide.started_over(&why, &text, times > 1);
+                self.set_status(&why);
+                self.list_matches(n);
+                self.show_again(true);
+            }
             Ok(AutoResult::Several(n)) => {
                 let text = self.count_text(n);
                 if change {
@@ -1996,6 +2032,7 @@ impl FindView {
         if self.stop.is_visible() || !self.typed.is_editable() {
             return;
         }
+        self.drop_running_save();
         // (The D-Bus `copy` action doesn't go through a door.)
         if self.door.get() != 3 {
             self.set_door(3);
@@ -2211,7 +2248,7 @@ impl FindView {
         self.typed_searching(false);
         self.searching(false);
         let n = match r {
-            Ok(AutoResult::Several(n)) => n,
+            Ok(AutoResult::Several(n) | AutoResult::Check(n) | AutoResult::StartedOver(_, n, _)) => n,
             Ok(AutoResult::Unsure(_)) => 1,
             Ok(_) => return,
             Err(e) => {
@@ -2353,6 +2390,7 @@ impl FindView {
         // A typed number's scan still running stops first (the worker does one thing at a
         // time: Start Over used to wait behind it).
         interrupt(&self.cancel, &self.stop);
+        self.drop_running_save();
         self.one_by_one.replace(None);
         self.moving.set(false);
         self.last_count.set(None);
@@ -2373,6 +2411,7 @@ impl FindView {
         if self.stop.is_visible() {
             return;
         }
+        self.drop_running_save();
         self.worker.run(|core| Event::Undone(core.undo(), false));
     }
 
@@ -2381,6 +2420,7 @@ impl FindView {
         if self.stop.is_visible() {
             return;
         }
+        self.drop_running_save();
         self.worker.run(|core| Event::Undone(core.redo(), true));
     }
 
@@ -2799,13 +2839,16 @@ impl FindView {
             return;
         }
         self.result.set_sensitive(false);
+        self.saving.set(true);
+        self.drop_save.store(false, Ordering::SeqCst);
         let hint = tr!("Ferret is working out how the game gets to it (about 10 seconds). Don't change it in the game yet.");
         self.guide.wait(guide::SAVE, &tr!("Saving {name}", name), &hint);
         // The line at the bottom too: it still showed the step before ("change it once").
         self.set_status(&hint);
         self.worker.run(move |core| {
             let saved = core.save(&name);
-            Event::Saved(saved.map(|confirmed| {
+            let dropped = core.drop_save.swap(false, Ordering::SeqCst);
+            let saved = saved.map(|confirmed| {
                 let msg = if core.java() && !core.java_writable(&name) {
                     tr!("Saved {name} for this run. Java game: Ferret only shows it, and can't find it again after a restart yet.", name)
                 } else if confirmed {
@@ -2813,12 +2856,33 @@ impl FindView {
                 } else {
                     tr!("Saved {name}. If it's wrong after restarting the game, find it again and save it as {name}.", name)
                 };
-                (name, msg)
-            }))
+                (name.clone(), msg)
+            });
+            match dropped {
+                true => Event::SaveDropped(name, saved.ok().map(|(_, msg)| msg)),
+                false => Event::Saved(saved),
+            }
         });
     }
 
+    /// Ends a save that still runs, so that what the player asked for runs next: it may wait for
+    /// the game without a time limit, and the new search waited behind it forever, its card
+    /// saying "don't change the number" while the save waited for just that.
+    fn drop_running_save(&self) {
+        if self.saving.get() {
+            self.drop_save.store(true, Ordering::SeqCst);
+            self.cancel.store(true, Ordering::SeqCst);
+        }
+    }
+
+    /// The save dropped is over (the bar shows what the player went on to).
+    pub fn save_dropped(&self) {
+        self.saving.set(false);
+        self.result.set_sensitive(true);
+    }
+
     pub fn saved(&self, name: &str) {
+        self.saving.set(false);
         self.result.set_sensitive(true);
         self.result.set_visible(false);
         self.name.set_text("");
@@ -2936,6 +3000,7 @@ impl FindView {
     }
 
     pub fn save_failed(&self, e: &str) {
+        self.saving.set(false);
         self.result.set_sensitive(true);
         self.guide.show(Look::Found, guide::SAVE, &tr!("Not saved"), e, None);
         // Picked from several places: the others come back to try (the player's ask, From
@@ -2967,6 +3032,10 @@ impl FindView {
         self.show_list.set_active(true);
         self.list_matches(n);
     }
+}
+
+fn places_match(n: usize) -> String {
+    ntr!("{n} place matches", "{n} places match", n, n = grouped(n))
 }
 
 /// Stops a running Start so that what the player asked for runs next (the worker does one

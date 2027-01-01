@@ -731,6 +731,41 @@ impl Guide {
         );
     }
 
+    /// The game changed one of the places in the in-game check: the player says what the number
+    /// is now, since a place that merely changed may be anything.
+    pub fn check_now(&self) {
+        let title = tr!("What number does the game show now?");
+        self.show(
+            Look::Go,
+            CHECK,
+            &title,
+            &tr!("The game changed one of the places. Type the new number below: Ferret checks that this place changed the same way."),
+            None,
+        );
+        self.tell(
+            &tr!("Got it: one of the places changed"),
+            &tr!("Go back to Ferret and type the number the game shows now."),
+            None,
+            Some(6),
+            true,
+        );
+    }
+
+    /// Nothing followed the number (`why`), so a new search runs from `count` places. `again`:
+    /// not the first time, so it's the player's call whether to go on.
+    pub fn started_over(&self, why: &str, count: &str, again: bool) {
+        let (look, title) = match again {
+            true => (Look::Call, tr!("Ferret probably can't find this number")),
+            false => (Look::Go, tr!("Found nothing: new search")),
+        };
+        let hint = match again {
+            true => tr!("{why} You can go on with the new search ({count}): change the number in the game and type the new one. Or try another number.", why, count),
+            false => tr!("{why} {count}. Change the number in the game, then type the new one.", why, count),
+        };
+        self.show(look, CHANGE, &title, &hint, None);
+        self.tell(&title, why, None, Some(10), true);
+    }
+
     /// How a search or a step of it ended; `away` = the notification's text, when the hint
     /// points at the window ("below").
     pub fn ended(&self, look: Look, step: usize, title: &str, hint: &str, away: &str) {

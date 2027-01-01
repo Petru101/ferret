@@ -820,6 +820,25 @@ fn shows(v: i64, n: &Shown) -> bool {
     (v as f64 - n.value()).abs() <= 1.0 || n.decimals() > 0 && (v - n.scaled()).abs() <= 1
 }
 
+/// Whether a place holding `v` followed the number on screen from `before` to `n`. A change of
+/// one or none is matched exactly (a place one off proves nothing then); after a bigger one the
+/// place may have moved on by one since.
+fn changed_to(before: &Shown, n: &Shown, v: f64) -> bool {
+    if before.value() == n.value() {
+        return false;
+    }
+    let near = |n: f64, before: f64, step: f64| {
+        let off = (v - n).abs();
+        match v.fract() != 0.0 {
+            true => off < step,
+            false if (n - before).abs() >= 2.0 * step => off <= step,
+            false => off == 0.0,
+        }
+    };
+    near(n.value(), before.value(), 0.1f64.powi(n.decimals() as i32))
+        || n.decimals() > 0 && near(n.scaled() as f64, before.scaled() as f64, 1.0)
+}
+
 fn parse_values(lines: &[String]) -> Vec<(Loc, Option<i64>)> {
     parse_exact_values(lines).into_iter().map(|(loc, v)| (loc, v.map(|v| (v + 1e-6).floor() as i64))).collect()
 }
@@ -1518,11 +1537,36 @@ pub enum AutoResult {
     /// energy per second, `stats_energyProductionVal`), copies of a value kept in a form Ferret
     /// can't search for, or a value at its cap (only higher test values are written).
     PutBack(usize),
+    /// The game changed one of these places, but Ferret can't read the number on screen: the
+    /// player types it, and it has to have changed the same way (`Core::followed`).
+    Check(usize),
+    /// Nothing followed the number, so Ferret searched for it anew: what to tell the player
+    /// (`nothing_followed`), the places holding it now, and how many times that happened since
+    /// the last Start Over or find.
+    StartedOver(String, usize, u32),
+}
+
+/// A search step nothing followed, as the player is told. Twice and more: the game likely keeps
+/// the number in another form (a Flash game's points went 5, 10, 15, 20 with nothing following,
+/// and only the log said so).
+fn nothing_followed(from: Option<&Shown>, n: &Shown, times: u32) -> String {
+    match from {
+        Some(from) if times > 1 => tr!(
+            "Again nothing in the game went from {from} to {n}. The game probably doesn't store this number the way it shows it, so Ferret may not be able to find it.",
+            from,
+            n
+        ),
+        Some(from) => tr!("Nothing in the game went from {from} to {n}, so Ferret started a new search for {n}.", from, n),
+        None => tr!("None of the places Ferret followed holds {n}, so it started a new search for {n}.", n),
+    }
 }
 
 /// How `probe` ended.
 pub enum Probed {
     Found(Loc),
+    /// The game changed one of the places (the first here) in the in-game check, and the screen
+    /// couldn't confirm it; each with what it held then, its test value's step included.
+    Moved(Vec<(Loc, f64)>),
     /// Every candidate put its test value back at once.
     PutBack,
     /// Nothing told them apart.
@@ -1749,6 +1793,18 @@ pub struct Core {
     log: Box<dyn FnMut(&str) + Send>,
     /// Set to stop a running `auto`.
     pub cancel: Arc<AtomicBool>,
+    /// Set (with `cancel`) when the player went on to something else while a save ran: the save
+    /// ends without saving. The save waits for the game without a time limit, and the next job
+    /// waits for the save.
+    pub drop_save: Arc<AtomicBool>,
+    /// The number the last search step was for.
+    last_number: Option<Shown>,
+    /// Searches started over because nothing followed the number, since the last Start Over or
+    /// find.
+    lost_times: u32,
+    /// The places of an in-game check the player's next number confirms (`Probed::Moved`), and
+    /// the number before the change.
+    moved: Option<(Vec<(Loc, f64)>, Shown)>,
     /// Set to have a running `auto` narrow down by the number on screen now, even when it
     /// didn't change (places that changed meanwhile are other things).
     pub scan_now: Arc<AtomicBool>,
@@ -1855,6 +1911,10 @@ impl Core {
             searched_decimals: 0,
             log,
             cancel: Arc::new(AtomicBool::new(false)),
+            drop_save: Arc::new(AtomicBool::new(false)),
+            last_number: None,
+            lost_times: 0,
+            moved: None,
             scan_now: Arc::new(AtomicBool::new(false)),
             on_frame: None,
             on_read: None,
@@ -2018,6 +2078,7 @@ impl Core {
         // Set when the old one was found gone (`Helper::gone`).
         self.cancel.store(false, Ordering::Relaxed);
         self.search = None;
+        self.new_search();
         self.bar_last = None;
         self.phase_copy = false;
         let (pid, exe) = self.game.as_ref().map(|g| (g.pid, g.exe.clone()))?;
@@ -2168,6 +2229,7 @@ impl Core {
             java: reply.iter().any(|l| l.starts_with("Java game: ")),
         });
         self.search = None;
+        self.new_search();
         // A bar's copy of memory was the old process's.
         self.bar_last = None;
         self.phase_copy = false;
@@ -2260,6 +2322,16 @@ impl Core {
         saved
     }
 
+    /// Err once the player went on to something else (`drop_save`). Saves by name are quick and
+    /// never dropped.
+    fn still_saving(&mut self, by_name: bool) -> Result<(), String> {
+        if by_name || !self.drop_save.load(Ordering::SeqCst) {
+            return Ok(());
+        }
+        self.say("the save was dropped: the player went on to something else");
+        Err("dropped".into())
+    }
+
     /// `save` of the place `loc`; `by_name`: only by name, else not at all.
     fn save_at(&mut self, name: &str, loc: Loc, decimals: u32, by_name: bool) -> Result<bool, String> {
         // Unreal and Unity games name their objects' classes and fields: a name holds up
@@ -2288,10 +2360,12 @@ impl Core {
             Some((_, _, _, kind)) => Loc { kind: *kind, ..loc },
             _ => loc,
         };
+        self.still_saving(by_name)?;
         let reply = match &named {
             Some((text, _, _, _)) if by_name || !backed_by_code(text) => Vec::new(),
             _ => self.helper.call(&format!("sites {loc}")),
         };
+        self.still_saving(by_name)?;
         for l in reply.iter().filter(|l| !l.starts_with("site ")) {
             self.say(l);
         }
@@ -2316,6 +2390,7 @@ impl Core {
             named = self.named_path(loc, false);
             if named.is_none() && accessed == Some(0) {
                 let (found, key) = self.sites_when_changed(loc);
+                self.still_saving(by_name)?;
                 sites = self.unshared(name, found)?;
                 seen_key = key;
             }
@@ -2341,6 +2416,7 @@ impl Core {
                 candidates = self.pointer_paths(loc).map_err(|e| tr!("Ferret can't find it again by code or by name, and {why}", why = e))?;
             }
         }
+        self.still_saving(by_name)?;
         let how = if let (false, Some((_, places, about, _))) = (sites.is_empty(), &named) {
             format!("by name: {about}, {places} now, and {} code patterns, tried first", sites.len())
         } else if !sites.is_empty() {
@@ -4297,10 +4373,18 @@ impl Core {
         }
         self.shaped = false;
         self.search = None;
+        self.new_search();
         self.bar_last = None;
         self.phase_copy = false;
         self.helper.call("track");
         self.say("search cleared");
+    }
+
+    /// What a finished or cleared search leaves behind for the next one: nothing.
+    fn new_search(&mut self) {
+        self.last_number = None;
+        self.lost_times = 0;
+        self.moved = None;
     }
 
     /// Takes back the last step of the search (a number, ruling a place out, Start Over, a
@@ -5048,6 +5132,7 @@ impl Core {
     /// that only swept past it between reads can be anything (a stand-in's malloc chunk header
     /// went 0 -> 69 -> 117 across 74 and 85; its test value crashed the game).
     pub fn probe(&mut self, n: &Shown) -> Result<Probed, String> {
+        self.moved = None;
         let probed = self.probe_writes(n);
         // Put back unless the helper stopped meanwhile: then a new one does (`revive_helper`).
         if self.helper.exited().is_none() {
@@ -5184,10 +5269,19 @@ impl Core {
             }
             self.tests_out = tests.clone();
             let found = self.probe_in_game(&tests, &kept);
+            // As the game left them, for the number the player types next: the screen may go on
+            // showing a test value's step until the game draws the number again.
+            let held = self.peek_exact(&locs);
             self.undo_probes(&tests);
             self.tell_matches(tests.len());
             match found {
-                Ok(found) => real = found,
+                Ok(Some((k, how, false))) => {
+                    self.say(&format!("0x{:012x} {how}: to be checked against the number on screen (test writes undone)", locs[k].addr));
+                    let mut moved: Vec<(Loc, f64)> = locs.iter().zip(held).filter_map(|(l, v)| Some((*l, v?))).collect();
+                    moved.sort_by_key(|(l, _)| l.addr != locs[k].addr);
+                    return Ok(Probed::Moved(moved));
+                }
+                Ok(found) => real = found.map(|(k, how, _)| (k, how)),
                 Err(why) => {
                     self.say(&format!("no candidate behaved like the real value: {why}"));
                     return Ok(Probed::Unclear);
@@ -5298,7 +5392,11 @@ impl Core {
         if self.on_phase.is_none() {
             return (Vec::new(), None);
         }
-        self.cancel.store(false, Ordering::Relaxed);
+        self.cancel.store(false, Ordering::SeqCst);
+        // Dropped just before the line above took `cancel` back: nobody would end the wait.
+        if self.drop_save.load(Ordering::SeqCst) {
+            return (Vec::new(), None);
+        }
         self.phase(Phase::SaveTurn);
         self.status(&tr!(
             "Now change the number in the game once (use some or pick some up): Ferret watches which of the game's code \
@@ -5322,9 +5420,12 @@ impl Core {
             }
         };
         let reply = self.helper.call_noting(&format!("sites {loc} 1 wait"), &cancel, &mut seen);
-        let cancelled = self.cancel.swap(false, Ordering::Relaxed);
-        self.phase(Phase::Checking(1, 0.0));
-        self.status(&tr!("Saving it. Don't change anything in the game."));
+        let cancelled = self.cancel.swap(false, Ordering::SeqCst);
+        // (Dropped: the window shows the player's new search by now.)
+        if !self.drop_save.load(Ordering::SeqCst) {
+            self.phase(Phase::Checking(1, 0.0));
+            self.status(&tr!("Saving it. Don't change anything in the game."));
+        }
         for l in reply.iter().filter(|l| !l.starts_with("site ")) {
             self.say(l);
         }
@@ -5336,9 +5437,12 @@ impl Core {
 
     /// The player changes the number in the game while every candidate that kept its test
     /// value still holds it: the game's own value carries on from its test value (in memory,
-    /// and on screen once redrawn), copies don't. The index of the real one, and how it showed.
+    /// and on screen once redrawn), copies don't. The index of the real one, how it showed, and
+    /// whether that proves it: a place the game merely changed can be anything (a counter of
+    /// something else went 115 -> 116 while the player's points went from 15 to 20, and was
+    /// taken for them), so without a number read on screen the player types it.
     /// Err: the game changed them all at once, so none can be told apart this way.
-    fn probe_in_game(&mut self, tests: &[Probe], kept: &[bool]) -> Result<Option<(usize, String)>, String> {
+    fn probe_in_game(&mut self, tests: &[Probe], kept: &[bool]) -> Result<Option<(usize, String, bool)>, String> {
         // The player has to go to the game and gather or use some (Astro Colony's copper: 45 s
         // ran out first); Stop gives up sooner.
         const WAIT: Duration = Duration::from_secs(180);
@@ -5411,11 +5515,12 @@ impl Core {
             let v = v.round() as i64;
             // It took another's test value: that one is the source.
             if let Some(&k) = watched.iter().find(|&&k| k != i && tests[k].test == v) {
-                return Ok(Some((k, format!("held {} and 0x{:012x} took it from there", tests[k].test, loc.addr))));
+                return Ok(Some((k, format!("held {} and 0x{:012x} took it from there", tests[k].test, loc.addr), true)));
             }
             // The game's own number shows on screen once it changes it. A place it set to
             // something else (Northgard: an unrelated number went from its test value to 0
             // while the counter showed 142) isn't the value.
+            let mut proven = false;
             if self.area.is_some() {
                 std::thread::sleep(Duration::from_millis(1000));
                 if let Ok(Some(s)) = self.read_stable() {
@@ -5428,9 +5533,10 @@ impl Core {
                         ));
                         return Ok(None);
                     }
+                    proven = true;
                 }
             }
-            return Ok(Some((i, format!("the game changed it first, from {} to {v}", tests[i].test))));
+            return Ok(Some((i, format!("the game changed it first, from {} to {v}", tests[i].test), proven)));
         }
         if reply.iter().any(|l| l == "none") {
             return Ok(None);
@@ -5443,7 +5549,7 @@ impl Core {
             // Memory: the one the game changed, starting from its test value.
             let now = self.peek(&locs);
             if let Some((&k, v)) = watched.iter().zip(&now).find(|(&k, v)| v.is_some_and(|v| v != tests[k].test && (v - tests[k].test).abs() <= PROBE_NEAR)) {
-                return Ok(Some((k, format!("went from {} to {}", tests[k].test, v.unwrap()))));
+                return Ok(Some((k, format!("went from {} to {}", tests[k].test, v.unwrap()), false)));
             }
             // A game may not carry on from the test value (Brotato's health: capped at the most
             // first, 230 -> 18). The real one changes first and copies follow it: one changed
@@ -5458,7 +5564,7 @@ impl Core {
                         true => format!("the game changed it from {} to {v} first", tests[k].test),
                         false => format!("held {} and another place took it", tests[k].test),
                     };
-                    return Ok(Some((k, how)));
+                    return Ok(Some((k, how, k != watched[i])));
                 }
                 if moved.len() == watched.len() {
                     let values: Vec<String> = now.iter().map(|v| v.map_or("?".into(), |v| v.to_string())).collect();
@@ -5481,7 +5587,7 @@ impl Core {
             // Screen: a game that does redraw shows the test value (or what followed it).
             let Ok(Some(s)) = self.read() else { continue };
             if let Some(&k) = watched.iter().find(|&&k| [s.value() as i64, s.scaled()].iter().any(|v| (v - tests[k].test).abs() <= PROBE_NEAR)) {
-                return Ok(Some((k, format!("held {} and the screen showed {s}", tests[k].test))));
+                return Ok(Some((k, format!("held {} and the screen showed {s}", tests[k].test), true)));
             }
             if last.as_ref() != Some(&s) {
                 self.say(&format!("screen shows {s}"));
@@ -5661,6 +5767,7 @@ impl Core {
     pub fn auto(&mut self, limit: Duration) -> Result<AutoResult, String> {
         self.cancel.store(false, Ordering::Relaxed);
         self.scan_now.store(false, Ordering::Relaxed);
+        self.moved = None;
         if self.bar.is_some() {
             return self.auto_bar(limit);
         }
@@ -5745,6 +5852,7 @@ impl Core {
                     unfit = Some(now);
                     continue;
                 }
+                let everywhere = !self.shaped;
                 self.lost_shape();
                 now = self.past_zero(now, start, limit)?;
                 let reply = self.scan(&now);
@@ -5756,6 +5864,12 @@ impl Core {
                 confirm = false;
                 unchanged_rounds = 0;
                 self.ready(count);
+                // (Not when only places shaped like earlier finds were searched until now.)
+                if everywhere {
+                    self.lost_times += 1;
+                    let why = nothing_followed(Some(&last), &now, self.lost_times);
+                    self.status(&why);
+                }
             } else {
                 unchanged_rounds = if new_count == count { unchanged_rounds + 1 } else { 0 };
                 // Every change: the listed values follow the game.
@@ -5775,6 +5889,7 @@ impl Core {
             }
         }
         self.searched_decimals = last.decimals();
+        self.last_number = Some(last.clone());
         if cancelled(&self.cancel) {
             self.say("stopped");
         } else if count > 1 && start.elapsed() >= limit {
@@ -5797,23 +5912,15 @@ impl Core {
                 }
                 return Ok(AutoResult::Unsure(why));
             }
-            self.search = None;
-            self.say(&format!("stored as {}", loc.kind.with_article()));
-            self.learn_from_memory(loc, &last);
-            self.learn_shape(loc);
-            return Ok(AutoResult::Found(loc));
+            return Ok(self.found(loc, &last));
         }
         if (2..=20).contains(&count) && !cancelled(&self.cancel) {
             self.say("checking which one is the real value:");
             match self.probe(&last)? {
-                Probed::Found(loc) => {
-                    self.search = None;
-                    self.say(&format!("stored as {}", loc.kind.with_article()));
-                    self.learn_from_memory(loc, &last);
-                    self.learn_shape(loc);
-                    return Ok(AutoResult::Found(loc));
-                }
+                Probed::Found(loc) => return Ok(self.found(loc, &last)),
                 Probed::PutBack => return Ok(AutoResult::PutBack(count)),
+                // The next number read or typed can still confirm it.
+                Probed::Moved(places) => self.moved = Some((places, last)),
                 Probed::Unclear => {}
             }
         }
@@ -6302,6 +6409,10 @@ impl Core {
 
     fn typed_search(&mut self, n: Shown) -> Result<AutoResult, String> {
         self.searched_decimals = n.decimals();
+        if let Some(loc) = self.followed(&n) {
+            return Ok(self.found(loc, &n));
+        }
+        let from = self.last_number.replace(n.clone());
         let fresh = self.search.is_none();
         let (count, unchanged) = match self.search {
             Some((before, unchanged)) => {
@@ -6336,9 +6447,23 @@ impl Core {
                 }
                 if count == 0 {
                     self.say("nothing went from the last number to this one, starting over");
+                    let everywhere = !self.shaped;
                     self.lost_shape();
                     self.search = None;
-                    return self.typed_search(n);
+                    // Only places shaped like earlier finds were searched until now: the number
+                    // may well be elsewhere, so that doesn't count as losing it.
+                    let why = match everywhere {
+                        true => {
+                            self.lost_times += 1;
+                            nothing_followed(from.as_ref(), &n, self.lost_times)
+                        }
+                        false => tr!("{n} isn't in the places Ferret looks in first, so it started a new search everywhere.", n),
+                    };
+                    let times = self.lost_times;
+                    return Ok(match self.typed_search(n)? {
+                        AutoResult::Several(count) => AutoResult::StartedOver(why, count, times),
+                        other => other,
+                    });
                 }
                 (count, if count == before { unchanged + 1 } else { 0 })
             }
@@ -6358,7 +6483,13 @@ impl Core {
         let found = match count {
             0 => {
                 self.search = None;
-                return Err(tr!("{n} is nowhere in the game's memory", n));
+                return Err(match self.lost_times > 1 {
+                    true => tr!(
+                        "{n} is nowhere in the game's memory. The game probably doesn't store this number the way it shows it, so Ferret may not be able to find it.",
+                        n
+                    ),
+                    false => tr!("{n} is nowhere in the game's memory", n),
+                });
             }
             // It may be another item holding the same number: it has to follow the next one.
             1 if fresh && self.shaped => {
@@ -6384,26 +6515,82 @@ impl Core {
                 match self.probe(&n)? {
                     Probed::Found(loc) => Some(loc),
                     Probed::PutBack => return Ok(AutoResult::PutBack(count)),
+                    Probed::Moved(places) => {
+                        self.moved = Some((places, n));
+                        // (With a box picked, the next number is read there or typed.)
+                        return Ok(if self.area.is_none() { AutoResult::Check(count) } else { AutoResult::Several(count) });
+                    }
                     Probed::Unclear => None,
                 }
             }
             _ => None,
         };
         match found {
-            Some(loc) => {
-                self.search = None;
-                self.say(&format!("stored as {}", loc.kind.with_article()));
-                self.learn_from_memory(loc, &n);
-                self.learn_shape(loc);
-                Ok(AutoResult::Found(loc))
-            }
+            Some(loc) => Ok(self.found(loc, &n)),
             None => Ok(AutoResult::Several(count)),
         }
+    }
+
+    /// The end of a search: the value is at `loc`, and the screen shows `n`.
+    fn found(&mut self, loc: Loc, n: &Shown) -> AutoResult {
+        self.search = None;
+        self.new_search();
+        self.say(&format!("stored as {}", loc.kind.with_article()));
+        self.learn_from_memory(loc, n);
+        self.learn_shape(loc);
+        AutoResult::Found(loc)
+    }
+
+    /// The place of the last in-game check that changed the same way as the number on screen
+    /// (`n` now): the one the game changed, when it holds `n` or held it with its test value's
+    /// step (the screen shows that until the game draws the number again); else another one,
+    /// alone in having held it with its step. None when neither: the search goes on as usual.
+    fn followed(&mut self, n: &Shown) -> Option<Loc> {
+        let (places, before) = self.moved.take()?;
+        let matches: Vec<Loc> = self.candidates().into_iter().map(|(l, _)| l).collect();
+        let (first, held) = *places.first().filter(|(l, _)| matches.contains(l))?;
+        let now = self.peek_exact(&[first])[0];
+        let real = if changed_to(&before, n, held) || now.is_some_and(|v| changed_to(&before, n, v)) {
+            Some(first)
+        } else {
+            let mut others = places[1..].iter().filter(|(l, v)| matches.contains(l) && changed_to(&before, n, *v));
+            others.next().filter(|_| others.next().is_none()).map(|(l, _)| *l)
+        };
+        let Some(loc) = real else {
+            let now = now.map_or("nothing readable".into(), |v| v.to_string());
+            self.say(&format!("0x{:012x}: the game changed it, but it holds {now} while the number went from {before} to {n}: not the value", first.addr));
+            return None;
+        };
+        self.helper.call(&format!("keep {:x}", loc.addr));
+        self.say(&format!("0x{:012x} changed with the number, from {before} to {n}: the real value", loc.addr));
+        Some(loc)
     }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn places_change_with_the_number() {
+        let n = |t: &str| Shown::parse(t).unwrap();
+        // The player's Flash game: a counter of something else went up by one.
+        assert!(!changed_to(&n("15"), &n("20"), 16.0));
+        assert!(!changed_to(&n("15"), &n("20"), 116.0));
+        assert!(changed_to(&n("15"), &n("20"), 20.0));
+        // The screen still shows the test value's step.
+        assert!(changed_to(&n("15"), &n("120"), 120.0));
+        // It moved on by one since; after a change of one that proves nothing.
+        assert!(changed_to(&n("15"), &n("20"), 21.0));
+        assert!(!changed_to(&n("15"), &n("16"), 15.0));
+        assert!(!changed_to(&n("15"), &n("16"), 17.0));
+        // The number didn't change.
+        assert!(!changed_to(&n("15"), &n("15"), 15.0));
+        // Fractions behind a whole number, tenths, and tenths kept as a whole number.
+        assert!(changed_to(&n("15"), &n("16"), 16.4));
+        assert!(!changed_to(&n("1.5"), &n("1.7"), 1.55));
+        assert!(changed_to(&n("1.5"), &n("1.7"), 1.7f32 as f64));
+        assert!(changed_to(&n("1.5"), &n("1.7"), 17.0));
+    }
 
     #[test]
     fn profiles_stay_in_their_folder() {

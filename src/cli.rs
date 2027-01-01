@@ -111,12 +111,16 @@ fn run_command(core: &mut Core, line: &str) -> Result<(), String> {
             AutoResult::Several(n) => println!("{n} candidates left"),
             AutoResult::PutBack(n) => println!("{n} candidates left; the game put every test value back"),
             AutoResult::Unsure(why) => println!("{why} Kept: 1 candidate left"),
+            AutoResult::Check(n) => println!("{n} candidates left; the game changed one of them: type the number it shows now"),
+            AutoResult::StartedOver(why, n, _) => println!("{why} {n} candidates left"),
         },
         "type" => match core.typed(crate::ocr::Shown::parse(arg).ok_or("usage: type <n> (1250, 1.5, 3:17)")?)? {
             AutoResult::Found(loc) => println!("found it at 0x{:x} ({})", loc.addr, loc.kind.describe()),
             AutoResult::Several(n) => println!("{n} candidates left"),
             AutoResult::PutBack(n) => println!("{n} candidates left; the game put every test value back"),
             AutoResult::Unsure(why) => println!("{why} Kept: 1 candidate left"),
+            AutoResult::Check(n) => println!("{n} candidates left; the game changed one of them: type the number it shows now"),
+            AutoResult::StartedOver(why, n, _) => println!("{why} {n} candidates left"),
         },
         "copy" => {
             core.copy_memory()?;
@@ -172,7 +176,11 @@ fn run_command(core: &mut Core, line: &str) -> Result<(), String> {
         }
         "learn-shape" => core.learn_shape(core::parse_loc(arg).ok_or("usage: learn-shape <hex addr[:type]>")?),
         "probe" => {
-            core.probe(&Shown::parse(arg).ok_or("usage: probe <the number the game shows now>")?)?;
+            let n = Shown::parse(arg).ok_or("usage: probe <the number the game shows now>")?;
+            // No number to check it against here: the one the game changed is taken.
+            if let core::Probed::Moved(places) = core.probe(&n)? {
+                core.choose(places[0].0)?;
+            }
         }
         "save" => {
             core.save(arg)?;

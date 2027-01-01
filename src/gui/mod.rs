@@ -71,6 +71,9 @@ pub enum Event {
     /// The name, and whether Ferret is sure to find it again after a restart.
     /// The name and what to tell the player.
     Saved(Result<(String, String), String>),
+    /// The player went on to something else while a save ran: its name, and what to tell them
+    /// when it was saved all the same.
+    SaveDropped(String, Option<String>),
     /// "More Like This" ended: what it found and saved.
     Others(Result<String, String>),
     /// The search was cleared (the Find tab already shows it).
@@ -176,7 +179,7 @@ impl Worker {
     }
 }
 
-fn start_worker(cancel: Arc<AtomicBool>, scan_now: Arc<AtomicBool>) -> (Worker, async_channel::Receiver<Event>) {
+fn start_worker(cancel: Arc<AtomicBool>, scan_now: Arc<AtomicBool>, drop_save: Arc<AtomicBool>) -> (Worker, async_channel::Receiver<Event>) {
     let (jobs_tx, jobs_rx) = mpsc::channel::<Job>();
     let (side_tx, side_rx) = mpsc::channel::<crate::core::SideJob>();
     let (events_tx, events_rx) = async_channel::unbounded();
@@ -195,6 +198,7 @@ fn start_worker(cancel: Arc<AtomicBool>, scan_now: Arc<AtomicBool>) -> (Worker, 
         };
         core.cancel = cancel;
         core.scan_now = scan_now;
+        core.drop_save = drop_save;
         core.side_jobs = Some(side_rx);
         let status = events_tx.clone();
         core.on_status = Some(Box::new(move |msg: &str| {
@@ -980,6 +984,11 @@ impl Ui {
                 self.stack.set_visible_child_name("values");
                 self.worker.run(|core| Event::Values(core.values()));
             }
+            Event::SaveDropped(name, saved) => {
+                self.find.save_dropped();
+                self.toast(&saved.unwrap_or_else(|| tr!("{name} wasn't saved: you went on before Ferret was done.", name)));
+                self.worker.run(|core| Event::Values(core.values()));
+            }
             Event::Others(r) => {
                 let (title, text) = match &r {
                     Ok(msg) => (tr!("More like this"), msg.clone()),
@@ -1355,7 +1364,8 @@ fn build(app: &adw::Application) {
     style::apply_saved();
     let cancel = Arc::new(AtomicBool::new(false));
     let scan_now = Arc::new(AtomicBool::new(false));
-    let (worker, events) = start_worker(cancel.clone(), scan_now.clone());
+    let drop_save = Arc::new(AtomicBool::new(false));
+    let (worker, events) = start_worker(cancel.clone(), scan_now.clone(), drop_save.clone());
 
     let stack = adw::ViewStack::new();
     let values = {
@@ -1365,7 +1375,7 @@ fn build(app: &adw::Application) {
     let notify = notify::Notifier::new();
     let phase = Rc::new(phase::PhaseCard::new());
     let guide = guide::Guide::new(notify.clone());
-    let find = find::FindView::new(worker.clone(), cancel, scan_now, guide.clone());
+    let find = find::FindView::new(worker.clone(), cancel, scan_now, drop_save, guide.clone());
     {
         let stack = stack.clone();
         find.on_browse(move || stack.set_visible_child_name("browse"));

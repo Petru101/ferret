@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:08+0000\n"
+"POT-Creation-Date: 2027-01-01 08:51+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -104,22 +104,22 @@ msgstr "Таймер"
 msgid "Frames left"
 msgstr "Осталось кадров"
 
-#: src/core.rs:857
+#: src/core.rs:876
 msgid "To allow it until the next restart, run this in a terminal:"
 msgstr "Чтобы разрешить это до следующей перезагрузки, выполните в терминале:"
 
-#: src/core.rs:859
+#: src/core.rs:878
 msgid ""
 "This lets any program you run read and change your other programs' memory."
 msgstr ""
 "Это позволяет любой запущенной вами программе читать и менять память других "
 "ваших программ."
 
-#: src/core.rs:860
+#: src/core.rs:879
 msgid "To keep it that way:"
 msgstr "Чтобы так было всегда:"
 
-#: src/core.rs:861
+#: src/core.rs:880
 msgid ""
 "With your password, Ferret allows it for itself until you close it. The rest "
 "of your system stays as it is."
@@ -127,7 +127,7 @@ msgstr ""
 "С вашим паролем Ferret разрешит это только себе, пока вы его не закроете. "
 "Остальная система останется как есть."
 
-#: src/core.rs:866
+#: src/core.rs:885
 msgid ""
 "Your system only lets programs change the memory of programs they started "
 "themselves (kernel.yama.ptrace_scope is 1). Windows games running through "
@@ -137,7 +137,7 @@ msgstr ""
 "они сами запустили (kernel.yama.ptrace_scope равно 1). Игры для Windows "
 "через Proton или Wine всё равно работают."
 
-#: src/core.rs:872
+#: src/core.rs:891
 msgid ""
 "Your system only lets administrators change other programs' memory "
 "(kernel.yama.ptrace_scope is 2)."
@@ -145,7 +145,7 @@ msgstr ""
 "Ваша система позволяет менять память других программ только администраторам "
 "(kernel.yama.ptrace_scope равно 2)."
 
-#: src/core.rs:877
+#: src/core.rs:896
 #, rust-format
 msgid ""
 "Your system has turned off changing other programs' memory until it restarts "
@@ -154,11 +154,11 @@ msgstr ""
 "Ваша система отключила изменение памяти других программ до перезагрузки "
 "(kernel.yama.ptrace_scope равно {scope})."
 
-#: src/core.rs:880
+#: src/core.rs:899
 msgid "To allow it, run this in a terminal and restart:"
 msgstr "Чтобы разрешить это, выполните в терминале и перезагрузитесь:"
 
-#: src/core.rs:1453
+#: src/core.rs:1472
 msgid ""
 "Java game: Ferret only shows this value. Java moves its objects around, so a "
 "later write could land in another object and crash the game. Save it from "
@@ -170,7 +170,28 @@ msgstr ""
 "к сбою игры. Сохраните его на вкладке «Обзор» или найдите снова и сохраните: "
 "значения, которым игра даёт имена, меняются безопасно."
 
-#: src/core.rs:1626
+#: src/core.rs:1555
+#, rust-format
+msgid ""
+"Again nothing in the game went from {from} to {n}. The game probably doesn't "
+"store this number the way it shows it, so Ferret may not be able to find it."
+msgstr "Снова ничего в игре не изменилось с {from} на {n}. Скорее всего, игра хранит это число не в том виде, в каком показывает, поэтому Ferret может его не найти."
+
+#: src/core.rs:1559
+#, rust-format
+msgid ""
+"Nothing in the game went from {from} to {n}, so Ferret started a new search "
+"for {n}."
+msgstr "Ничего в игре не изменилось с {from} на {n}, поэтому Ferret начал новый поиск числа {n}."
+
+#: src/core.rs:1560
+#, rust-format
+msgid ""
+"None of the places Ferret followed holds {n}, so it started a new search for "
+"{n}."
+msgstr "Ни одно из мест, за которыми следил Ferret, не содержит {n}, поэтому он начал новый поиск числа {n}."
+
+#: src/core.rs:1670
 #, rust-format
 msgid ""
 "its pointer paths disagree ({agree} of {total} lead to one place, "
@@ -179,7 +200,7 @@ msgstr ""
 "его пути указателей расходятся ({agree} из {total} ведут в одно место, "
 "{elsewhere} — в другое)"
 
-#: src/core.rs:1633
+#: src/core.rs:1677
 #, rust-format
 msgid "only {agree} of its {n} pointer path leads anywhere"
 msgid_plural "only {agree} of its {n} pointer paths leads anywhere"
@@ -187,7 +208,7 @@ msgstr[0] "только {agree} из его {n} пути указателей к
 msgstr[1] "только {agree} из его {n} путей указателей куда-то ведут"
 msgstr[2] "только {agree} из его {n} путей указателей куда-то ведут"
 
-#: src/core.rs:1670
+#: src/core.rs:1714
 msgid ""
 "The one place left put a test value back at once, like a copy the game "
 "redraws its display from; the game may keep the value in a form Ferret can't "
@@ -197,24 +218,24 @@ msgstr ""
 "рисует свой экран; возможно, игра хранит значение в виде, который Ferret "
 "пока не умеет искать (2-байтовое или закодированное число)."
 
-#: src/core.rs:1911
+#: src/core.rs:1971
 msgid "attach to a game first"
 msgstr "сначала подключитесь к игре"
 
-#: src/core.rs:2080 src/core.rs:2093
+#: src/core.rs:2141 src/core.rs:2154
 #, rust-format
 msgid "Ferret couldn't get permission: {why}"
 msgstr "Ferret не получил разрешения: {why}"
 
-#: src/core.rs:2087
+#: src/core.rs:2148
 msgid "The password dialog was closed before Ferret got permission."
 msgstr "Окно пароля закрыли до того, как Ferret получил разрешение."
 
-#: src/core.rs:2090
+#: src/core.rs:2151
 msgid "Ferret didn't get permission."
 msgstr "Ferret не получил разрешения."
 
-#: src/core.rs:2091
+#: src/core.rs:2152
 msgid ""
 "On a Steam Deck, set a password first: open Konsole in desktop mode and run "
 "this, then try again."
@@ -222,15 +243,15 @@ msgstr ""
 "На Steam Deck сначала задайте пароль: откройте Konsole в режиме рабочего "
 "стола, выполните это и попробуйте снова."
 
-#: src/core.rs:2231 src/core.rs:2254 src/core.rs:3085
+#: src/core.rs:2293 src/core.rs:2316 src/core.rs:3161
 msgid "the value needs a name"
 msgstr "значению нужно имя"
 
-#: src/core.rs:2235
+#: src/core.rs:2297
 msgid "narrow down to exactly one address first"
 msgstr "сначала сузьте до одного адреса"
 
-#: src/core.rs:2274
+#: src/core.rs:2346
 msgid ""
 "Ferret can't find this number again by its name, so it isn't saved. Find it "
 "with a search instead."
@@ -238,35 +259,35 @@ msgstr ""
 "Ferret не может снова найти это число по имени, поэтому оно не сохранено. "
 "Найдите его поиском."
 
-#: src/core.rs:2341
+#: src/core.rs:2416
 #, rust-format
 msgid "Ferret can't find it again by code or by name, and {why}"
 msgstr "Ferret не может найти его снова ни по коду, ни по имени, а {why}"
 
-#: src/core.rs:2506
+#: src/core.rs:2582
 msgid "no pointer from the game's own memory leads to it"
 msgstr "ни один указатель из собственной памяти игры не ведёт к нему"
 
-#: src/core.rs:2515
+#: src/core.rs:2591
 msgid "every pointer path to it changed within seconds"
 msgstr "все пути указателей к нему изменились за несколько секунд"
 
-#: src/core.rs:2526
+#: src/core.rs:2602
 #, rust-format
 msgid "the pointer scan failed: {e}"
 msgstr "поиск указателей не удался: {e}"
 
-#: src/core.rs:2631 src/core.rs:2695
+#: src/core.rs:2707 src/core.rs:2771
 #, rust-format
 msgid "{name} isn't saved"
 msgstr "{name} не сохранено"
 
-#: src/core.rs:2636
+#: src/core.rs:2712
 #, rust-format
 msgid "{name} is confirmed already"
 msgstr "{name} уже подтверждено"
 
-#: src/core.rs:2640
+#: src/core.rs:2716
 #, rust-format
 msgid ""
 "{name} was saved in this run of the game, where all its pointer paths lead "
@@ -275,32 +296,32 @@ msgstr ""
 "{name} сохранено в этом запуске игры, где все его пути указателей ведут к "
 "нему: это пока ничего не доказывает. Подтвердите его после перезапуска игры"
 
-#: src/core.rs:2655
+#: src/core.rs:2731
 #, rust-format
 msgid "none of {name}'s pointer paths lead anywhere now"
 msgstr "ни один из путей указателей {name} сейчас никуда не ведёт"
 
-#: src/core.rs:2658 src/core.rs:2693
+#: src/core.rs:2734 src/core.rs:2769
 #, rust-format
 msgid "{name} can't be confirmed: {why}"
 msgstr "{name} нельзя подтвердить: {why}"
 
-#: src/core.rs:2678
+#: src/core.rs:2754
 #, rust-format
 msgid "{name} confirmed: Ferret finds it this way from now on"
 msgstr "{name} подтверждено: теперь Ferret находит его так"
 
-#: src/core.rs:2687
+#: src/core.rs:2763
 #, rust-format
 msgid "{name} isn't in the game right now: load a save, then check it again"
 msgstr "{name} сейчас нет в игре: загрузите сохранение, затем проверьте снова"
 
-#: src/core.rs:2690
+#: src/core.rs:2766
 #, rust-format
 msgid "{name} can't be confirmed: its name doesn't lead to one value ({why})"
 msgstr "{name} нельзя подтвердить: его имя не ведёт к одному значению ({why})"
 
-#: src/core.rs:2777
+#: src/core.rs:2853
 msgid ""
 "it was imported and isn't checked yet. If the game shows the number Ferret "
 "reads, say so in the Values tab"
@@ -308,18 +329,18 @@ msgstr ""
 "оно импортировано и ещё не проверено. Если игра показывает число, которое "
 "читает Ferret, скажите об этом во вкладке «Значения»"
 
-#: src/core.rs:2780
+#: src/core.rs:2856
 #, rust-format
 msgid "its name doesn't lead to one value ({why})"
 msgstr "его имя не ведёт к одному значению ({why})"
 
-#: src/core.rs:2784
+#: src/core.rs:2860
 msgid ""
 "its pointer paths are guesses until a later run of the game confirms them"
 msgstr ""
 "его пути указателей — догадки, пока следующий запуск игры их не подтвердит"
 
-#: src/core.rs:2901
+#: src/core.rs:2977
 #, rust-format
 msgid ""
 "{name}: it was imported and isn't checked yet. If the game shows the number "
@@ -328,7 +349,7 @@ msgstr ""
 "{name}: оно импортировано и ещё не проверено. Если игра показывает число, "
 "которое читает Ferret, скажите об этом во вкладке «Значения»"
 
-#: src/core.rs:2907
+#: src/core.rs:2983
 #, rust-format
 msgid ""
 "its pointer paths aren't confirmed yet: confirm it in the Values tab if the "
@@ -338,22 +359,22 @@ msgstr ""
 "«Значения», если игра показывает его число, или найдите его снова и "
 "сохраните как {name}"
 
-#: src/core.rs:2954
+#: src/core.rs:3030
 msgid "Nothing is kept in range in this game"
 msgstr "В этой игре ничего не удерживается в диапазоне"
 
-#: src/core.rs:3037 src/core.rs:3065 src/core.rs:3067 src/core.rs:3090
-#: src/core.rs:3148 src/core.rs:3451 src/core.rs:4108
+#: src/core.rs:3113 src/core.rs:3141 src/core.rs:3143 src/core.rs:3166
+#: src/core.rs:3224 src/core.rs:3527 src/core.rs:4184
 #, rust-format
 msgid "no saved value called {name}"
 msgstr "нет сохранённого значения с именем {name}"
 
-#: src/core.rs:3096
+#: src/core.rs:3172
 #, rust-format
 msgid "{name} is the name of another saved value already"
 msgstr "{name} — уже имя другого сохранённого значения"
 
-#: src/core.rs:3152
+#: src/core.rs:3228
 #, rust-format
 msgid ""
 "Ferret finds others like {name} through the game's code that changes it, and "
@@ -364,7 +385,7 @@ msgstr ""
 "меняет, а этот код ему неизвестен: найдите {name} заново и сохраните, пока "
 "оно меняется в игре"
 
-#: src/core.rs:3157
+#: src/core.rs:3233
 #, rust-format
 msgid ""
 "{name} isn't found in this run yet: let it change in the game once, then try "
@@ -373,7 +394,7 @@ msgstr ""
 "{name} ещё не найдено в этом запуске: дайте значению измениться в игре один "
 "раз, затем попробуйте снова"
 
-#: src/core.rs:3190
+#: src/core.rs:3266
 #, rust-format
 msgid ""
 "Nothing else ran the code that changes {name} while Ferret watched. Use the "
@@ -384,7 +405,7 @@ msgstr ""
 "выполнялся. Используйте остальные в игре, пока он наблюдает (другие силы, "
 "другие отряды), затем нажмите «Готово»."
 
-#: src/core.rs:3197
+#: src/core.rs:3273
 #, rust-format
 msgid ""
 "Ferret found {n} more like {name}, but nothing next to the two tells them "
@@ -402,12 +423,12 @@ msgstr[2] ""
 "Ferret нашёл ещё {n} значений вроде {name}, но рядом нет ничего, что "
 "различало бы их, поэтому найти каждое снова не выйдет: не сохранено"
 
-#: src/core.rs:3257
+#: src/core.rs:3333
 #, rust-format
 msgid "The others like {name} are saved already"
 msgstr "Остальные значения вроде {name} уже сохранены"
 
-#: src/core.rs:3259
+#: src/core.rs:3335
 #, rust-format
 msgid "Found {n} more like {name}: {names}. It's kept in range like {name}."
 msgid_plural ""
@@ -422,7 +443,7 @@ msgstr[2] ""
 "Найдено ещё {n} значений вроде {name}: {names}. Каждое удерживается в "
 "диапазоне, как {name}."
 
-#: src/core.rs:3266
+#: src/core.rs:3342
 #, rust-format
 msgid "Found {n} more like {name}: {names}. It's in the Values tab."
 msgid_plural "Found {n} more like {name}: {names}. They're in the Values tab."
@@ -433,7 +454,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Найдено ещё {n} значений вроде {name}: {names}. Они во вкладке «Значения»."
 
-#: src/core.rs:3290
+#: src/core.rs:3366
 #, rust-format
 msgid ""
 "{name}: imported and not checked yet. On its card in the Values tab, click "
@@ -442,14 +463,14 @@ msgstr ""
 "{name}: импортировано и ещё не проверено. На его карточке во вкладке "
 "«Значения» нажмите «Да, показывает…», если игра показывает это число"
 
-#: src/core.rs:3297
+#: src/core.rs:3373
 #, rust-format
 msgid ""
 "{name}: its name is longer than 32 letters (save it again with a shorter one)"
 msgstr ""
 "{name}: имя длиннее 32 символов (сохраните его снова с более коротким именем)"
 
-#: src/core.rs:3304
+#: src/core.rs:3380
 #, rust-format
 msgid ""
 "{name}: its pointer paths start in files that differ between computers "
@@ -458,7 +479,7 @@ msgstr ""
 "{name}: его пути указателей начинаются в файлах, которые отличаются на "
 "разных компьютерах (графический драйвер, Wine, Steam)"
 
-#: src/core.rs:3308
+#: src/core.rs:3384
 #, rust-format
 msgid ""
 "{name}: its pointer paths aren't confirmed yet (restart the game and check "
@@ -467,27 +488,27 @@ msgstr ""
 "{name}: его пути указателей ещё не подтверждены (перезапустите игру и "
 "проверьте его)"
 
-#: src/core.rs:3310
+#: src/core.rs:3386
 #, rust-format
 msgid "{name}: Ferret has no way to find it that works on other computers"
 msgstr ""
 "{name}: у Ferret нет способа найти его, который работает на других "
 "компьютерах"
 
-#: src/core.rs:3328
+#: src/core.rs:3404
 msgid "Nothing is saved for this game yet"
 msgstr "Для этой игры пока ничего не сохранено"
 
-#: src/core.rs:3329
+#: src/core.rs:3405
 msgid "Nothing to export."
 msgstr "Нечего экспортировать."
 
-#: src/core.rs:3358
+#: src/core.rs:3434
 #, rust-format
 msgid "These values are for {theirs}, not {exe}"
 msgstr "Эти значения для {theirs}, а не для {exe}"
 
-#: src/core.rs:3363
+#: src/core.rs:3439
 #, rust-format
 msgid ""
 "These values are for another game with a program called {exe} (Steam app "
@@ -496,22 +517,22 @@ msgstr ""
 "Эти значения для другой игры с программой {exe} (приложение Steam {theirs}, "
 "а у этой {ours})"
 
-#: src/core.rs:3378
+#: src/core.rs:3454
 #, rust-format
 msgid "{name}: you have it already, as {mine}"
 msgstr "{name}: уже есть, как {mine}"
 
-#: src/core.rs:3420
+#: src/core.rs:3496
 msgid "Nothing imported."
 msgstr "Ничего не импортировано."
 
-#: src/core.rs:3443
+#: src/core.rs:3519
 #, rust-format
 msgid "At most ({max}) is lower than at least ({min}): nothing changed"
 msgstr ""
 "«Не больше» ({max}) меньше, чем «не меньше» ({min}): ничего не изменено"
 
-#: src/core.rs:4060
+#: src/core.rs:4136
 #, rust-format
 msgid ""
 "{name} not written: a tweak in the Browse tab keeps this place while it's "
@@ -520,7 +541,7 @@ msgstr ""
 "{name} не записано: настройка на вкладке «Обзор» удерживает это место, пока "
 "она включена. Сначала выключите её там."
 
-#: src/core.rs:4066
+#: src/core.rs:4142
 #, rust-format
 msgid ""
 "{name} not written: it was imported and isn't checked yet. If the game shows "
@@ -530,12 +551,12 @@ msgstr ""
 "показывает число, которое читает Ferret, скажите об этом во вкладке "
 "«Значения»"
 
-#: src/core.rs:4089
+#: src/core.rs:4165
 #, rust-format
 msgid "{name} isn't in the game right now (is a save loaded?)"
 msgstr "{name} сейчас нет в игре (сохранение загружено?)"
 
-#: src/core.rs:4092
+#: src/core.rs:4168
 #, rust-format
 msgid ""
 "{name} not written: its name doesn't lead to one value ({why}). Find it "
@@ -544,12 +565,12 @@ msgstr ""
 "{name} не записано: его имя не ведёт к одному значению ({why}). Найдите его "
 "снова и сохраните как {name}."
 
-#: src/core.rs:4110
+#: src/core.rs:4186
 #, rust-format
 msgid "{name} can't be found right now (is a save loaded?)"
 msgstr "{name} сейчас не найти (сохранение загружено?)"
 
-#: src/core.rs:4114
+#: src/core.rs:4190
 #, rust-format
 msgid ""
 "not written: {why}, so it could land in the wrong place. Find it again and "
@@ -558,7 +579,7 @@ msgstr ""
 "не записано: {why}, поэтому запись может попасть не туда. Найдите его снова "
 "и сохраните как {name}: это подтвердит правильный путь"
 
-#: src/core.rs:4186
+#: src/core.rs:4262
 msgid ""
 "The game's picture was black. Capture again, then go back to the game for a "
 "moment."
@@ -566,46 +587,46 @@ msgstr ""
 "Картинка игры была чёрной. Сделайте снимок ещё раз, а затем ненадолго "
 "вернитесь в игру."
 
-#: src/core.rs:4325
+#: src/core.rs:4409
 msgid "a move of the bar"
 msgstr "движение полосы"
 
-#: src/core.rs:4326
+#: src/core.rs:4410
 msgid "a reading while it moved"
 msgstr "замер, пока оно менялось"
 
-#: src/core.rs:4327
+#: src/core.rs:4411
 msgid "a reading while it stayed still"
 msgstr "замер, пока оно стояло на месте"
 
-#: src/core.rs:4328
+#: src/core.rs:4412
 msgid "copying the game's memory"
 msgstr "копирование памяти игры"
 
-#: src/core.rs:4329
+#: src/core.rs:4413
 #, rust-format
 msgid "the search for {n}"
 msgstr "поиск {n}"
 
-#: src/core.rs:4330
+#: src/core.rs:4414
 #, rust-format
 msgid "ruling out {place}"
 msgstr "исключение {place}"
 
-#: src/core.rs:4331
+#: src/core.rs:4415
 #, rust-format
 msgid "picking {place}"
 msgstr "выбор {place}"
 
-#: src/core.rs:4332
+#: src/core.rs:4416
 msgid "starting over"
 msgstr "начало заново"
 
-#: src/core.rs:4396
+#: src/core.rs:4480
 msgid "The number is back in the box."
 msgstr "Число снова в рамке."
 
-#: src/core.rs:4398
+#: src/core.rs:4482
 msgid ""
 "The game's picture is black while it's minimized. Go back to the game: "
 "Ferret goes on by itself."
@@ -613,7 +634,7 @@ msgstr ""
 "Пока игра свёрнута, её картинка чёрная. Вернитесь в игру: Ferret продолжит "
 "сам."
 
-#: src/core.rs:4401
+#: src/core.rs:4485
 msgid ""
 "The box keeps changing: it may take in something that moves or blinks around "
 "the number. Pick the number again with a box around its digits only."
@@ -621,7 +642,7 @@ msgstr ""
 "Рамка постоянно меняется: возможно, в неё попадает что-то, что движется или "
 "мигает рядом с числом. Выберите число заново, обведя только его цифры."
 
-#: src/core.rs:4406
+#: src/core.rs:4490
 msgid ""
 "The box doesn't show the number now (it looks different from when you picked "
 "it: a menu or the inventory closed?). Ferret waits until it's back."
@@ -629,7 +650,7 @@ msgstr ""
 "Рамка сейчас не показывает число (она выглядит иначе, чем при выборе: "
 "закрылось меню или инвентарь?). Ferret ждёт, пока оно вернётся."
 
-#: src/core.rs:4437
+#: src/core.rs:4521
 msgid ""
 "The box is outside the game picture now (the window got smaller?): capture "
 "again and pick it again."
@@ -637,12 +658,12 @@ msgstr ""
 "Рамка теперь вне изображения игры (окно стало меньше?): захватите "
 "изображение снова и выберите её заново."
 
-#: src/core.rs:4552
+#: src/core.rs:4636
 #, rust-format
 msgid "saved as {names}"
 msgstr "сохранено как {names}"
 
-#: src/core.rs:4576
+#: src/core.rs:4660
 msgid ""
 "Your character isn't in the game right now (a menu or a loading screen?). "
 "Try again once you're playing."
@@ -650,7 +671,7 @@ msgstr ""
 "Вашего персонажа сейчас нет в игре (меню или экран загрузки?). Попробуйте "
 "снова, когда будете играть."
 
-#: src/core.rs:4580
+#: src/core.rs:4664
 msgid ""
 "Ferret can list a game's numbers by name only in Unreal Engine, Unity, "
 "Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python and Adobe AIR "
@@ -660,21 +681,21 @@ msgstr ""
 "Engine, Unity, Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python "
 "и Adobe AIR."
 
-#: src/core.rs:4660
+#: src/core.rs:4744
 msgid "This tweak can't be used right now. Is your character in the game?"
 msgstr "Эту настройку сейчас нельзя включить. Ваш персонаж в игре?"
 
-#: src/core.rs:4693
+#: src/core.rs:4777
 msgid "Ferret couldn't find what this tweak changes by its name, so it's off."
 msgstr ""
 "Ferret не нашёл по имени то, что меняет эта настройка, поэтому она выключена."
 
-#: src/core.rs:4741
+#: src/core.rs:4825
 #, rust-format
 msgid "not a number: {value}"
 msgstr "не число: {value}"
 
-#: src/core.rs:4760
+#: src/core.rs:4844
 #, rust-format
 msgid ""
 "The game put {n} back at once, so that place isn't where it keeps the value: "
@@ -682,11 +703,11 @@ msgid ""
 msgstr ""
 "Игра сразу вернула {n}, значит, значение хранится не там: место убрано."
 
-#: src/core.rs:4765
+#: src/core.rs:4849
 msgid "No places are left: press Start Over and search again."
 msgstr "Мест не осталось: нажмите «Начать заново» и ищите снова."
 
-#: src/core.rs:4772
+#: src/core.rs:4856
 #, rust-format
 msgid ""
 "It kept {n}. If the game shows it too, press Use This One (some games only "
@@ -695,7 +716,7 @@ msgstr ""
 "Значение {n} осталось. Если игра тоже его показывает, нажмите «Использовать "
 "это» (некоторые игры перерисовывают число, только когда сами его меняют)."
 
-#: src/core.rs:4814
+#: src/core.rs:4898
 msgid ""
 "The number is 0, like most of the game's memory: change it in the game and "
 "Ferret searches from there."
@@ -703,12 +724,12 @@ msgstr ""
 "Число равно 0, как почти вся память игры: измените его в игре, и Ferret "
 "начнёт поиск оттуда."
 
-#: src/core.rs:4817
+#: src/core.rs:4901
 msgid "The number stayed at 0. Change it in the game, then search again."
 msgstr ""
 "Число осталось равным 0. Измените его в игре, затем начните поиск снова."
 
-#: src/core.rs:4851
+#: src/core.rs:4935
 msgid ""
 "Stopped before the scan was done. Type the number again, or press Start, to "
 "search for it."
@@ -716,7 +737,7 @@ msgstr ""
 "Остановлено до конца сканирования. Введите число ещё раз или нажмите "
 "«Старт», чтобы найти его."
 
-#: src/core.rs:4856
+#: src/core.rs:4940
 #, rust-format
 msgid ""
 "{n} is in too many places in the game's memory to search for: search once "
@@ -725,12 +746,12 @@ msgstr ""
 "{n} встречается в памяти игры в слишком многих местах, чтобы его искать: "
 "ищите, когда игра покажет число побольше."
 
-#: src/core.rs:4984
+#: src/core.rs:5068
 #, rust-format
 msgid "{place} isn't among the matches any more"
 msgstr "{place} больше нет среди совпадений"
 
-#: src/core.rs:5304
+#: src/core.rs:5402
 msgid ""
 "Now change the number in the game once (use some or pick some up): Ferret "
 "watches which of the game's code does it, the surest way to find it again. "
@@ -740,7 +761,7 @@ msgstr ""
 "Ferret смотрит, какой код игры это делает — самый надёжный способ найти его "
 "снова. «Отмена» сохраняет его иначе."
 
-#: src/core.rs:5312
+#: src/core.rs:5410
 msgid ""
 "Ferret is checking the code that changed it. A few more seconds: don't "
 "change anything in the game."
@@ -748,11 +769,11 @@ msgstr ""
 "Ferret проверяет код, который его изменил. Ещё несколько секунд: ничего не "
 "меняйте в игре."
 
-#: src/core.rs:5327
+#: src/core.rs:5427
 msgid "Saving it. Don't change anything in the game."
 msgstr "Сохранение. Ничего не меняйте в игре."
 
-#: src/core.rs:5354
+#: src/core.rs:5458
 #, rust-format
 msgid ""
 "Now change the number in the game once (pick some up or use some): Ferret "
@@ -775,7 +796,7 @@ msgstr[2] ""
 "Ferret ждёт и смотрит, с какого из {n} мест игра продолжает счёт. «Хватит "
 "ждать» вместо этого покажет их список, чтобы попробовать."
 
-#: src/core.rs:5539
+#: src/core.rs:5645
 msgid ""
 "The game undid Ferret's test. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -783,7 +804,7 @@ msgstr ""
 "Игра отменила проверку Ferret. Идёт поиск контрольной копии этого числа, "
 "которую хранит игра: дайте ему измениться в игре."
 
-#: src/core.rs:5570
+#: src/core.rs:5676
 msgid ""
 "The game undid Ferret's tests. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -791,24 +812,24 @@ msgstr ""
 "Игра отменила проверки Ferret. Идёт поиск контрольной копии этого числа, "
 "которую хранит игра: дайте ему измениться в игре."
 
-#: src/core.rs:5650
+#: src/core.rs:5756
 #, rust-format
 msgid "The one place left holds {held}, not the {n} on screen."
 msgstr "В последнем месте {held}, а не {n}, как на экране."
 
-#: src/core.rs:5674
+#: src/core.rs:5781
 msgid "could not read the number"
 msgstr "не удалось прочитать число"
 
-#: src/core.rs:5910
+#: src/core.rs:6017
 msgid "The icons are all empty, hidden or keep changing."
 msgstr "Все значки пустые, скрыты или постоянно меняются."
 
-#: src/core.rs:5911
+#: src/core.rs:6018
 msgid "The bar is empty, hidden or keeps moving."
 msgstr "Полоса пустая, скрыта или постоянно движется."
 
-#: src/core.rs:6007
+#: src/core.rs:6114
 msgid ""
 "Stopped before the icons changed. Press Start again and let them change in "
 "the game."
@@ -816,7 +837,7 @@ msgstr ""
 "Остановлено до того, как значки изменились. Снова нажмите «Старт» и дайте им "
 "измениться в игре."
 
-#: src/core.rs:6008
+#: src/core.rs:6115
 msgid ""
 "Stopped before the bar moved. Press Start again and let the bar change in "
 "the game."
@@ -824,28 +845,28 @@ msgstr ""
 "Остановлено до того, как полоса сдвинулась. Снова нажмите «Старт» и дайте "
 "полосе измениться в игре."
 
-#: src/core.rs:6041
+#: src/core.rs:6148
 msgid "The one place left kept a test value, but the icons didn't show it."
 msgstr ""
 "Последнее место сохранило тестовое значение, но значки его не показали."
 
-#: src/core.rs:6042
+#: src/core.rs:6149
 msgid "The one place left kept a test value, but the bar didn't show it."
 msgstr ""
 "Последнее место сохранило тестовое значение, но полоса его не показала."
 
-#: src/core.rs:6118
+#: src/core.rs:6225
 msgid ""
 "Nothing to narrow down yet: press Start or type the number the game shows."
 msgstr ""
 "Пока нечего сужать: нажмите «Старт» или введите число, которое показывает "
 "игра."
 
-#: src/core.rs:6121
+#: src/core.rs:6228
 msgid "No number picked: type the number the game shows instead."
 msgstr "Число не выбрано: введите вместо этого число, которое показывает игра."
 
-#: src/core.rs:6129
+#: src/core.rs:6236
 msgid ""
 "The icons are all empty, hidden or changing: try again while they show and "
 "stay still."
@@ -853,14 +874,14 @@ msgstr ""
 "Все значки пустые, скрыты или меняются: попробуйте снова, когда они видны и "
 "не двигаются."
 
-#: src/core.rs:6130
+#: src/core.rs:6237
 msgid ""
 "The bar is empty, hidden or moving: try again while it shows and stays still."
 msgstr ""
 "Полоса пустая, скрыта или движется: попробуйте снова, когда она видна и не "
 "двигается."
 
-#: src/core.rs:6134
+#: src/core.rs:6241
 msgid ""
 "Nothing in the game's memory changed like the icons did. Press Start Over "
 "and search again."
@@ -868,7 +889,7 @@ msgstr ""
 "Ничто в памяти игры не изменилось так, как значки. Нажмите «Начать заново» и "
 "ищите снова."
 
-#: src/core.rs:6135
+#: src/core.rs:6242
 msgid ""
 "Nothing in the game's memory moved like the bar did. Press Start Over and "
 "search again."
@@ -876,20 +897,20 @@ msgstr ""
 "Ничто в памяти игры не сдвинулось так, как полоса. Нажмите «Начать заново» и "
 "ищите снова."
 
-#: src/core.rs:6150
+#: src/core.rs:6257
 msgid "Can't read the number now (is it on screen?). Type it below instead."
 msgstr "Сейчас не удаётся прочитать число (оно на экране?). Введите его ниже."
 
-#: src/core.rs:6193 src/core.rs:6234
+#: src/core.rs:6300 src/core.rs:6341
 msgid "Nothing to compare with yet. Choose Something with no number first."
 msgstr "Пока не с чем сравнивать. Сначала выберите «Что-то без числа»."
 
-#: src/core.rs:6210 src/core.rs:6242
+#: src/core.rs:6317 src/core.rs:6349
 msgid "The copy of the game's memory is gone. Start Over to make a new one."
 msgstr ""
 "Копии памяти игры больше нет. Нажмите «Начать заново», чтобы сделать новую."
 
-#: src/core.rs:6297
+#: src/core.rs:6404
 msgid ""
 "Stopped before anything was narrowed down. Press It's Moving while it "
 "changes on its own."
@@ -897,18 +918,32 @@ msgstr ""
 "Остановлено, пока ничего не сужено. Нажмите «Меняется», пока оно меняется "
 "само."
 
-#: src/core.rs:6298
+#: src/core.rs:6405
 msgid "Ferret only knows that it moved when you said it did."
 msgstr "Ferret знает только, что оно менялось, когда вы так сказали."
 
-#: src/core.rs:6346
+#: src/core.rs:6460
+#, rust-format
+msgid ""
+"{n} isn't in the places Ferret looks in first, so it started a new search "
+"everywhere."
+msgstr "Числа {n} нет в местах, где Ferret ищет сначала, поэтому он начал новый поиск везде."
+
+#: src/core.rs:6471
 msgid ""
 "Almost everything in the game's memory is 0: type the number once the game "
 "shows another one."
 msgstr ""
 "Почти вся память игры — нули: введите число, когда игра покажет другое."
 
-#: src/core.rs:6361
+#: src/core.rs:6488
+#, rust-format
+msgid ""
+"{n} is nowhere in the game's memory. The game probably doesn't store this "
+"number the way it shows it, so Ferret may not be able to find it."
+msgstr "Числа {n} нигде нет в памяти игры. Скорее всего, игра хранит это число не в том виде, в каком показывает, поэтому Ferret может его не найти."
+
+#: src/core.rs:6491
 #, rust-format
 msgid "{n} is nowhere in the game's memory"
 msgstr "{n} нигде нет в памяти игры"
@@ -1095,15 +1130,15 @@ msgid "A new version of Ferret is out."
 msgstr "Вышла новая версия Ferret."
 
 #: src/gui/about.rs:199 src/gui/about.rs:204 src/gui/about.rs:217
-#: src/gui/mod.rs:1400
+#: src/gui/mod.rs:1410
 msgid "Restart"
 msgstr "Перезапустить"
 
-#: src/gui/about.rs:200 src/gui/mod.rs:1400
+#: src/gui/about.rs:200 src/gui/mod.rs:1410
 msgid "A newer version of Ferret is installed"
 msgstr "Установлена более новая версия Ferret"
 
-#: src/gui/about.rs:205 src/gui/mod.rs:1577
+#: src/gui/about.rs:205 src/gui/mod.rs:1587
 #, rust-format
 msgid "Ferret {version} is ready to install"
 msgstr "Ferret {version} готов к установке"
@@ -1351,7 +1386,7 @@ msgstr "Настройка выключена: у игры снова свои �
 msgid "Ferret found no numbers in your character's objects."
 msgstr "Ferret не нашёл чисел в объектах вашего персонажа."
 
-#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:405
+#: src/gui/browse.rs:310 src/gui/browse.rs:506 src/gui/find.rs:411
 #: src/gui/guide.rs:77
 msgid "Save"
 msgstr "Сохранить"
@@ -1489,14 +1524,14 @@ msgstr ""
 "Ferret будет находить его по этому имени каждый раз, когда вы открываете "
 "игру."
 
-#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:274
-#: src/gui/find.rs:2847 src/gui/guide.rs:165 src/gui/guide.rs:674
+#: src/gui/browse.rs:506 src/gui/feedback.rs:69 src/gui/find.rs:280
+#: src/gui/find.rs:2911 src/gui/guide.rs:165 src/gui/guide.rs:674
 #: src/gui/guide.rs:680 src/gui/share.rs:264 src/gui/share.rs:455
 #: src/gui/share.rs:483 src/gui/values.rs:162 src/gui/values.rs:203
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/gui/browse.rs:527 src/gui/find.rs:2812
+#: src/gui/browse.rs:527 src/gui/find.rs:2855
 #, rust-format
 msgid "Saved {name}. Ferret finds it again every time you attach."
 msgstr ""
@@ -1560,45 +1595,45 @@ msgid "What's Sent"
 msgstr "Что отправляется"
 
 #. Translators: the sign between groups of three digits in big numbers ("5,040,383").
-#: src/gui/find.rs:189
+#: src/gui/find.rs:195
 msgid ","
 msgstr " "
 
 #. Translators: the value types a search looks for, named as in Cheat Engine.
-#: src/gui/find.rs:242
+#: src/gui/find.rs:248
 msgid "All Types"
 msgstr "Все типы"
 
-#: src/gui/find.rs:243 src/gui/mod.rs:1693
+#: src/gui/find.rs:249 src/gui/mod.rs:1703
 msgid "2 Bytes"
 msgstr "2 байта"
 
-#: src/gui/find.rs:244 src/gui/mod.rs:1689
+#: src/gui/find.rs:250 src/gui/mod.rs:1699
 msgid "4 Bytes"
 msgstr "4 байта"
 
-#: src/gui/find.rs:245 src/gui/mod.rs:1690
+#: src/gui/find.rs:251 src/gui/mod.rs:1700
 msgid "Float"
 msgstr "Float"
 
-#: src/gui/find.rs:246 src/gui/mod.rs:1691
+#: src/gui/find.rs:252 src/gui/mod.rs:1701
 msgid "Double"
 msgstr "Double"
 
-#: src/gui/find.rs:247 src/gui/mod.rs:1692
+#: src/gui/find.rs:253 src/gui/mod.rs:1702
 msgid "Encoded 4 Bytes"
 msgstr "Закодированные 4 байта"
 
-#: src/gui/find.rs:258
+#: src/gui/find.rs:264
 #, rust-format
 msgid "Forgot {places}: searches look everywhere"
 msgstr "Забыто: {places}. Поиск теперь идёт везде"
 
-#: src/gui/find.rs:266
+#: src/gui/find.rs:272
 msgid "Rule Out This Place?"
 msgstr "Исключить это место?"
 
-#: src/gui/find.rs:268
+#: src/gui/find.rs:274
 #, rust-format
 msgid ""
 "{place} ({kind}, now {value}) is dropped from the matches. Undo brings it "
@@ -1607,27 +1642,27 @@ msgstr ""
 "{place} ({kind}, сейчас {value}) убирается из совпадений. «Отменить» вернёт "
 "его."
 
-#: src/gui/find.rs:274
+#: src/gui/find.rs:280
 msgid "Rule Out"
 msgstr "Исключить"
 
-#: src/gui/find.rs:315
+#: src/gui/find.rs:321
 msgid "Watch the Game's Next Window"
 msgstr "Следить за следующим окном игры"
 
-#: src/gui/find.rs:316
+#: src/gui/find.rs:322
 msgid "Pick Another Window…"
 msgstr "Выбрать другое окно…"
 
-#: src/gui/find.rs:322
+#: src/gui/find.rs:328
 msgid "Capture again"
 msgstr "Захватить снова"
 
-#: src/gui/find.rs:323
+#: src/gui/find.rs:329
 msgid "Watch another window"
 msgstr "Следить за другим окном"
 
-#: src/gui/find.rs:328
+#: src/gui/find.rs:334
 msgid ""
 "Fit the picture in the window (scroll over it to zoom, drag with the right "
 "button to move it)"
@@ -1635,11 +1670,11 @@ msgstr ""
 "Вписать изображение в окно (прокрутите над ним для масштаба, тяните правой "
 "кнопкой, чтобы двигать)"
 
-#: src/gui/find.rs:334
+#: src/gui/find.rs:340
 msgid "What Ferret reads"
 msgstr "Что читает Ferret"
 
-#: src/gui/find.rs:346
+#: src/gui/find.rs:352
 msgid ""
 "Forget the picked box, to search for a number the game doesn't show by "
 "typing it"
@@ -1647,29 +1682,29 @@ msgstr ""
 "Забыть выбранную рамку, чтобы искать число, которое игра не показывает, "
 "вводя его вручную"
 
-#: src/gui/find.rs:352 src/gui/find.rs:1376 src/gui/find.rs:1631
-#: src/gui/find.rs:1654 src/gui/find.rs:1884 src/gui/find.rs:1940
-#: src/gui/find.rs:1960 src/gui/find.rs:2081
+#: src/gui/find.rs:358 src/gui/find.rs:1387 src/gui/find.rs:1643
+#: src/gui/find.rs:1666 src/gui/find.rs:1901 src/gui/find.rs:1961
+#: src/gui/find.rs:1981 src/gui/find.rs:2118
 msgid "Stop"
 msgstr "Стоп"
 
-#: src/gui/find.rs:353
+#: src/gui/find.rs:359
 msgid "Start"
 msgstr "Старт"
 
-#: src/gui/find.rs:355 src/gui/find.rs:1588 src/gui/find.rs:1612
+#: src/gui/find.rs:361 src/gui/find.rs:1599 src/gui/find.rs:1623
 msgid "Start Over"
 msgstr "Начать заново"
 
-#: src/gui/find.rs:356
+#: src/gui/find.rs:362
 msgid "Forget the matches so far and search from scratch"
 msgstr "Забыть найденные совпадения и искать с нуля"
 
-#: src/gui/find.rs:359
+#: src/gui/find.rs:365
 msgid "Still the Same"
 msgstr "Всё то же"
 
-#: src/gui/find.rs:360
+#: src/gui/find.rs:366
 msgid ""
 "Keep only the places that hold the number the game shows now, even if it "
 "didn't change"
@@ -1677,172 +1712,172 @@ msgstr ""
 "Оставить только места с числом, которое игра показывает сейчас, даже если "
 "оно не изменилось"
 
-#: src/gui/find.rs:365
+#: src/gui/find.rs:371
 msgid ""
 "Undo the last step of the search: a number, a ruled-out place or Start Over"
 msgstr ""
 "Отменить последний шаг поиска: число, исключённое место или «Начать заново»"
 
-#: src/gui/find.rs:369
+#: src/gui/find.rs:375
 msgid "Redo the last step Undo took back"
 msgstr "Повторить последний отменённый шаг"
 
-#: src/gui/find.rs:374
+#: src/gui/find.rs:380
 msgid ""
 "What new searches look for. Fewer types leave fewer places to narrow down."
 msgstr ""
 "Что ищут новые поиски. Меньше типов — меньше мест, которые нужно сузить."
 
-#: src/gui/find.rs:394
+#: src/gui/find.rs:400
 msgid "What Ferret is doing"
 msgstr "Что делает Ferret"
 
-#: src/gui/find.rs:404
+#: src/gui/find.rs:410
 msgid "Name it, for example gems"
 msgstr "Назовите его, например gems"
 
-#: src/gui/find.rs:422 src/gui/find.rs:462
+#: src/gui/find.rs:428 src/gui/find.rs:468
 msgid "Try Them One by One"
 msgstr "Пробовать по одному"
 
-#: src/gui/find.rs:424
+#: src/gui/find.rs:430
 msgid "Keep Going"
 msgstr "Продолжить"
 
-#: src/gui/find.rs:425
+#: src/gui/find.rs:431
 msgid "Change the number in the game again: often the quicker way"
 msgstr "Измените число в игре ещё раз: часто так быстрее"
 
-#: src/gui/find.rs:428
+#: src/gui/find.rs:434
 msgid "Show the List"
 msgstr "Показать список"
 
-#: src/gui/find.rs:439
+#: src/gui/find.rs:445
 msgid "The number to write there"
 msgstr "Число, которое будет туда записано"
 
-#: src/gui/find.rs:441
+#: src/gui/find.rs:447
 msgid "Try It"
 msgstr "Попробовать"
 
-#: src/gui/find.rs:442
+#: src/gui/find.rs:448
 msgid "Skip"
 msgstr "Пропустить"
 
-#: src/gui/find.rs:443
+#: src/gui/find.rs:449
 msgid "Stop Trying"
 msgstr "Хватит пробовать"
 
-#: src/gui/find.rs:451
+#: src/gui/find.rs:457
 msgid "No, Next Place"
 msgstr "Нет, следующее место"
 
-#: src/gui/find.rs:452
+#: src/gui/find.rs:458
 msgid "Yes, That's It"
 msgstr "Да, это оно"
 
-#: src/gui/find.rs:460
+#: src/gui/find.rs:466
 msgid "It's Still"
 msgstr "Не меняется"
 
-#: src/gui/find.rs:461
+#: src/gui/find.rs:467
 msgid "It's Moving"
 msgstr "Меняется"
 
-#: src/gui/find.rs:466
+#: src/gui/find.rs:472
 msgid "Went Down"
 msgstr "Уменьшилось"
 
-#: src/gui/find.rs:467
+#: src/gui/find.rs:473
 msgid "Went Up"
 msgstr "Увеличилось"
 
-#: src/gui/find.rs:468
+#: src/gui/find.rs:474
 msgid "Same"
 msgstr "То же"
 
-#: src/gui/find.rs:469
+#: src/gui/find.rs:475
 msgid "Changed"
 msgstr "Изменилось"
 
-#: src/gui/find.rs:485
+#: src/gui/find.rs:491
 msgid "It Changes on Its Own"
 msgstr "Меняется само"
 
-#: src/gui/find.rs:486
+#: src/gui/find.rs:492
 msgid "Only When I Use It"
 msgstr "Только когда я его использую"
 
-#: src/gui/find.rs:495
+#: src/gui/find.rs:501
 msgid "Ferret can't read it?"
 msgstr "Ferret не может его прочитать?"
 
-#: src/gui/find.rs:496
+#: src/gui/find.rs:502
 msgid "Type It Instead"
 msgstr "Ввести вручную"
 
-#: src/gui/find.rs:498 src/gui/guide.rs:306
+#: src/gui/find.rs:504 src/gui/guide.rs:306
 msgid "Type the number"
 msgstr "Введите число"
 
-#: src/gui/find.rs:503
+#: src/gui/find.rs:509
 msgid "Search"
 msgstr "Искать"
 
-#: src/gui/find.rs:512
+#: src/gui/find.rs:518
 msgid "The number now"
 msgstr "Число сейчас"
 
-#: src/gui/find.rs:519
+#: src/gui/find.rs:525
 msgid "Type it as the game shows it: 1,250 or 1.5 or 3:17 all work."
 msgstr "Введите его так, как показывает игра: 1 250, 1,5 или 3:17 подойдут."
 
-#: src/gui/find.rs:526
+#: src/gui/find.rs:532
 msgid "So far"
 msgstr "Пока что"
 
-#: src/gui/find.rs:530
+#: src/gui/find.rs:536
 msgid "Advanced"
 msgstr "Дополнительно"
 
-#: src/gui/find.rs:531
+#: src/gui/find.rs:537
 msgid "Value types, the game's learned digits and the places of earlier finds"
 msgstr "Типы значений, выученные цифры игры и места прошлых находок"
 
-#: src/gui/find.rs:557
+#: src/gui/find.rs:563
 msgid "Value types new searches look for:"
 msgstr "Типы значений для новых поисков:"
 
-#: src/gui/find.rs:563
+#: src/gui/find.rs:569
 msgid "Learned digits:"
 msgstr "Выученные цифры:"
 
-#: src/gui/find.rs:569
+#: src/gui/find.rs:575
 msgid "Forget Them"
 msgstr "Забыть их"
 
-#: src/gui/find.rs:570
+#: src/gui/find.rs:576
 msgid "Search everywhere instead, until the next value found"
 msgstr "Вместо этого искать везде, до следующего найденного значения"
 
-#: src/gui/find.rs:590
+#: src/gui/find.rs:596
 msgid "Details"
 msgstr "Подробности"
 
-#: src/gui/find.rs:591
+#: src/gui/find.rs:597
 msgid "Everything Ferret did, step by step, as a bug report sends it"
 msgstr ""
 "Всё, что делал Ferret, шаг за шагом, как это отправляет отчёт об ошибке"
 
-#: src/gui/find.rs:614
+#: src/gui/find.rs:620
 msgid "Already saved for this game:"
 msgstr "Уже сохранено для этой игры:"
 
-#: src/gui/find.rs:636
+#: src/gui/find.rs:642
 msgid "A number on screen"
 msgstr "Число на экране"
 
-#: src/gui/find.rs:637
+#: src/gui/find.rs:643
 msgid ""
 "Gold, ammo, health as a number. You click it in a picture of the game and "
 "Ferret reads it for you."
@@ -1850,15 +1885,15 @@ msgstr ""
 "Золото, патроны, здоровье числом. Вы щёлкаете по нему на картинке игры, и "
 "Ferret читает его за вас."
 
-#: src/gui/find.rs:638
+#: src/gui/find.rs:644
 msgid "Most games: start here"
 msgstr "Большинство игр: начните здесь"
 
-#: src/gui/find.rs:643
+#: src/gui/find.rs:649
 msgid "A number I'll type"
 msgstr "Число, которое я введу"
 
-#: src/gui/find.rs:644
+#: src/gui/find.rs:650
 msgid ""
 "You know the number but Ferret can't read it: a fancy font, a tiny counter, "
 "a number on another screen."
@@ -1866,28 +1901,28 @@ msgstr ""
 "Вы знаете число, но Ferret не может его прочитать: вычурный шрифт, крошечный "
 "счётчик, число на другом экране."
 
-#: src/gui/find.rs:645
+#: src/gui/find.rs:651
 msgid "No picture needed"
 msgstr "Картинка не нужна"
 
-#: src/gui/find.rs:650
+#: src/gui/find.rs:656
 msgid "Something with no number"
 msgstr "Что-то без числа"
 
-#: src/gui/find.rs:651
+#: src/gui/find.rs:657
 msgid ""
 "A health bar, a row of hearts, a nitrous tank, a timer behind a ring, hunger."
 msgstr "Полоса здоровья, ряд сердец, бак нитро, таймер за кольцом, голод."
 
-#: src/gui/find.rs:652
+#: src/gui/find.rs:658
 msgid "Takes a few more steps"
 msgstr "Нужно ещё несколько шагов"
 
-#: src/gui/find.rs:660
+#: src/gui/find.rs:666
 msgid "Open Browse"
 msgstr "Открыть «Обзор»"
 
-#: src/gui/find.rs:665
+#: src/gui/find.rs:671
 msgid ""
 "This game lists its numbers by name. Look in Browse first: finding a name in "
 "a list is often faster than any search."
@@ -1895,11 +1930,11 @@ msgstr ""
 "Эта игра перечисляет свои числа по именам. Сначала загляните в «Обзор»: "
 "найти имя в списке часто быстрее любого поиска."
 
-#: src/gui/find.rs:684
+#: src/gui/find.rs:690
 msgid "A bar or a row of icons I can see"
 msgstr "Полоса или ряд значков, которые я вижу"
 
-#: src/gui/find.rs:685
+#: src/gui/find.rs:691
 msgid ""
 "Health bar, stamina, hearts, shields. You draw a box around it in a picture "
 "of the game, and Ferret watches how full it is."
@@ -1907,11 +1942,11 @@ msgstr ""
 "Полоса здоровья, выносливость, сердца, щиты. Вы обводите её рамкой на "
 "картинке игры, и Ferret следит, насколько она заполнена."
 
-#: src/gui/find.rs:691
+#: src/gui/find.rs:697
 msgid "It changes on its own for a while"
 msgstr "Оно какое-то время меняется само"
 
-#: src/gui/find.rs:692
+#: src/gui/find.rs:698
 msgid ""
 "A timer behind a ring, a power running out, hunger. You tell Ferret when "
 "it's moving and when it's still."
@@ -1919,11 +1954,11 @@ msgstr ""
 "Таймер за кольцом, иссякающая сила, голод. Вы говорите Ferret, когда оно "
 "меняется, а когда нет."
 
-#: src/gui/find.rs:698
+#: src/gui/find.rs:704
 msgid "It changes only when I use it"
 msgstr "Оно меняется, только когда я его использую"
 
-#: src/gui/find.rs:699
+#: src/gui/find.rs:705
 msgid ""
 "Nitrous, a charge, something you spend. You use it, then say whether it went "
 "down, went up or stayed the same."
@@ -1931,11 +1966,11 @@ msgstr ""
 "Нитро, заряд, что-то, что вы тратите. Вы используете это, а затем говорите, "
 "уменьшилось оно, увеличилось или осталось тем же."
 
-#: src/gui/find.rs:703 src/gui/find.rs:1073
+#: src/gui/find.rs:709 src/gui/find.rs:1083
 msgid "Back"
 msgstr "Назад"
 
-#: src/gui/find.rs:726
+#: src/gui/find.rs:732
 msgid ""
 "Ferret can't tell which of these is the value. Type a new value into one and "
 "press Try, then look at the game: if it shows that value, press Use This One."
@@ -1944,36 +1979,36 @@ msgstr ""
 "значение в одно из них и нажмите «Попробовать», затем посмотрите в игру: "
 "если она показывает это значение, нажмите «Использовать это»."
 
-#: src/gui/find.rs:1021
+#: src/gui/find.rs:1031
 msgid "Ready."
 msgstr "Готово."
 
-#: src/gui/find.rs:1025
+#: src/gui/find.rs:1035
 msgid "What do you want to find?"
 msgstr "Что вы хотите найти?"
 
-#: src/gui/find.rs:1025
+#: src/gui/find.rs:1035
 msgid "Pick what fits the value in your game. Start Over brings you back here."
 msgstr ""
 "Выберите то, что подходит к значению в вашей игре. «Начать заново» вернёт "
 "вас сюда."
 
-#: src/gui/find.rs:1038
+#: src/gui/find.rs:1048
 msgid "What is it like?"
 msgstr "Какое оно?"
 
-#: src/gui/find.rs:1038
+#: src/gui/find.rs:1048
 msgid ""
 "This is the last question. After it you only see the buttons for the way you "
 "picked."
 msgstr ""
 "Это последний вопрос. После него вы видите только кнопки выбранного способа."
 
-#: src/gui/find.rs:1049
+#: src/gui/find.rs:1059
 msgid "Type the number the game shows now"
 msgstr "Введите число, которое игра показывает сейчас"
 
-#: src/gui/find.rs:1050
+#: src/gui/find.rs:1060
 msgid ""
 "Then change it in the game and type the new number. Two or three times is "
 "usually enough."
@@ -1981,11 +2016,11 @@ msgstr ""
 "Затем измените его в игре и введите новое число. Обычно хватает двух-трёх "
 "раз."
 
-#: src/gui/find.rs:1129 src/gui/find.rs:1397
+#: src/gui/find.rs:1139 src/gui/find.rs:1408
 msgid "Click the number in the picture"
 msgstr "Щёлкните по числу на картинке"
 
-#: src/gui/find.rs:1130 src/gui/find.rs:1398
+#: src/gui/find.rs:1140 src/gui/find.rs:1409
 msgid ""
 "No box around it? Drag a rectangle over it yourself. Ferret reads it, then "
 "asks you to change it in the game."
@@ -1993,16 +2028,16 @@ msgstr ""
 "Вокруг него нет рамки? Обведите его прямоугольником сами. Ferret прочитает "
 "его, а затем попросит изменить его в игре."
 
-#: src/gui/find.rs:1222
+#: src/gui/find.rs:1232
 msgid "no number"
 msgstr "нет числа"
 
-#: src/gui/find.rs:1222
+#: src/gui/find.rs:1232
 #, rust-format
 msgid "reads {n}"
 msgstr "читает {n}"
 
-#: src/gui/find.rs:1332
+#: src/gui/find.rs:1342
 #, rust-format
 msgid "{before} → {n} place matches"
 msgid_plural "{before} → {n} places match"
@@ -2010,7 +2045,7 @@ msgstr[0] "{before} → подходит {n} место"
 msgstr[1] "{before} → подходят {n} места"
 msgstr[2] "{before} → подходят {n} мест"
 
-#: src/gui/find.rs:1338
+#: src/gui/find.rs:1348
 #, rust-format
 msgid "Still {n} place matches"
 msgid_plural "Still {n} places match"
@@ -2018,7 +2053,7 @@ msgstr[0] "По-прежнему подходит {n} место"
 msgstr[1] "По-прежнему подходят {n} места"
 msgstr[2] "По-прежнему подходят {n} мест"
 
-#: src/gui/find.rs:1339 src/gui/find.rs:1899 src/gui/find.rs:1900
+#: src/gui/find.rs:1349 src/gui/find.rs:1919 src/gui/find.rs:3038
 #: src/gui/guide.rs:139
 #, rust-format
 msgid "{n} place matches"
@@ -2027,19 +2062,19 @@ msgstr[0] "Подходит {n} место"
 msgstr[1] "Подходят {n} места"
 msgstr[2] "Подходят {n} мест"
 
-#: src/gui/find.rs:1366
+#: src/gui/find.rs:1377
 msgid "The first time, your desktop asks which window to share."
 msgstr "В первый раз ваше рабочее окружение спросит, каким окном поделиться."
 
-#: src/gui/find.rs:1368
+#: src/gui/find.rs:1379
 msgid "Capturing the game window…"
 msgstr "Захват окна игры…"
 
-#: src/gui/find.rs:1393
+#: src/gui/find.rs:1404
 msgid "Drag a box around the bar or the icons"
 msgstr "Обведите рамкой полосу или значки"
 
-#: src/gui/find.rs:1394
+#: src/gui/find.rs:1405
 msgid ""
 "In the picture of your game below. Ferret watches how full the bar is, or "
 "how many icons are full."
@@ -2047,28 +2082,28 @@ msgstr ""
 "На картинке вашей игры ниже. Ferret следит, насколько заполнена полоса или "
 "сколько значков заполнено."
 
-#: src/gui/find.rs:1404
+#: src/gui/find.rs:1415
 msgid "Could not capture the game window"
 msgstr "Не удалось захватить окно игры"
 
-#: src/gui/find.rs:1424
+#: src/gui/find.rs:1435
 msgid "Reading the number…"
 msgstr "Чтение числа…"
 
-#: src/gui/find.rs:1459
+#: src/gui/find.rs:1470
 #, rust-format
 msgid "Reads {n}?"
 msgstr "Тут {n}?"
 
-#: src/gui/find.rs:1459
+#: src/gui/find.rs:1470
 msgid "Answer the question first."
 msgstr "Сначала ответьте на вопрос."
 
-#: src/gui/find.rs:1468
+#: src/gui/find.rs:1479
 msgid "Those are icons: click Start when you're ready"
 msgstr "Это значки: нажмите «Старт», когда будете готовы"
 
-#: src/gui/find.rs:1469
+#: src/gui/find.rs:1480
 msgid ""
 "Ferret counts the full ones (halves too). Leave them alone until this turns "
 "green, then play until the count goes down or up a couple of times."
@@ -2076,11 +2111,11 @@ msgstr ""
 "Ferret считает полные (и половинки тоже). Не трогайте их, пока это не станет "
 "зелёным, затем играйте, пока счёт пару раз не уменьшится или не увеличится."
 
-#: src/gui/find.rs:1472
+#: src/gui/find.rs:1483
 msgid "That's a bar: click Start when you're ready"
 msgstr "Это полоса: нажмите «Старт», когда будете готовы"
 
-#: src/gui/find.rs:1473
+#: src/gui/find.rs:1484
 msgid ""
 "Ferret goes by how full it is. Leave it alone until this turns green, then "
 "play until it goes down or up a couple of times."
@@ -2088,16 +2123,16 @@ msgstr ""
 "Ferret ориентируется на её заполненность. Не трогайте её, пока это не станет "
 "зелёным, затем играйте, пока она пару раз не уменьшится или не увеличится."
 
-#: src/gui/find.rs:1482 src/gui/find.rs:1489
+#: src/gui/find.rs:1493 src/gui/find.rs:1500
 msgid "Can't read a number there"
 msgstr "Здесь не читается число"
 
-#: src/gui/find.rs:1483
+#: src/gui/find.rs:1494
 #, rust-format
 msgid "Can't measure it as a bar either: {why}"
 msgstr "Измерить это как полосу тоже не получается: {why}"
 
-#: src/gui/find.rs:1490
+#: src/gui/find.rs:1501
 msgid ""
 "Type the number the game shows below; Ferret learns the game's digits from "
 "it. Or try a tighter box."
@@ -2105,16 +2140,16 @@ msgstr ""
 "Введите ниже число, которое показывает игра; так Ferret выучит цифры игры. "
 "Или попробуйте рамку поуже."
 
-#: src/gui/find.rs:1495
+#: src/gui/find.rs:1506
 msgid "Can't read it"
 msgstr "Не читается"
 
-#: src/gui/find.rs:1505
+#: src/gui/find.rs:1516
 #, rust-format
 msgid "Reads {n}: click Start when you're ready"
 msgstr "Тут {n}: нажмите «Старт», когда будете готовы"
 
-#: src/gui/find.rs:1506
+#: src/gui/find.rs:1517
 msgid ""
 "Leave the number alone until this turns green. Then play until it changes a "
 "couple of times."
@@ -2122,11 +2157,11 @@ msgstr ""
 "Не трогайте число, пока это не станет зелёным. Затем играйте, пока оно не "
 "изменится пару раз."
 
-#: src/gui/find.rs:1515
+#: src/gui/find.rs:1526
 msgid "Is This the Number?"
 msgstr "Это то число?"
 
-#: src/gui/find.rs:1516
+#: src/gui/find.rs:1527
 msgid ""
 "Compare the picture of your box with what Ferret read. Ferret learns how the "
 "game draws its digits from your answer."
@@ -2134,39 +2169,39 @@ msgstr ""
 "Сравните изображение своей рамки с тем, что прочитал Ferret. По вашему "
 "ответу Ferret учится, как игра рисует свои цифры."
 
-#: src/gui/find.rs:1534
+#: src/gui/find.rs:1545
 msgid "Your box in the game"
 msgstr "Ваша рамка в игре"
 
-#: src/gui/find.rs:1535
+#: src/gui/find.rs:1546
 msgid "Ferret reads"
 msgstr "Ferret читает"
 
-#: src/gui/find.rs:1537
+#: src/gui/find.rs:1548
 msgid "No, I'll Type It"
 msgstr "Нет, я введу его"
 
-#: src/gui/find.rs:1537 src/gui/values.rs:359
+#: src/gui/find.rs:1548 src/gui/values.rs:359
 #, rust-format
 msgid "Yes, It Shows {n}"
 msgstr "Да, показывает {n}"
 
-#: src/gui/find.rs:1567 src/gui/find.rs:1930
+#: src/gui/find.rs:1578 src/gui/find.rs:1950
 msgid "Type the number the game shows"
 msgstr "Введите число, которое показывает игра"
 
-#: src/gui/find.rs:1568
+#: src/gui/find.rs:1579
 msgid ""
 "Below the picture; Ferret learns the game's digits from it. Or try a tighter "
 "box."
 msgstr ""
 "Под изображением; так Ferret выучит цифры игры. Или попробуйте рамку поуже."
 
-#: src/gui/find.rs:1578
+#: src/gui/find.rs:1589
 msgid "Keep the Matches?"
 msgstr "Оставить совпадения?"
 
-#: src/gui/find.rs:1580
+#: src/gui/find.rs:1591
 #, rust-format
 msgid ""
 "You picked a different number while {n} place still matches the last one. "
@@ -2189,35 +2224,35 @@ msgstr[2] ""
 "если это число показывает то же значение (например, сумму и стопку); начните "
 "заново, если это другое значение."
 
-#: src/gui/find.rs:1588
+#: src/gui/find.rs:1599
 msgid "Keep the Match"
 msgid_plural "Keep the Matches"
 msgstr[0] "Оставить совпадения"
 msgstr[1] "Оставить совпадения"
 msgstr[2] "Оставить совпадения"
 
-#: src/gui/find.rs:1638
+#: src/gui/find.rs:1650
 msgid "Reading the number on screen…"
 msgstr "Чтение числа на экране…"
 
-#: src/gui/find.rs:1639 src/gui/find.rs:1890 src/gui/guide.rs:390
+#: src/gui/find.rs:1651 src/gui/find.rs:1907 src/gui/guide.rs:390
 msgid ""
 "Don't change the number in the game yet. This turns green when it's your "
 "turn."
 msgstr "Пока не меняйте число в игре. Это станет зелёным, когда будет ваш ход."
 
-#: src/gui/find.rs:1668
+#: src/gui/find.rs:1681
 #, rust-format
 msgid "{count}: Ferret can't tell which one it is"
 msgstr "{count}: Ferret не может определить, какое из них"
 
-#: src/gui/find.rs:1669 src/gui/find.rs:2719
+#: src/gui/find.rs:1682 src/gui/find.rs:2759
 msgid ""
 "Try them one by one, or Keep Going: let the number change in the game again."
 msgstr ""
 "Попробуйте их по одному или продолжите: дайте числу снова измениться в игре."
 
-#: src/gui/find.rs:1670
+#: src/gui/find.rs:1683
 msgid ""
 "Switch to Ferret to try them, or press Start there and let the number change "
 "again."
@@ -2225,24 +2260,24 @@ msgstr ""
 "Переключитесь на Ferret, чтобы попробовать их, или нажмите там «Старт» и "
 "дайте числу снова измениться."
 
-#: src/gui/find.rs:1678
+#: src/gui/find.rs:1691
 msgid "Click Start to go on, and let the number change a few more times."
 msgstr ""
 "Нажмите «Старт», чтобы продолжить, и дайте числу измениться ещё несколько "
 "раз."
 
-#: src/gui/find.rs:1679
+#: src/gui/find.rs:1692
 msgid ""
 "Press Start in Ferret to go on, and let the number change a few more times."
 msgstr ""
 "Нажмите «Старт» в Ferret, чтобы продолжить, и дайте числу измениться ещё "
 "несколько раз."
 
-#: src/gui/find.rs:1697
+#: src/gui/find.rs:1710
 msgid "One place left, but Ferret isn't sure"
 msgstr "Осталось одно место, но Ferret не уверен"
 
-#: src/gui/find.rs:1698
+#: src/gui/find.rs:1711
 #, rust-format
 msgid ""
 "{why} Try it: Ferret writes a number there and asks whether the game shows "
@@ -2251,17 +2286,17 @@ msgstr ""
 "{why} Попробуйте его: Ferret запишет туда число и спросит, показывает ли его "
 "игра."
 
-#: src/gui/find.rs:1699
+#: src/gui/find.rs:1712
 #, rust-format
 msgid "{why} Switch to Ferret to try it."
 msgstr "{why} Переключитесь на Ferret, чтобы попробовать."
 
-#: src/gui/find.rs:1718
+#: src/gui/find.rs:1731
 #, rust-format
 msgid "It's {name}, saved already"
 msgstr "Это {name}, уже сохранено"
 
-#: src/gui/find.rs:1720
+#: src/gui/find.rs:1733
 #, rust-format
 msgid ""
 "The place Ferret found is the value you saved as {name}: set it or keep it "
@@ -2272,12 +2307,12 @@ msgstr ""
 "или удерживайте в диапазоне во вкладке «Значения». Сохраняйте заново, только "
 "если Ferret потерял его после перезапуска."
 
-#: src/gui/find.rs:1723
+#: src/gui/find.rs:1736
 #, rust-format
 msgid "It's {name}, which you saved already."
 msgstr "Это {name}, вы его уже сохранили."
 
-#: src/gui/find.rs:1734
+#: src/gui/find.rs:1747
 msgid ""
 "Ferret changed every place that follows it, and the game changed each one "
 "back at once. It probably works this number out from other things (like a "
@@ -2291,30 +2326,30 @@ msgstr ""
 "игра хранит, например запас. Если это число на максимуме, потратьте немного "
 "и попробуйте эти места."
 
-#: src/gui/find.rs:1742
+#: src/gui/find.rs:1755
 msgid "The game puts this number back"
 msgstr "Игра возвращает это число"
 
-#: src/gui/find.rs:1744
+#: src/gui/find.rs:1757
 msgid "Changing this number probably won't last. Switch to Ferret to see why."
 msgstr ""
 "Изменение этого числа, скорее всего, не продержится. Переключитесь на "
 "Ferret, чтобы узнать почему."
 
-#: src/gui/find.rs:1757
+#: src/gui/find.rs:1770
 msgid "The search stopped"
 msgstr "Поиск остановлен"
 
-#: src/gui/find.rs:1783 src/gui/find.rs:1798 src/gui/guide.rs:621
+#: src/gui/find.rs:1798 src/gui/find.rs:1813 src/gui/guide.rs:621
 #: src/gui/guide.rs:649
 msgid "Stop Waiting"
 msgstr "Хватит ждать"
 
-#: src/gui/find.rs:1806
+#: src/gui/find.rs:1821
 msgid "The box keeps changing"
 msgstr "Рамка постоянно меняется"
 
-#: src/gui/find.rs:1807 src/gui/find.rs:1808
+#: src/gui/find.rs:1822 src/gui/find.rs:1823
 msgid ""
 "It may take in something that moves or blinks. Pick the number again with a "
 "box around its digits only."
@@ -2322,15 +2357,15 @@ msgstr ""
 "Возможно, в неё попадает что-то, что движется или мигает. Выберите число "
 "заново, обведя только его цифры."
 
-#: src/gui/find.rs:1819
+#: src/gui/find.rs:1835
 msgid "Ferret hit a bug"
 msgstr "Ferret столкнулся с ошибкой"
 
-#: src/gui/find.rs:1823 src/gui/find.rs:1852
+#: src/gui/find.rs:1839 src/gui/find.rs:1868
 msgid "Found it!"
 msgstr "Найдено!"
 
-#: src/gui/find.rs:1853
+#: src/gui/find.rs:1869
 #, rust-format
 msgid ""
 "It's at {place}. Give it a name and save it, so Ferret finds it again next "
@@ -2339,45 +2374,55 @@ msgstr ""
 "Оно по адресу {place}. Дайте ему имя и сохраните, чтобы Ferret нашёл его в "
 "следующий раз."
 
-#: src/gui/find.rs:1854
+#: src/gui/find.rs:1870
 msgid "Switch to Ferret to give it a name and keep it."
 msgstr "Переключитесь на Ferret, чтобы дать ему имя и сохранить."
 
-#: src/gui/find.rs:1867
+#: src/gui/find.rs:1883
 msgid "Type the number as the game shows it"
 msgstr "Введите число так, как его показывает игра"
 
-#: src/gui/find.rs:1867
+#: src/gui/find.rs:1883
 msgid "For example 1250, 1.5 or 3:17."
 msgstr "Например 1250, 1.5 или 3:17."
 
-#: src/gui/find.rs:1889
+#: src/gui/find.rs:1906
 #, rust-format
 msgid "Looking for {n}…"
 msgstr "Поиск {n}…"
 
-#: src/gui/find.rs:1898
+#: src/gui/find.rs:1915
 msgid "found it"
 msgstr "найдено"
 
-#: src/gui/find.rs:1909
+#: src/gui/find.rs:1916
+#, rust-format
+msgid "new search: {count}"
+msgstr "новый поиск: {count}"
+
+#: src/gui/find.rs:1918
+#, rust-format
+msgid "nothing found, new search: {count}"
+msgstr "ничего не найдено, новый поиск: {count}"
+
+#: src/gui/find.rs:1929
 msgid "Change the number in the game, then type the new one."
 msgstr "Измените число в игре, затем введите новое."
 
-#: src/gui/find.rs:1921
+#: src/gui/find.rs:1941
 msgid "Scanning again with the number on screen…"
 msgstr "Повторное сканирование с числом на экране…"
 
-#: src/gui/find.rs:1930
+#: src/gui/find.rs:1950
 msgid "No number is picked in the picture, so Ferret can't read it."
 msgstr ""
 "На изображении не выбрано число, поэтому Ferret не может его прочитать."
 
-#: src/gui/find.rs:1944
+#: src/gui/find.rs:1965
 msgid "Scanning again…"
 msgstr "Повторное сканирование…"
 
-#: src/gui/find.rs:1945
+#: src/gui/find.rs:1966
 msgid ""
 "Ferret keeps the places that hold the number on screen now. Don't change it "
 "in the game yet."
@@ -2385,7 +2430,7 @@ msgstr ""
 "Ferret оставляет места с числом, которое сейчас на экране. Пока не меняйте "
 "его в игре."
 
-#: src/gui/find.rs:1952
+#: src/gui/find.rs:1973
 msgid ""
 "Press Scan Again whenever the number stays the same, or Start to follow its "
 "changes."
@@ -2393,23 +2438,23 @@ msgstr ""
 "Нажимайте «Сканировать снова», когда число не меняется, или «Старт», чтобы "
 "следить за его изменениями."
 
-#: src/gui/find.rs:2017 src/gui/guide.rs:405
+#: src/gui/find.rs:2054 src/gui/guide.rs:405
 msgid "Copying the game's memory"
 msgstr "Копирование памяти игры"
 
-#: src/gui/find.rs:2017
+#: src/gui/find.rs:2054
 msgid "A few seconds."
 msgstr "Несколько секунд."
 
-#: src/gui/find.rs:2028
+#: src/gui/find.rs:2065
 msgid "Ferret has a copy of the game's memory to compare with."
 msgstr "У Ferret есть копия памяти игры для сравнения."
 
-#: src/gui/find.rs:2034
+#: src/gui/find.rs:2071
 msgid "How does it change?"
 msgstr "Как оно меняется?"
 
-#: src/gui/find.rs:2036
+#: src/gui/find.rs:2073
 msgid ""
 "On its own for a while, like a ring counting or a bar filling? Or only when "
 "you use it, like nitrous or a charge? Ferret looks for it differently."
@@ -2418,11 +2463,11 @@ msgstr ""
 "заполняется? Или только когда вы его используете, как нитро или заряд? "
 "Ferret ищет это по-разному."
 
-#: src/gui/find.rs:2097
+#: src/gui/find.rs:2134
 msgid "Is it moving now?"
 msgstr "Оно сейчас меняется?"
 
-#: src/gui/find.rs:2099
+#: src/gui/find.rs:2136
 msgid ""
 "Press It's Moving while it changes on its own (a ring counting, a bar "
 "filling or draining), and It's Still while it doesn't. Ferret reads the game "
@@ -2434,11 +2479,11 @@ msgstr ""
 "каждые 2 секунды. Горячие клавиши работают прямо в игре (кнопка с "
 "клавиатурой вверху показывает их)."
 
-#: src/gui/find.rs:2105
+#: src/gui/find.rs:2142
 msgid "Use it, then say what it did"
 msgstr "Используйте его, затем скажите, что произошло"
 
-#: src/gui/find.rs:2107
+#: src/gui/find.rs:2144
 msgid ""
 "Use it in the game, then press Went Down or Went Up. Press Same while it "
 "hasn't changed: that rules out more too. The hotkeys work from inside the "
@@ -2449,37 +2494,37 @@ msgstr ""
 "Горячие клавиши работают прямо из игры (кнопка с клавиатурой вверху "
 "показывает их)."
 
-#: src/gui/find.rs:2127
+#: src/gui/find.rs:2164
 msgid "Looking for what went down"
 msgstr "Поиск того, что уменьшилось"
 
-#: src/gui/find.rs:2128
+#: src/gui/find.rs:2165
 msgid "Looking for what went up"
 msgstr "Поиск того, что увеличилось"
 
-#: src/gui/find.rs:2129
+#: src/gui/find.rs:2166
 msgid "Looking for what stayed the same"
 msgstr "Поиск того, что осталось прежним"
 
-#: src/gui/find.rs:2130
+#: src/gui/find.rs:2167
 msgid "Looking for what changed"
 msgstr "Поиск того, что изменилось"
 
-#: src/gui/find.rs:2132
+#: src/gui/find.rs:2169
 msgid "A moment."
 msgstr "Секунду."
 
-#: src/gui/find.rs:2152
+#: src/gui/find.rs:2189
 msgid "Nothing to rule out yet"
 msgstr "Пока нечего исключать"
 
-#: src/gui/find.rs:2153
+#: src/gui/find.rs:2190
 msgid "Use it in the game first, then press Went Down or Went Up."
 msgstr ""
 "Сначала используйте его в игре, затем нажмите «Уменьшилось» или "
 "«Увеличилось»."
 
-#: src/gui/find.rs:2163
+#: src/gui/find.rs:2200
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on: change it in the game and say what it did."
@@ -2487,14 +2532,14 @@ msgstr ""
 "Попробуйте: Ferret запишет туда число, и вы увидите, изменится ли игра. Или "
 "продолжайте: измените его в игре и скажите, что произошло."
 
-#: src/gui/find.rs:2164
+#: src/gui/find.rs:2201
 msgid ""
 "Try them one by one, or go on: change it in the game and say what it did."
 msgstr ""
 "Попробуйте их по одному или продолжайте: измените его в игре и скажите, что "
 "произошло."
 
-#: src/gui/find.rs:2165
+#: src/gui/find.rs:2202
 msgid ""
 "Go on: change it in the game, then press Went Down or Went Up. Press Same "
 "while it hasn't changed: that rules out more too."
@@ -2503,12 +2548,12 @@ msgstr ""
 "«Увеличилось». Нажимайте «То же», пока оно не изменилось: это тоже исключает "
 "лишнее."
 
-#: src/gui/find.rs:2174 src/gui/find.rs:2239
+#: src/gui/find.rs:2211 src/gui/find.rs:2276
 msgid "Choose Something with no number in Ferret's Find Value tab first."
 msgstr ""
 "Сначала выберите «Что-то без числа» во вкладке «Найти значение» в Ferret."
 
-#: src/gui/find.rs:2177
+#: src/gui/find.rs:2214
 msgid ""
 "This search goes by It's Moving and It's Still. Start Over in Ferret to "
 "search the other way."
@@ -2516,11 +2561,11 @@ msgstr ""
 "Этот поиск идёт через «Меняется» и «Не меняется». Нажмите «Начать заново» в "
 "Ferret, чтобы искать по-другому."
 
-#: src/gui/find.rs:2180 src/gui/find.rs:2245
+#: src/gui/find.rs:2217 src/gui/find.rs:2282
 msgid "Ferret is still busy with the last one. Try again in a moment."
 msgstr "Ferret ещё занят предыдущим шагом. Попробуйте через минуту."
 
-#: src/gui/find.rs:2228
+#: src/gui/find.rs:2265
 msgid ""
 "Try it: Ferret writes a number there, and you see whether the game changes. "
 "Or go on with It's Moving and It's Still."
@@ -2528,11 +2573,11 @@ msgstr ""
 "Попробуйте его: Ferret запишет туда число, а вы посмотрите, изменится ли что-"
 "то в игре. Или продолжайте с «Меняется» и «Не меняется»."
 
-#: src/gui/find.rs:2229
+#: src/gui/find.rs:2266
 msgid "Try them one by one, or go on with It's Moving and It's Still."
 msgstr "Попробуйте их по одному или продолжайте с «Меняется» и «Не меняется»."
 
-#: src/gui/find.rs:2230
+#: src/gui/find.rs:2267
 msgid ""
 "Go on with It's Moving and It's Still: every time it starts or stops rules "
 "out more."
@@ -2540,7 +2585,7 @@ msgstr ""
 "Продолжайте с «Меняется» и «Не меняется»: каждый старт или остановка "
 "отсеивает больше."
 
-#: src/gui/find.rs:2242
+#: src/gui/find.rs:2279
 msgid ""
 "This search goes by Went Down, Went Up and Same. Start Over in Ferret to "
 "search the other way."
@@ -2548,12 +2593,12 @@ msgstr ""
 "Этот поиск идёт через «Уменьшилось», «Увеличилось» и «То же». Нажмите "
 "«Начать заново» в Ferret, чтобы искать по-другому."
 
-#: src/gui/find.rs:2263
+#: src/gui/find.rs:2300
 #, rust-format
 msgid "{d} isn't learned yet"
 msgstr "Цифра {d} ещё не выучена"
 
-#: src/gui/find.rs:2271
+#: src/gui/find.rs:2308
 #, rust-format
 msgid "{n} learned shape of {d}"
 msgid_plural "{n} learned shapes of {d}"
@@ -2561,12 +2606,12 @@ msgstr[0] "{n} выученная форма цифры {d}"
 msgstr[1] "{n} выученные формы цифры {d}"
 msgstr[2] "{n} выученных форм цифры {d}"
 
-#: src/gui/find.rs:2272
+#: src/gui/find.rs:2309
 #, rust-format
 msgid "Forget {d}"
 msgstr "Забыть {d}"
 
-#: src/gui/find.rs:2282
+#: src/gui/find.rs:2319
 #, rust-format
 msgid ""
 "{n} learned shape of {d}.\n"
@@ -2589,7 +2634,7 @@ msgstr[2] ""
 "Забудьте их, если они неправильно читают числа,\n"
 "затем введите число с {d}, чтобы выучить заново."
 
-#: src/gui/find.rs:2301
+#: src/gui/find.rs:2338
 msgid ""
 "None yet: the general reader reads the numbers. Confirming or typing the "
 "number the game shows teaches Ferret its digits."
@@ -2597,11 +2642,11 @@ msgstr ""
 "Пока нет: числа читает общий распознаватель. Подтверждая или вводя число, "
 "которое показывает игра, вы учите Ferret её цифрам."
 
-#: src/gui/find.rs:2302
+#: src/gui/find.rs:2339
 msgid "All ten: Ferret reads the game's numbers with these first."
 msgstr "Все десять: Ferret сначала читает числа игры по ним."
 
-#: src/gui/find.rs:2304
+#: src/gui/find.rs:2341
 #, rust-format
 msgid ""
 "Missing {digits}: the general reader fills in. Type a number that has it "
@@ -2619,19 +2664,19 @@ msgstr[2] ""
 "Не хватает {digits}: их заменяет общий распознаватель. Введите число, где "
 "они встречаются по одному разу."
 
-#: src/gui/find.rs:2316
+#: src/gui/find.rs:2353
 msgid "Ferret puts back any test values it wrote first."
 msgstr "Ferret сначала вернёт все записанные им тестовые значения."
 
-#: src/gui/find.rs:2317
+#: src/gui/find.rs:2354
 msgid "Stopping…"
 msgstr "Остановка…"
 
-#: src/gui/find.rs:2330
+#: src/gui/find.rs:2367
 msgid "Pick the number in Ferret's Find Value tab first."
 msgstr "Сначала выберите число во вкладке «Найти значение» в Ferret."
 
-#: src/gui/find.rs:2338
+#: src/gui/find.rs:2375
 msgid ""
 "Scan Again works once a search has places to check and a number is picked or "
 "typed."
@@ -2639,13 +2684,13 @@ msgstr ""
 "«Сканировать снова» работает, когда у поиска есть места для проверки и число "
 "выбрано или введено."
 
-#: src/gui/find.rs:2395
+#: src/gui/find.rs:2435
 msgid "No matches yet. Click Start, or type the number the game shows."
 msgstr ""
 "Совпадений пока нет. Нажмите «Старт» или введите число, которое показывает "
 "игра."
 
-#: src/gui/find.rs:2397
+#: src/gui/find.rs:2437
 #, rust-format
 msgid "{n} place matches. Click Start, or type the number the game shows."
 msgid_plural ""
@@ -2660,55 +2705,55 @@ msgstr[2] ""
 "Подходят {n} мест. Нажмите «Старт» или введите число, которое показывает "
 "игра."
 
-#: src/gui/find.rs:2404
+#: src/gui/find.rs:2444
 #, rust-format
 msgid "Redid {step}"
 msgstr "Повторено: {step}"
 
-#: src/gui/find.rs:2405
+#: src/gui/find.rs:2445
 #, rust-format
 msgid "Undid {step}"
 msgstr "Отменено: {step}"
 
-#: src/gui/find.rs:2434
+#: src/gui/find.rs:2474
 msgid "Capturing the game's next window…"
 msgstr "Захват следующего окна игры…"
 
-#: src/gui/find.rs:2435
+#: src/gui/find.rs:2475
 msgid "Pick the game window in your desktop's window picker…"
 msgstr "Выберите окно игры в окне выбора вашего рабочего окружения…"
 
-#: src/gui/find.rs:2452
+#: src/gui/find.rs:2492
 msgid "No box picked"
 msgstr "Рамка не выбрана"
 
-#: src/gui/find.rs:2452
+#: src/gui/find.rs:2492
 msgid "Type the number the game holds below, or click one in the picture."
 msgstr ""
 "Введите ниже число, которое хранит игра, или нажмите на число на изображении."
 
-#: src/gui/find.rs:2523 src/gui/values.rs:594
+#: src/gui/find.rs:2563 src/gui/values.rs:594
 msgid "New value"
 msgstr "Новое значение"
 
-#: src/gui/find.rs:2524
+#: src/gui/find.rs:2564
 msgid "Try"
 msgstr "Попробовать"
 
-#: src/gui/find.rs:2525
+#: src/gui/find.rs:2565
 msgid "Use This One"
 msgstr "Использовать это"
 
-#: src/gui/find.rs:2546
+#: src/gui/find.rs:2586
 msgid "Not this one"
 msgstr "Не это"
 
-#: src/gui/find.rs:2588
+#: src/gui/find.rs:2628
 #, rust-format
 msgid "Does the game show {v} now?"
 msgstr "Игра теперь показывает {v}?"
 
-#: src/gui/find.rs:2590
+#: src/gui/find.rs:2630
 msgid ""
 "Look at it in the game. Some games only redraw a number when they change it "
 "themselves: if it still shows the old number, change it in the game once and "
@@ -2718,7 +2763,7 @@ msgstr ""
 "его меняют: если там всё ещё старое число, измените его в игре один раз и "
 "посмотрите снова."
 
-#: src/gui/find.rs:2629
+#: src/gui/find.rs:2669
 #, rust-format
 msgid "The place didn't show it"
 msgid_plural "None of the {n} places showed it"
@@ -2726,7 +2771,7 @@ msgstr[0] "Ни одно из {n} места этого не показало"
 msgstr[1] "Ни одно из {n} мест этого не показало"
 msgstr[2] "Ни одно из {n} мест этого не показало"
 
-#: src/gui/find.rs:2633
+#: src/gui/find.rs:2673
 #, rust-format
 msgid ""
 "{n} place still matches. Some games only redraw a number when they change it "
@@ -2749,12 +2794,12 @@ msgstr[2] ""
 "когда сами его меняют: попробуйте снова или продолжите и дайте числу снова "
 "измениться в игре."
 
-#: src/gui/find.rs:2649
+#: src/gui/find.rs:2689
 #, rust-format
 msgid "Place {i} of {n}: try a number there"
 msgstr "Место {i} из {n}: попробуйте туда число"
 
-#: src/gui/find.rs:2653
+#: src/gui/find.rs:2693
 #, rust-format
 msgid ""
 "It holds {value} now ({what}). Ferret writes the number you try there and "
@@ -2763,16 +2808,16 @@ msgstr ""
 "Сейчас там {value} ({what}). Ferret запишет туда число, которое вы пробуете, "
 "и спросит, показывает ли его игра."
 
-#: src/gui/find.rs:2677
+#: src/gui/find.rs:2717
 msgid "Type the number to write there, for example 500."
 msgstr "Введите число, которое будет туда записано, например 500."
 
-#: src/gui/find.rs:2683
+#: src/gui/find.rs:2723
 #, rust-format
 msgid "Trying {v} at place {i}"
 msgstr "Пробуем {v} в месте {i}"
 
-#: src/gui/find.rs:2684
+#: src/gui/find.rs:2724
 msgid ""
 "Ferret checks that the game keeps it. If the game puts its own number back "
 "at once, that place isn't it."
@@ -2780,15 +2825,15 @@ msgstr ""
 "Ferret проверяет, что игра его сохраняет. Если игра сразу возвращает своё "
 "число, это не то место."
 
-#: src/gui/find.rs:2698
+#: src/gui/find.rs:2738
 msgid "Taking it…"
 msgstr "Выбираем…"
 
-#: src/gui/find.rs:2703
+#: src/gui/find.rs:2743
 msgid "Putting its old number back…"
 msgstr "Возвращаем старое число…"
 
-#: src/gui/find.rs:2718
+#: src/gui/find.rs:2758
 #, rust-format
 msgid "{n} place left: Ferret can't tell which one it is"
 msgid_plural "{n} places left: Ferret can't tell which one it is"
@@ -2796,16 +2841,16 @@ msgstr[0] "Осталось {n} место: Ferret не может опреде�
 msgstr[1] "Осталось {n} места: Ferret не может определить, какое"
 msgstr[2] "Осталось {n} мест: Ferret не может определить, какое"
 
-#: src/gui/find.rs:2744 src/gui/guide.rs:450 src/gui/guide.rs:721
+#: src/gui/find.rs:2784 src/gui/guide.rs:450 src/gui/guide.rs:721
 #: src/gui/guide.rs:726
 msgid "Now change the number in the game"
 msgstr "Теперь измените число в игре"
 
-#: src/gui/find.rs:2744
+#: src/gui/find.rs:2784
 msgid "Then type the new number below."
 msgstr "Затем введите ниже новое число."
 
-#: src/gui/find.rs:2802
+#: src/gui/find.rs:2844
 msgid ""
 "Ferret is working out how the game gets to it (about 10 seconds). Don't "
 "change it in the game yet."
@@ -2813,12 +2858,12 @@ msgstr ""
 "Ferret выясняет, как игра добирается до него (около 10 секунд). Пока не "
 "меняйте его в игре."
 
-#: src/gui/find.rs:2803
+#: src/gui/find.rs:2845
 #, rust-format
 msgid "Saving {name}"
 msgstr "Сохранение {name}"
 
-#: src/gui/find.rs:2810
+#: src/gui/find.rs:2853
 #, rust-format
 msgid ""
 "Saved {name} for this run. Java game: Ferret only shows it, and can't find "
@@ -2827,7 +2872,7 @@ msgstr ""
 "{name} сохранено на этот запуск. Игра на Java: Ferret только показывает его "
 "и пока не может найти его после перезапуска."
 
-#: src/gui/find.rs:2814
+#: src/gui/find.rs:2857
 #, rust-format
 msgid ""
 "Saved {name}. If it's wrong after restarting the game, find it again and "
@@ -2836,12 +2881,12 @@ msgstr ""
 "{name} сохранено. Если после перезапуска игры оно окажется неверным, найдите "
 "его снова и сохраните как {name}."
 
-#: src/gui/find.rs:2826 src/gui/find.rs:2829
+#: src/gui/find.rs:2890 src/gui/find.rs:2893
 #, rust-format
 msgid "Saved {name}"
 msgstr "{name} сохранено"
 
-#: src/gui/find.rs:2830
+#: src/gui/find.rs:2894
 msgid ""
 "It's in the Values tab: set it or keep it in a range there. Click another "
 "number here to find more."
@@ -2849,7 +2894,7 @@ msgstr ""
 "Оно во вкладке «Значения»: там его можно задать или удерживать в диапазоне. "
 "Нажмите здесь на другое число, чтобы найти ещё."
 
-#: src/gui/find.rs:2837
+#: src/gui/find.rs:2901
 #, rust-format
 msgid ""
 "New searches look first in places shaped like earlier finds ({places}). If "
@@ -2858,11 +2903,11 @@ msgstr ""
 "Новые поиски сначала смотрят в местах, похожих на прошлые находки "
 "({places}). Если они раз за разом попадают не туда, забудьте их."
 
-#: src/gui/find.rs:2844
+#: src/gui/find.rs:2908
 msgid "Forget Where Earlier Finds Were?"
 msgstr "Забыть, где были прошлые находки?"
 
-#: src/gui/find.rs:2845
+#: src/gui/find.rs:2909
 msgid ""
 "New searches then look everywhere. Ferret learns again from the next values "
 "it finds. Saved values aren't affected."
@@ -2870,53 +2915,53 @@ msgstr ""
 "Тогда новые поиски будут искать везде. Ferret снова научится на следующих "
 "найденных значениях. Сохранённые значения не затрагиваются."
 
-#: src/gui/find.rs:2847
+#: src/gui/find.rs:2911
 msgid "Forget"
 msgstr "Забыть"
 
-#: src/gui/find.rs:2866
+#: src/gui/find.rs:2930
 #, rust-format
 msgid "Your saved values are found again: {names}"
 msgstr "Ваши сохранённые значения найдены снова: {names}"
 
-#: src/gui/find.rs:2872
+#: src/gui/find.rs:2936
 msgid "not found now"
 msgstr "сейчас не найдено"
 
-#: src/gui/find.rs:2874
+#: src/gui/find.rs:2938
 msgid "kept on"
 msgstr "удерживается включённым"
 
-#: src/gui/find.rs:2874
+#: src/gui/find.rs:2938
 msgid "kept off"
 msgstr "удерживается выключенным"
 
-#: src/gui/find.rs:2875
+#: src/gui/find.rs:2939
 #, rust-format
 msgid "kept at {n}"
 msgstr "удерживается на {n}"
 
-#: src/gui/find.rs:2876
+#: src/gui/find.rs:2940
 #, rust-format
 msgid "kept between {min} and {max}"
 msgstr "удерживается между {min} и {max}"
 
-#: src/gui/find.rs:2877
+#: src/gui/find.rs:2941
 #, rust-format
 msgid "kept at least {n}"
 msgstr "удерживается не меньше {n}"
 
-#: src/gui/find.rs:2878
+#: src/gui/find.rs:2942
 #, rust-format
 msgid "kept at most {n}"
 msgstr "удерживается не больше {n}"
 
-#: src/gui/find.rs:2927
+#: src/gui/find.rs:2991
 #, rust-format
 msgid "“{name}” is already saved (now {value}): saving replaces it."
 msgstr "«{name}» уже сохранено (сейчас {value}): сохранение заменит его."
 
-#: src/gui/find.rs:2929
+#: src/gui/find.rs:2993
 #, rust-format
 msgid ""
 "“{name}” is already saved (now {value}): saving replaces it. Its limit stays "
@@ -2925,11 +2970,11 @@ msgstr ""
 "«{name}» уже сохранено (сейчас {value}): сохранение заменит его. Его "
 "ограничение останется и будет действовать для этого ({limit})."
 
-#: src/gui/find.rs:2940 src/gui/find.rs:2961 src/gui/find.rs:2963
+#: src/gui/find.rs:3005 src/gui/find.rs:3026 src/gui/find.rs:3028
 msgid "Not saved"
 msgstr "Не сохранено"
 
-#: src/gui/find.rs:2959
+#: src/gui/find.rs:3024
 #, rust-format
 msgid "{why} The places it was picked from are listed again: try another one."
 msgstr ""
@@ -2977,11 +3022,11 @@ msgstr "Проверка"
 msgid "Hands off: don't change anything in the game yet"
 msgstr "Руки прочь: пока ничего не меняйте в игре"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:990
+#: src/gui/guide.rs:212 src/gui/mod.rs:999
 msgid "Click the number you want to find"
 msgstr "Нажмите на число, которое хотите найти"
 
-#: src/gui/guide.rs:212 src/gui/mod.rs:990
+#: src/gui/guide.rs:212 src/gui/mod.rs:999
 msgid "In the picture of your game below, or drag a box around it."
 msgstr "На изображении вашей игры ниже, или обведите его рамкой."
 
@@ -3343,6 +3388,44 @@ msgstr "{count}. Затем введите ниже новое число."
 msgid "{count}. Then type the new number in Ferret."
 msgstr "{count}. Затем введите новое число в Ferret."
 
+#: src/gui/guide.rs:737
+msgid "What number does the game show now?"
+msgstr "Какое число игра показывает сейчас?"
+
+#: src/gui/guide.rs:742
+msgid ""
+"The game changed one of the places. Type the new number below: Ferret checks "
+"that this place changed the same way."
+msgstr "Игра изменила одно из мест. Введите ниже новое число: Ferret проверит, что это место изменилось так же."
+
+#: src/gui/guide.rs:746
+msgid "Got it: one of the places changed"
+msgstr "Есть: одно из мест изменилось"
+
+#: src/gui/guide.rs:747
+msgid "Go back to Ferret and type the number the game shows now."
+msgstr "Вернитесь в Ferret и введите число, которое игра показывает сейчас."
+
+#: src/gui/guide.rs:758
+msgid "Ferret probably can't find this number"
+msgstr "Скорее всего, Ferret не сможет найти это число"
+
+#: src/gui/guide.rs:759
+msgid "Found nothing: new search"
+msgstr "Ничего не найдено: новый поиск"
+
+#: src/gui/guide.rs:762
+#, rust-format
+msgid ""
+"{why} You can go on with the new search ({count}): change the number in the "
+"game and type the new one. Or try another number."
+msgstr "{why} Можно продолжить новый поиск ({count}): измените число в игре и введите новое. Или попробуйте другое число."
+
+#: src/gui/guide.rs:763
+#, rust-format
+msgid "{why} {count}. Change the number in the game, then type the new one."
+msgstr "{why} {count}. Измените число в игре, затем введите новое."
+
 #: src/gui/hotkeys.rs:24
 msgid "Turn limits off or on"
 msgstr "Выключить или включить ограничения"
@@ -3430,16 +3513,16 @@ msgstr ""
 msgid "Set Up Hotkeys…"
 msgstr "Настроить горячие клавиши…"
 
-#: src/gui/mod.rs:236
+#: src/gui/mod.rs:240
 #, rust-format
 msgid "Ferret hit a bug and stopped: {what}"
 msgstr "Ferret столкнулся с ошибкой и остановился: {what}"
 
-#: src/gui/mod.rs:330 src/gui/mod.rs:343
+#: src/gui/mod.rs:334 src/gui/mod.rs:347
 msgid "Ferret Is Still Running"
 msgstr "Ferret всё ещё работает"
 
-#: src/gui/mod.rs:331 src/gui/mod.rs:344
+#: src/gui/mod.rs:335 src/gui/mod.rs:348
 #, rust-format
 msgid ""
 "It keeps {values} in range while you play, and quits when the game does."
@@ -3447,43 +3530,43 @@ msgstr ""
 "Он удерживает {values} в диапазоне, пока вы играете, и закроется вместе с "
 "игрой."
 
-#: src/gui/mod.rs:332 src/gui/mod.rs:346 src/gui/mod.rs:646 src/gui/mod.rs:661
-#: src/gui/mod.rs:682 src/gui/mod.rs:696 src/gui/share.rs:69
+#: src/gui/mod.rs:336 src/gui/mod.rs:350 src/gui/mod.rs:650 src/gui/mod.rs:665
+#: src/gui/mod.rs:686 src/gui/mod.rs:700 src/gui/share.rs:69
 msgid "Quit Ferret"
 msgstr "Закрыть Ferret"
 
-#: src/gui/mod.rs:382
+#: src/gui/mod.rs:386
 #, rust-format
 msgid "To keep {values} in range while you play"
 msgstr "Чтобы удерживать {values} в диапазоне, пока вы играете"
 
-#: src/gui/mod.rs:409
+#: src/gui/mod.rs:413
 #, rust-format
 msgid "Keeping {values} in range"
 msgstr "Удерживает {values} в диапазоне"
 
-#: src/gui/mod.rs:431 src/gui/mod.rs:432 src/gui/mod.rs:434 src/gui/mod.rs:435
-#: src/gui/mod.rs:436 src/gui/mod.rs:437
+#: src/gui/mod.rs:435 src/gui/mod.rs:436 src/gui/mod.rs:438 src/gui/mod.rs:439
+#: src/gui/mod.rs:440 src/gui/mod.rs:441
 msgid "Can't search yet"
 msgstr "Пока нельзя искать"
 
-#: src/gui/mod.rs:431 src/gui/mod.rs:434
+#: src/gui/mod.rs:435 src/gui/mod.rs:438
 msgid "Open the game in Ferret first."
 msgstr "Сначала откройте игру в Ferret."
 
-#: src/gui/mod.rs:433
+#: src/gui/mod.rs:437
 msgid "Can't scan again yet"
 msgstr "Пока нельзя сканировать снова"
 
-#: src/gui/mod.rs:512
+#: src/gui/mod.rs:516
 msgid "Allow With Your Password"
 msgstr "Разрешить с паролем"
 
-#: src/gui/mod.rs:545 src/gui/tips.rs:103
+#: src/gui/mod.rs:549 src/gui/tips.rs:103
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/gui/mod.rs:563
+#: src/gui/mod.rs:567
 msgid ""
 "Only change values while you play alone and offline. If anti-cheat starts in "
 "the game, Ferret lets go of it at once."
@@ -3491,12 +3574,12 @@ msgstr ""
 "Меняйте значения, только когда играете один и офлайн. Если в игре запустится "
 "античит, Ferret сразу её отпустит."
 
-#: src/gui/mod.rs:566
+#: src/gui/mod.rs:570
 #, rust-format
 msgid "{name} has online features"
 msgstr "У {name} есть сетевые функции"
 
-#: src/gui/mod.rs:580
+#: src/gui/mod.rs:584
 #, rust-format
 msgid ""
 "{name} uses {scrambler}, which keeps its numbers scrambled in memory. Ferret "
@@ -3508,21 +3591,21 @@ msgstr ""
 "которые он находит, — приманки, которые игра восстанавливает, и игра может "
 "заметить их изменение."
 
-#: src/gui/mod.rs:586
+#: src/gui/mod.rs:590
 #, rust-format
 msgid "{name} hides its numbers"
 msgstr "{name} прячет свои числа"
 
-#: src/gui/mod.rs:640
+#: src/gui/mod.rs:644
 msgid "Valve Anti-Cheat"
 msgstr "Valve Anti-Cheat"
 
-#: src/gui/mod.rs:644
+#: src/gui/mod.rs:648
 #, rust-format
 msgid "{game} has anti-cheat"
 msgstr "В {game} есть античит"
 
-#: src/gui/mod.rs:645
+#: src/gui/mod.rs:649
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while you play it."
@@ -3530,12 +3613,12 @@ msgstr ""
 "Некоторые античиты ищут программы для читов на всём компьютере. Закройте "
 "Ferret, пока играете."
 
-#: src/gui/mod.rs:654
+#: src/gui/mod.rs:658
 #, rust-format
 msgid "Quit Ferret While You Play {game}?"
 msgstr "Закрыть Ferret, пока вы играете в {game}?"
 
-#: src/gui/mod.rs:656
+#: src/gui/mod.rs:660
 #, rust-format
 msgid ""
 "{game} runs {anticheat}. Some anti-cheat looks for cheat tools anywhere on "
@@ -3548,16 +3631,16 @@ msgstr ""
 "Ferret не откроет эту игру, но безопаснее всего закрыть Ferret, пока вы в "
 "неё играете."
 
-#: src/gui/mod.rs:661 src/gui/mod.rs:696
+#: src/gui/mod.rs:665 src/gui/mod.rs:700
 msgid "Keep Ferret Open"
 msgstr "Оставить Ferret открытым"
 
-#: src/gui/mod.rs:680
+#: src/gui/mod.rs:684
 #, rust-format
 msgid "{anticheat} is running"
 msgstr "Запущен {anticheat}"
 
-#: src/gui/mod.rs:681
+#: src/gui/mod.rs:685
 msgid ""
 "Some anti-cheat looks for cheat tools anywhere on your computer. Quit Ferret "
 "while it runs."
@@ -3565,12 +3648,12 @@ msgstr ""
 "Некоторые античиты ищут программы для читов на всём компьютере. Закройте "
 "Ferret, пока он работает."
 
-#: src/gui/mod.rs:690
+#: src/gui/mod.rs:694
 #, rust-format
 msgid "Quit Ferret While {anticheat} Runs?"
 msgstr "Закрыть Ferret, пока работает {anticheat}?"
 
-#: src/gui/mod.rs:692
+#: src/gui/mod.rs:696
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Some anti-cheat looks for cheat "
@@ -3583,35 +3666,35 @@ msgstr ""
 "них банить. Ferret не откроет ни одну игру, пока он работает, но безопаснее "
 "всего закрыть Ferret."
 
-#: src/gui/mod.rs:716
+#: src/gui/mod.rs:720
 #, rust-format
 msgid "{name} started again: opening it"
 msgstr "{name} снова запущена: открываем"
 
-#: src/gui/mod.rs:738
+#: src/gui/mod.rs:742
 #, rust-format
 msgid "Process {pid}"
 msgstr "Процесс {pid}"
 
-#: src/gui/mod.rs:740
+#: src/gui/mod.rs:744
 #, rust-format
 msgid "Steam app {id}"
 msgstr "Приложение Steam {id}"
 
-#: src/gui/mod.rs:753
+#: src/gui/mod.rs:757
 msgid "Needs your password"
 msgstr "Нужен ваш пароль"
 
-#: src/gui/mod.rs:754
+#: src/gui/mod.rs:758
 msgid "Blocked by your system until it restarts"
 msgstr "Заблокировано системой до перезагрузки"
 
-#: src/gui/mod.rs:761
+#: src/gui/mod.rs:765
 #, rust-format
 msgid "{anticheat} is running. Ferret won't attach while anti-cheat runs."
 msgstr "Запущен {anticheat}. Ferret не подключается, пока работает античит."
 
-#: src/gui/mod.rs:763
+#: src/gui/mod.rs:767
 #, rust-format
 msgid ""
 "{anticheat} is running on your computer. Ferret won't attach to any game "
@@ -3620,11 +3703,11 @@ msgstr ""
 "На вашем компьютере работает {anticheat}. Ferret не подключается ни к одной "
 "игре, пока он работает."
 
-#: src/gui/mod.rs:765
+#: src/gui/mod.rs:769
 msgid "Online-only game. Ferret won't attach to online games."
 msgstr "Только сетевая игра. Ferret не подключается к сетевым играм."
 
-#: src/gui/mod.rs:767
+#: src/gui/mod.rs:771
 msgid ""
 "Uses Valve Anti-Cheat. Ferret won't attach to it. Source games started with "
 "-insecure in their launch options are allowed."
@@ -3632,7 +3715,7 @@ msgstr ""
 "Использует Valve Anti-Cheat. Ferret к ней не подключается. Игры на Source, "
 "запущенные с -insecure в параметрах запуска, разрешены."
 
-#: src/gui/mod.rs:770
+#: src/gui/mod.rs:774
 msgid ""
 "This game flags edited characters when they go online. Ferret won't attach "
 "to it."
@@ -3640,30 +3723,30 @@ msgstr ""
 "Эта игра помечает изменённых персонажей, когда они выходят в сеть. Ferret к "
 "ней не подключается."
 
-#: src/gui/mod.rs:779
+#: src/gui/mod.rs:783
 msgid "Online features"
 msgstr "Сетевые функции"
 
-#: src/gui/mod.rs:800 src/gui/phase.rs:44
+#: src/gui/mod.rs:804 src/gui/phase.rs:44
 #, rust-format
 msgid "Opening {game}…"
 msgstr "Открываем {game}…"
 
-#: src/gui/mod.rs:879
+#: src/gui/mod.rs:883
 #, rust-format
 msgid "{name} closed. Ferret opens it again when it starts."
 msgstr "{name} закрылась. Ferret откроет её снова, когда она запустится."
 
-#: src/gui/mod.rs:880
+#: src/gui/mod.rs:884
 #, rust-format
 msgid "{name} closed"
 msgstr "{name} закрылась"
 
-#: src/gui/mod.rs:880
+#: src/gui/mod.rs:884
 msgid "Ferret opens it again when it starts."
 msgstr "Ferret откроет её снова, когда она запустится."
 
-#: src/gui/mod.rs:886
+#: src/gui/mod.rs:890
 #, rust-format
 msgid ""
 "Ferret's helper stopped and started again. {name} keeps its values in range; "
@@ -3672,19 +3755,19 @@ msgstr ""
 "Вспомогательная программа Ferret остановилась и запустилась снова. {name} по-"
 "прежнему держит значения в пределах; поиск начинается заново."
 
-#: src/gui/mod.rs:895 src/gui/mod.rs:906
+#: src/gui/mod.rs:899 src/gui/mod.rs:910
 #, rust-format
 msgid "Ferret let go of {name}"
 msgstr "Ferret отпустил {name}"
 
-#: src/gui/mod.rs:895
+#: src/gui/mod.rs:899
 #, rust-format
 msgid "Ferret's helper stopped, and the new one couldn't open the game: {why}"
 msgstr ""
 "Вспомогательная программа Ferret остановилась, а новая не смогла открыть "
 "игру: {why}"
 
-#: src/gui/mod.rs:909
+#: src/gui/mod.rs:913
 #, rust-format
 msgid ""
 "{anticheat} started in {name}. Ferret stopped keeping values in range and "
@@ -3693,7 +3776,7 @@ msgstr ""
 "В {name} запустился {anticheat}. Ferret перестал удерживать значения в "
 "диапазоне и ничего не будет менять в игре, пока работает античит."
 
-#: src/gui/mod.rs:915
+#: src/gui/mod.rs:919
 #, rust-format
 msgid ""
 "{anticheat} started on your computer. Ferret stopped keeping values in range "
@@ -3703,164 +3786,169 @@ msgstr ""
 "значения в диапазоне и ничего не будет менять в {name}, пока работает "
 "античит."
 
-#: src/gui/mod.rs:977
+#: src/gui/mod.rs:981
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/gui/mod.rs:985
+#: src/gui/mod.rs:989
+#, rust-format
+msgid "{name} wasn't saved: you went on before Ferret was done."
+msgstr "Значение {name} не сохранено: вы продолжили раньше, чем Ferret закончил."
+
+#: src/gui/mod.rs:994
 msgid "More like this"
 msgstr "Ещё такие же"
 
-#: src/gui/mod.rs:986
+#: src/gui/mod.rs:995
 msgid "Nothing saved"
 msgstr "Ничего не сохранено"
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1008
 msgid "Limits on"
 msgstr "Ограничения включены"
 
-#: src/gui/mod.rs:999
+#: src/gui/mod.rs:1008
 #, rust-format
 msgid "Ferret keeps {values} in range again."
 msgstr "Ferret снова удерживает {values} в диапазоне."
 
-#: src/gui/mod.rs:1000
+#: src/gui/mod.rs:1009
 msgid "Limits off"
 msgstr "Ограничения выключены"
 
-#: src/gui/mod.rs:1000
+#: src/gui/mod.rs:1009
 #, rust-format
 msgid "{values} can change freely until you turn limits on again."
 msgstr ""
 "{values} может свободно меняться, пока вы снова не включите ограничения."
 
-#: src/gui/mod.rs:1008
+#: src/gui/mod.rs:1017
 msgid "Limits"
 msgstr "Ограничения"
 
-#: src/gui/mod.rs:1027
+#: src/gui/mod.rs:1036
 msgid "Ferret Can't Open This Game"
 msgstr "Ferret не может открыть эту игру"
 
-#: src/gui/mod.rs:1049
+#: src/gui/mod.rs:1058
 msgid "Running games"
 msgstr "Запущенные игры"
 
-#: src/gui/mod.rs:1050
+#: src/gui/mod.rs:1059
 msgid "Pick the game to attach to. Ferret only works with single-player games."
 msgstr ""
 "Выберите игру для подключения. Ferret работает только с одиночными играми."
 
-#: src/gui/mod.rs:1070
+#: src/gui/mod.rs:1079
 msgid "No Games Running"
 msgstr "Нет запущенных игр"
 
-#: src/gui/mod.rs:1071
+#: src/gui/mod.rs:1080
 msgid "Start a game and it shows up here."
 msgstr "Запустите игру, и она появится здесь."
 
-#: src/gui/mod.rs:1380
+#: src/gui/mod.rs:1390
 msgid "Values"
 msgstr "Значения"
 
-#: src/gui/mod.rs:1381
+#: src/gui/mod.rs:1391
 msgid "Find Value"
 msgstr "Найти значение"
 
-#: src/gui/mod.rs:1383
+#: src/gui/mod.rs:1393
 msgid "Browse"
 msgstr "Обзор"
 
-#: src/gui/mod.rs:1435
+#: src/gui/mod.rs:1445
 msgid "Game"
 msgstr "Игра"
 
-#: src/gui/mod.rs:1441
+#: src/gui/mod.rs:1451
 msgid "Ferret Could Not Start"
 msgstr "Ferret не удалось запустить"
 
-#: src/gui/mod.rs:1444
+#: src/gui/mod.rs:1454
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/gui/mod.rs:1666
+#: src/gui/mod.rs:1676
 #, rust-format
 msgid "{names} and {last}"
 msgstr "{names} и {last}"
 
-#: src/gui/mod.rs:1694
+#: src/gui/mod.rs:1704
 msgid "GameMaker number"
 msgstr "Число GameMaker"
 
-#: src/gui/mod.rs:1695
+#: src/gui/mod.rs:1705
 msgid "Lua number"
 msgstr "Число Lua"
 
-#: src/gui/mod.rs:1696
+#: src/gui/mod.rs:1706
 msgid "Python number"
 msgstr "Число Python"
 
-#: src/gui/mod.rs:1697
+#: src/gui/mod.rs:1707
 msgid "JavaScript whole number"
 msgstr "Целое число JavaScript"
 
-#: src/gui/mod.rs:1698
+#: src/gui/mod.rs:1708
 msgid "on/off flag"
 msgstr "флаг вкл./выкл."
 
-#: src/gui/mod.rs:1699
+#: src/gui/mod.rs:1709
 msgid "JavaScript on/off flag"
 msgstr "флаг вкл./выкл. JavaScript"
 
-#: src/gui/mod.rs:1700
+#: src/gui/mod.rs:1710
 msgid "Lua on/off flag"
 msgstr "флаг вкл./выкл. Lua"
 
-#: src/gui/mod.rs:1701
+#: src/gui/mod.rs:1711
 msgid "Python on/off flag"
 msgstr "флаг вкл./выкл. Python"
 
-#: src/gui/mod.rs:1702
+#: src/gui/mod.rs:1712
 msgid "1-byte whole number"
 msgstr "1-байтовое целое число"
 
-#: src/gui/mod.rs:1703
+#: src/gui/mod.rs:1713
 msgid "8-byte whole number"
 msgstr "8-байтовое целое число"
 
-#: src/gui/mod.rs:1704
+#: src/gui/mod.rs:1714
 msgid "JavaScript number"
 msgstr "число JavaScript"
 
-#: src/gui/mod.rs:1711
+#: src/gui/mod.rs:1721
 msgid "On"
 msgstr "Включено"
 
-#: src/gui/mod.rs:1712 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/mod.rs:1722 src/gui/values.rs:114 src/gui/values.rs:139
 #: src/gui/values.rs:645
 msgid "Off"
 msgstr "Выключено"
 
-#: src/gui/mod.rs:1721
+#: src/gui/mod.rs:1731
 #, rust-format
 msgid "at most {max}"
 msgstr "не больше {max}"
 
-#: src/gui/mod.rs:1722
+#: src/gui/mod.rs:1732
 #, rust-format
 msgid "at least {min}"
 msgstr "не меньше {min}"
 
-#: src/gui/mod.rs:1723
+#: src/gui/mod.rs:1733
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "между {min} и {max}"
 
-#: src/gui/mod.rs:1724
+#: src/gui/mod.rs:1734
 msgid "unlimited"
 msgstr "без ограничений"
 
-#: src/gui/mod.rs:1730
+#: src/gui/mod.rs:1740
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
@@ -3868,16 +3956,16 @@ msgstr[0] "{n} вид мест"
 msgstr[1] "{n} вида мест"
 msgstr[2] "{n} видов мест"
 
-#: src/gui/mod.rs:1737
+#: src/gui/mod.rs:1747
 msgid "It can be played with other people."
 msgstr "В неё можно играть с другими людьми."
 
-#: src/gui/mod.rs:1740
+#: src/gui/mod.rs:1750
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "В комплекте с ней идёт {anticheat}, который сейчас не запущен."
 
-#: src/gui/mod.rs:1744
+#: src/gui/mod.rs:1754
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3885,12 +3973,12 @@ msgstr ""
 "Издатель помечает учётные записи с изменёнными сохранениями: помеченную "
 "учётную запись могут не пускать в таблицы лидеров, события или кооператив."
 
-#: src/gui/mod.rs:1749
+#: src/gui/mod.rs:1759
 msgid "Its scores go on online leaderboards that other players see."
 msgstr ""
 "Её результаты попадают в онлайн-таблицы лидеров, которые видят другие игроки."
 
-#: src/gui/mod.rs:1753
+#: src/gui/mod.rs:1763
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
@@ -4842,9 +4930,6 @@ msgstr "подпись списка обновлений не соответст
 
 #~ msgid "Starting over"
 #~ msgstr "Начинаем заново"
-
-#~ msgid "Click Start, or type the number the game shows."
-#~ msgstr "Нажмите «Старт» или введите число, которое показывает игра."
 
 #~ msgid "Click a number in the picture, or type the number the game shows."
 #~ msgstr ""
