@@ -31,6 +31,7 @@ use crate::mono::player_like;
 use crate::names::Heap;
 use crate::ue::{Listed, ListedObject, MAX_LISTED};
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::io;
 use crate::mem::Mem;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
@@ -48,7 +49,15 @@ const MAX_ABC: usize = 64 << 20;
 const LIBRARIES: &[&str] = &[
     "flash.", "mx.", "spark.", "air.", "adobe.", "com.adobe.", "fl.", "avmplus", "__AS3__", "com.amanitadesign.", "com.greensock.",
     "caurina.", "com.freeactionscript.", "org.osmf.", "com.demonsters.", "com.junkbyte.", "nape.", "Box2D.", "starling.", "feathers.",
+    "box2D.", "openfl.", "lime.", "motion.", "com.newgrounds.",
 ];
+/// Engines games are made with: they hold the game's objects, so they are looked into, but their
+/// own numbers (cameras, listeners, collision boxes) are only under Show Everything.
+const ENGINES: &[&str] = &["com.stencyl.", "haxe."];
+/// Where an engine keeps the values the game's maker named (Stencyl's game attributes: a table
+/// from name to value): a class and its fields from there. First in the list. (Stencyl's
+/// `GameModel` has another such table: what a new game starts with.)
+const GAME_TABLES: &[(&str, &[&str])] = &[("com.stencyl.Engine", &["engine", "gameAttributes"])];
 
 // The 32-bit layout (avmplus's headers, MSVC, the shipped runtime's release build with its
 // debugger support: AIR 23).
@@ -120,6 +129,120 @@ const VEC_LEN: u64 = 28;
 const POS_SCRIPT: u8 = 2;
 /// Atom tags.
 const ATOM_OBJECT: u64 = 1;
+const ATOM_STRING: u64 = 2;
+const ATOM_BOOL: u64 = 5;
+const ATOM_INT: u64 = 6;
+const ATOM_DOUBLE: u64 = 7;
+const FALSE: u32 = 5;
+const TRUE: u32 = 13;
+/// The whole numbers an atom holds itself: 29 bits.
+const MOST: f64 = ((1 << 28) - 1) as f64;
+const LEAST: f64 = -((1 << 28) as f64);
+
+/// The number an atom holds: itself, or in the double it points to.
+fn number(mem: &Mem, a: u64) -> Option<f64> {
+    match a & 7 {
+        ATOM_INT => Some(f64::from(a as u32 as i32 >> 3)),
+        ATOM_DOUBLE if a > 7 => {
+            let b = read(mem, a & !7, 8)?;
+            Some(f64::from_le_bytes(b.try_into().ok()?)).filter(|d| d.is_finite())
+        }
+        _ => None,
+    }
+}
+
+/// A whole number as an atom, when it fits.
+fn whole(v: f64) -> Option<u32> {
+    (v.fract() == 0.0 && (LEAST..=MOST).contains(&v)).then_some(((v as i32) << 3) as u32 | ATOM_INT as u32)
+}
+
+/// The number an untyped field, an Array's element or a table's entry holds now.
+pub fn read_slot(mem: &Mem, slot: u64) -> Option<f64> {
+    number(mem, u(mem, slot)?)
+}
+
+/// The true or false it holds now.
+pub fn read_bool(mem: &Mem, slot: u64) -> Option<bool> {
+    match u(mem, slot)? as u32 {
+        FALSE => Some(false),
+        TRUE => Some(true),
+        _ => None,
+    }
+}
+
+/// Writes a number: a whole one as the atom itself, anything else into the double it points to.
+/// The VM shares doubles (`b = a`, and the constants in the game's code: `score = 0.5` points to
+/// the code's own 0.5), so that is refused where anything else points to the same one.
+pub fn write_slot(mem: &Mem, slot: u64, v: f64) -> io::Result<()> {
+    let refused = |why: &str| Err(io::Error::other(why.to_owned()));
+    let Some(have) = u(mem, slot) else { return refused("unreadable") };
+    if number(mem, have).is_none() {
+        return refused("not a Flash number now");
+    }
+    if let Some(w) = whole(v) {
+        return if u64::from(w) == have { Ok(()) } else { mem.write_all_at(&w.to_le_bytes(), slot) };
+    }
+    if have & 7 == ATOM_DOUBLE {
+        if shared_double(mem, slot, have) {
+            return refused("the game shares this number with another one: only whole numbers up to 268 million can be written");
+        }
+        return mem.write_all_at(&v.to_le_bytes(), have & !7);
+    }
+    // The game keeps it whole now, and there is no double to write to.
+    let w = whole(v.round().clamp(LEAST, MOST)).unwrap_or(have as u32);
+    mem.write_all_at(&w.to_le_bytes(), slot)
+}
+
+/// Whether anything else points to a double. One found alone isn't looked into again for a while:
+/// a kept value is written many times a second, and this reads all of memory.
+fn shared_double(mem: &Mem, slot: u64, a: u64) -> bool {
+    const AGAIN: Duration = Duration::from_secs(10);
+    static ALONE: Mutex<Vec<(u64, u64, Instant)>> = Mutex::new(Vec::new());
+    let mut alone = ALONE.lock().unwrap();
+    alone.retain(|(_, _, t)| t.elapsed() < AGAIN);
+    if alone.iter().any(|(s, d, _)| (*s, *d) == (slot, a)) {
+        return false;
+    }
+    let Some((pid, Some(_), _)) = FOUND.lock().unwrap().clone() else { return true };
+    let Ok(heap) = Heap::new(pid, mem, W as usize) else { return true };
+    // The code's constants are pointed to without the tag.
+    if heap.referrers(&[a, a & !7]).into_iter().any(|r| r != slot) {
+        return true;
+    }
+    alone.push((slot, a, Instant::now()));
+    false
+}
+
+pub fn write_bool(mem: &Mem, slot: u64, on: bool) -> io::Result<()> {
+    if read_bool(mem, slot).is_none() {
+        return Err(io::Error::other("not a Flash true or false now"));
+    }
+    mem.write_all_at(&(if on { TRUE } else { FALSE }).to_le_bytes(), slot)
+}
+
+/// An InlineHashtable's pairs: {atoms, size:27 | log2 capacity + 1:5}, the atoms after one header
+/// word: a key, where its value is, and the value.
+fn table(mem: &Mem, at: u64) -> Option<Vec<(u64, u64, u64)>> {
+    // (Flags in the pointer's low bits.)
+    let (atoms, size) = (u(mem, at)? & !7, u(mem, at + 4)?);
+    let log = size >> 27;
+    if atoms == 0 || log == 0 || log > 20 {
+        return None;
+    }
+    let b = read(mem, atoms + W, 4 << (log - 1))?;
+    let word = |c: &[u8]| u64::from(u32::from_le_bytes(c.try_into().unwrap()));
+    Some(b.chunks_exact(8).enumerate().map(|(i, p)| (word(&p[..4]), atoms + W + 8 * i as u64 + 4, word(&p[4..]))).filter(|e| e.0 != 0).collect())
+}
+
+/// What an atom at a place holds.
+fn atom(mem: &Mem, at: u64, a: u64) -> Val {
+    match a & 7 {
+        ATOM_OBJECT if a > 7 => Val::Obj(a & !7),
+        ATOM_BOOL => Val::Num(at, "as3bool"),
+        _ if number(mem, a).is_some() => Val::Num(at, "as3"),
+        _ => Val::Other,
+    }
+}
 
 fn read(mem: &Mem, at: u64, n: usize) -> Option<Vec<u8>> {
     if !(0x10000..1 << 32).contains(&at) {
@@ -735,8 +858,10 @@ impl Air {
 
     /// The package a class is in: its namespace's name.
     fn package_of(&self, mem: &Mem, tr: u64) -> Option<String> {
-        // Namespace: {C++ vtable, prefix, uri and type (a String, 3 tag bits)}.
-        string(mem, u(mem, ptr(mem, tr + TR_NS)? + 8)? & !7)
+        // Namespace: {C++ vtable, prefix, uri and type (a String, 3 tag bits)}; Flash Player's has
+        // a word more before the uri.
+        let uri = if self.env.lock().unwrap().flash { 12 } else { 8 };
+        string(mem, u(mem, ptr(mem, tr + TR_NS)? + uri)? & !7)
     }
 
     /// Whether the VM's own table of this class's field places, where it has one now, says
@@ -796,17 +921,8 @@ impl Air {
     fn globals(&self, mem: &Mem, de: u64) -> Vec<u64> {
         let global = self.env.lock().unwrap().global;
         let Some(map) = ptr(mem, de + DE_MAP) else { return Vec::new() };
-        let (Some(atoms), Some(size)) = (u(mem, map + 4), u(mem, map + 8)) else { return Vec::new() };
-        let log = size >> 27;
-        if log == 0 || log > 20 {
-            return Vec::new();
-        }
-        let cap = 1u64 << (log - 1);
-        let Some(b) = read(mem, (atoms & !7) + W, (cap * 4) as usize) else { return Vec::new() };
         let mut out = Vec::new();
-        for pair in b.chunks(8) {
-            let key = u32::from_le_bytes(pair[..4].try_into().unwrap());
-            let v = u64::from(u32::from_le_bytes(pair[4..].try_into().unwrap()));
+        for (key, _, v) in table(mem, map + 4).unwrap_or_default() {
             if key > 7 && v > 7 {
                 if let Some(g) = ptr(mem, (v & !7) + global) {
                     out.push(g);
@@ -946,16 +1062,50 @@ impl Air {
             // A Boolean slot: 4 bytes holding 0 or 1 (an on/off flag).
             Ty::Bool => Val::Num(at, "bit0"),
             Ty::Obj => ptr(mem, at).map_or(Val::Other, Val::Obj),
-            Ty::Atom => match u(mem, at) {
-                Some(a) if a & 7 == ATOM_OBJECT && a > 7 => Val::Obj(a & !7),
-                _ => Val::Other,
-            },
+            Ty::Atom => u(mem, at).map_or(Val::Other, |a| atom(mem, at, a)),
             _ => Val::Other,
         }
     }
 
-    /// An Array's or a Vector's elements (up to `MAX_ELEMENTS`) that are objects, by index.
-    fn elements(&self, mem: &Mem, a: u64) -> Vec<(u32, u64)> {
+    /// The names an object got while running (`{gold: 5}`, `obj[name] = 5`) and what they hold, by
+    /// name: a table of {name, value} atoms after its declared fields, where its class allows it.
+    fn dynamic(&self, mem: &Mem, o: u64, tr: u64) -> Vec<(String, Val)> {
+        let Some(off) = u16_at(mem, tr + TR_HASHTABLE).filter(|&x| x != 0) else { return Vec::new() };
+        let mut out: Vec<(String, Val)> = table(mem, o + off)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|(k, _, _)| k & 7 == ATOM_STRING)
+            .filter_map(|(k, at, v)| Some((string(mem, k & !7)?, atom(mem, at, v))))
+            .collect();
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        out
+    }
+
+    /// What one step leads to: a declared field, a name it got while running, or an element.
+    fn step(&self, mem: &Mem, o: u64, s: &Step) -> Option<Val> {
+        let tr = self.traits_of(mem, o)?;
+        match s {
+            Step::Field(name) => match field(&self.slots(mem, tr)?, name) {
+                Some(f) => Some(self.val(mem, o, f)),
+                None => self.dynamic(mem, o, tr).into_iter().find(|(n, _)| n == name).map(|e| e.1),
+            },
+            Step::Index(i) if self.is_array(mem, tr) => self.elements(mem, o).into_iter().find(|(x, _)| x == i).map(|e| e.1),
+            Step::Index(_) => None,
+        }
+    }
+
+    /// A plain `Object`: nothing but the names it got.
+    fn is_plain(&self, mem: &Mem, tr: u64) -> bool {
+        self.class_name(mem, tr).as_deref() == Some("Object") && self.declaration(mem, tr).is_some_and(|(a, _)| a.builtin)
+    }
+
+    /// Whether the object is of an engine's class, which its game's objects are kept in.
+    fn is_engine(&self, mem: &Mem, tr: u64) -> bool {
+        self.package_of(mem, tr).is_some_and(|p| ENGINES.iter().any(|e| format!("{p}.").starts_with(e)))
+    }
+
+    /// An Array's or a Vector's elements (up to `MAX_ELEMENTS`), by index.
+    fn elements(&self, mem: &Mem, a: u64) -> Vec<(u32, Val)> {
         let env = *self.env.lock().unwrap();
         let vector = env.flash && self.traits_of(mem, a).is_some_and(|tr| self.is_vector(mem, tr));
         let (at, len) = if vector { (VEC_LIST, VEC_LEN) } else { (env.list, env.used) };
@@ -972,10 +1122,8 @@ impl Air {
         let Some(b) = read(mem, list + 8, 4 * n as usize) else { return Vec::new() };
         b.chunks(4)
             .enumerate()
-            .filter_map(|(i, c)| {
-                let a = u64::from(u32::from_le_bytes(c.try_into().unwrap()));
-                (a & 7 == ATOM_OBJECT && a > 7).then_some((i as u32, a & !7))
-            })
+            .map(|(i, c)| (i as u32, atom(mem, list + 8 + 4 * i as u64, u64::from(u32::from_le_bytes(c.try_into().unwrap())))))
+            .filter(|(_, v)| *v != Val::Other)
             .collect()
     }
 
@@ -993,11 +1141,12 @@ impl Air {
     }
 }
 
+static FOUND: Mutex<Option<(u32, Option<Arc<Air>>, Instant)>> = Mutex::new(None);
+
 /// The located VM of the game attached to, per pid; a failed search is tried again after
 /// `RETRY`.
 pub fn shared(heap: &Heap) -> Option<Arc<Air>> {
     const RETRY: Duration = Duration::from_secs(10);
-    static FOUND: Mutex<Option<(u32, Option<Arc<Air>>, Instant)>> = Mutex::new(None);
     let mut found = FOUND.lock().unwrap();
     if let Some((p, air, at)) = found.as_ref() {
         if *p == heap.pid && (air.is_some() || at.elapsed() < RETRY) {
@@ -1016,6 +1165,29 @@ fn short_name(class: &str) -> &str {
         Some(stage) => stage.rsplit('/').next().unwrap_or(stage),
         None => class.rsplit('.').next().unwrap_or(class),
     }
+}
+
+/// A name with what a path's text can't hold as `%20` (a maker may name a value "Coins Won").
+fn encode(name: &str) -> String {
+    let mut t = String::new();
+    for c in name.chars() {
+        match c {
+            '.' | '[' | ']' | '%' | '#' => t += &format!("%{:02X}", c as u32),
+            _ if c.is_whitespace() || c.is_control() => c.to_string().bytes().for_each(|b| t += &format!("%{b:02X}")),
+            _ => t.push(c),
+        }
+    }
+    t
+}
+
+fn decode(text: &str) -> String {
+    let (b, mut out, mut i) = (text.as_bytes(), Vec::new(), 0);
+    while i < b.len() {
+        let hex = (b[i] == b'%').then(|| text.get(i + 1..i + 3).and_then(|h| u8::from_str_radix(h, 16).ok())).flatten();
+        out.push(hex.unwrap_or(b[i]));
+        i += if hex.is_some() { 3 } else { 1 };
+    }
+    String::from_utf8(out).unwrap_or_else(|_| text.to_owned())
 }
 
 /// One step of a path: a field by name, or an Array's element.
@@ -1048,7 +1220,7 @@ impl AirPath {
             if name.is_empty() {
                 return None;
             }
-            steps.push(Step::Field(name.to_owned()));
+            steps.push(Step::Field(decode(name)));
             if let Some(idx) = idx {
                 for i in idx.split('[') {
                     steps.push(Step::Index(i.strip_suffix(']')?.parse().ok()?));
@@ -1063,11 +1235,15 @@ impl AirPath {
     }
 
     fn fields_text(&self) -> String {
+        self.join(encode)
+    }
+
+    fn join(&self, name: impl Fn(&str) -> String) -> String {
         let mut t = String::new();
         for s in &self.steps {
             match s {
-                Step::Field(n) if t.is_empty() => t += n,
-                Step::Field(n) => t += &format!(".{n}"),
+                Step::Field(n) if t.is_empty() => t += &name(n),
+                Step::Field(n) => t += &format!(".{}", name(n)),
                 Step::Index(i) => t += &format!("[{i}]"),
             }
         }
@@ -1078,7 +1254,7 @@ impl AirPath {
     fn shown(&self) -> String {
         match self.steps.is_empty() {
             true => short_name(&self.class).to_owned(),
-            false => format!("{}.{}", short_name(&self.class), self.fields_text()),
+            false => format!("{}.{}", short_name(&self.class), self.join(str::to_owned)),
         }
     }
 
@@ -1102,6 +1278,13 @@ impl AirPath {
     /// panels (`controlPanel.stashViewer.bar`): listed, not among the player's own numbers.
     fn presentation(&self) -> bool {
         self.steps.iter().any(|s| matches!(s, Step::Field(n) if presentation(n)))
+    }
+
+    /// Whether the path goes through a table of the game's own named values (`GAME_TABLES`).
+    fn game_table(&self) -> bool {
+        GAME_TABLES.iter().any(|(class, fields)| {
+            self.class == *class && self.steps.len() >= fields.len() && fields.iter().zip(&self.steps).all(|(f, s)| matches!(s, Step::Field(n) if n == f))
+        })
     }
 
     fn last_field(&self) -> Option<&str> {
@@ -1190,19 +1373,7 @@ fn follow(air: &Air, mem: &Mem, closure: u64, path: &AirPath) -> Option<u64> {
     let mut cur = Val::Obj(closure);
     for s in &path.steps {
         let Val::Obj(o) = cur else { return None };
-        let tr = air.traits_of(mem, o)?;
-        cur = match s {
-            Step::Field(name) => {
-                let slots = air.slots(mem, tr)?;
-                air.val(mem, o, field(&slots, name)?)
-            }
-            Step::Index(i) => {
-                if !air.is_array(mem, tr) {
-                    return None;
-                }
-                Val::Obj(air.elements(mem, o).into_iter().find(|(x, _)| x == i)?.1)
-            }
-        };
+        cur = air.step(mem, o, s)?;
     }
     match cur {
         Val::Num(at, _) => Some(at),
@@ -1215,6 +1386,8 @@ struct Group {
     path: AirPath,
     class: String,
     statics: bool,
+    /// An engine's own object (`ENGINES`).
+    engine: bool,
     numbers: Vec<(String, u64, &'static str, AirPath)>,
 }
 
@@ -1228,20 +1401,21 @@ fn groups(heap: &Heap) -> Option<Vec<Group>> {
     let mut classes: Vec<(String, Class)> = air.classes.lock().unwrap().0.iter().filter(|(_, c)| !c.library).map(|(n, c)| (n.clone(), c.clone())).collect();
     classes.sort_by(|a, b| a.0.cmp(&b.0));
     let mut out = Vec::new();
-    let mut queues: [VecDeque<(u64, AirPath, usize)>; 2] = [VecDeque::new(), VecDeque::new()];
-    let queue_of = |p: &AirPath| usize::from(p.player_part().is_none());
+    let mut queues: [VecDeque<(u64, AirPath, usize, bool)>; 2] = [VecDeque::new(), VecDeque::new()];
+    let queue_of = |p: &AirPath| usize::from(p.player_part().is_none() && !p.game_table());
     let mut seen: HashSet<u64> = HashSet::new();
     for (name, c) in classes {
         let Some(closure) = ptr(mem, c.global + c.off) else { continue };
         let Some(tr) = air.traits_of(mem, closure) else { continue };
         let Some(slots) = air.slots(mem, tr) else { continue };
         let root = AirPath { class: name.clone(), steps: Vec::new() };
-        let mut g = Group { path: root.clone(), class: name.clone(), statics: true, numbers: Vec::new() };
+        let engine = ENGINES.iter().any(|e| name.starts_with(e));
+        let mut g = Group { path: root.clone(), class: name.clone(), statics: true, engine, numbers: Vec::new() };
         for s in slots.iter().filter(|s| !s.library) {
             let p = root.then(Step::Field(s.name.clone()));
             match air.val(mem, closure, s) {
                 Val::Num(at, kind) => g.numbers.push((s.name.clone(), at, kind, p)),
-                Val::Obj(o) => queues[queue_of(&p)].push_back((o, p, 1)),
+                Val::Obj(o) => queues[queue_of(&p)].push_back((o, p, 1, engine)),
                 Val::Other => {}
             }
         }
@@ -1251,11 +1425,13 @@ fn groups(heap: &Heap) -> Option<Vec<Group>> {
     }
     for (name, o) in air.on_stage(heap) {
         let p = AirPath { class: name, steps: Vec::new() };
-        queues[queue_of(&p)].push_back((o, p, 1));
+        queues[queue_of(&p)].push_back((o, p, 1, false));
     }
     let mut visited = 0;
     let mut listed = 0;
-    while let Some((o, path, depth)) = queues[0].pop_front().or_else(|| queues[1].pop_front()) {
+    // Numbers in Arrays, and in plain objects.
+    let mut apart = [0usize; 2];
+    while let Some((o, path, depth, held)) = queues[0].pop_front().or_else(|| queues[1].pop_front()) {
         if !seen.insert(o) {
             continue;
         }
@@ -1265,33 +1441,50 @@ fn groups(heap: &Heap) -> Option<Vec<Group>> {
         }
         let Some(tr) = air.traits_of(mem, o) else { continue };
         let Some(class) = air.class_name(mem, tr) else { continue };
-        let mut g = Group { path: path.clone(), class: class.clone(), statics: false, numbers: Vec::new() };
+        // A list or a table belongs to what holds it.
+        let array = air.is_array(mem, tr);
+        let plain = !array && air.is_plain(mem, tr);
+        let engine = if array || plain { held } else { air.is_engine(mem, tr) };
+        let mut g = Group { path: path.clone(), class: class.clone(), statics: false, engine, numbers: Vec::new() };
         let mut refs: Vec<(Step, u64)> = Vec::new();
-        if air.is_array(mem, tr) {
-            refs.extend(air.elements(mem, o).into_iter().map(|(i, x)| (Step::Index(i), x)));
+        let mut found: Vec<(String, Step, Val)> = Vec::new();
+        if array {
+            found.extend(air.elements(mem, o).into_iter().map(|(i, v)| (format!("[{i}]"), Step::Index(i), v)));
         } else if let Some(slots) = air.slots(mem, tr) {
             // A library's object (a Sprite, a Timer): neither listed nor looked into.
-            if air.library_class(mem, tr) {
+            if air.library_class(mem, tr) && !plain {
                 continue;
             }
-            for s in slots.iter().filter(|s| !s.library) {
-                match air.val(mem, o, s) {
-                    Val::Num(at, kind) => g.numbers.push((s.name.clone(), at, kind, path.then(Step::Field(s.name.clone())))),
-                    Val::Obj(x) => refs.push((Step::Field(s.name.clone()), x)),
-                    Val::Other => {}
-                }
+            found.extend(slots.iter().filter(|s| !s.library).map(|s| (s.name.clone(), Step::Field(s.name.clone()), air.val(mem, o, s))));
+            found.extend(air.dynamic(mem, o, tr).into_iter().map(|(n, v)| (n.clone(), Step::Field(n), v)));
+        }
+        for (label, s, v) in found {
+            match v {
+                Val::Num(at, kind) => g.numbers.push((label, at, kind, path.then(s))),
+                Val::Obj(x) => refs.push((s, x)),
+                Val::Other => {}
             }
+        }
+        // Lists and tables of plain numbers (a level's tiles, language codes) have room of their
+        // own: they don't push out the fields of the game's objects.
+        let aside = (array || plain) && !path.game_table();
+        if aside {
+            let used = &mut apart[usize::from(plain)];
+            if *used + g.numbers.len() > MAX_LISTED / 4 {
+                g.numbers.clear();
+            }
+            *used += g.numbers.len();
         }
         if depth < MAX_DEPTH {
             for (s, x) in refs {
                 if !seen.contains(&x) {
                     let p = path.then(s);
-                    queues[queue_of(&p)].push_back((x, p, depth + 1));
+                    queues[queue_of(&p)].push_back((x, p, depth + 1, engine));
                 }
             }
         }
         if !g.numbers.is_empty() {
-            listed += g.numbers.len();
+            listed += if aside { 0 } else { g.numbers.len() };
             out.push(g);
         }
     }
@@ -1305,7 +1498,7 @@ fn groups(heap: &Heap) -> Option<Vec<Group>> {
 pub fn player(heap: &Heap) -> Option<Vec<ListedObject>> {
     let groups = groups(heap)?;
     let named = |n: &str| player_like(n) && !constant(n);
-    let mut out: Vec<((bool, usize), ListedObject)> = groups
+    let mut out: Vec<((bool, bool, usize), ListedObject)> = groups
         .into_iter()
         .map(|g| {
             let hits = g.numbers.iter().filter(|n| named(&n.0)).count();
@@ -1313,7 +1506,9 @@ pub fn player(heap: &Heap) -> Option<Vec<ListedObject>> {
             let shown = short_name(&g.class).to_owned();
             let player = (g.path.last_field().is_some_and(the_player) || !g.statics && the_player(&shown)) && !g.path.presentation();
             let owner = g.path.player_part().filter(|p| !player && *p != g.path && !g.path.presentation()).map(|p| p.shown());
-            let main = player || owner.is_some() || !g.path.presentation() && hits > 0;
+            // The table itself, before the lists in it.
+            let table = g.path.game_table();
+            let main = table || !g.engine && (player || owner.is_some() || !g.path.presentation() && hits > 0);
             let o = ListedObject {
                 name: g.path.shown(),
                 class: shown,
@@ -1322,13 +1517,13 @@ pub fn player(heap: &Heap) -> Option<Vec<ListedObject>> {
                 more: !main,
                 fields: g.numbers.into_iter().map(|(label, addr, kind, _)| Listed { label, addr, kind }).collect(),
             };
-            ((near, hits), o)
+            ((table, near, hits), o)
         })
         .collect();
     // The game's objects near a static (two steps at most) first, the most player-like numbers
     // first among them: CW1's `GameSpace.instance` (six energy numbers) before the path
     // finder's `Graph.tentative_g_score` and the units further down.
-    out.sort_by_key(|((near, hits), o)| (o.more, o.role != "character", o.role == "game", !near, std::cmp::Reverse(*hits)));
+    out.sort_by_key(|((table, near, hits), o)| (o.more, !table, o.role != "character", o.role == "game", !near, std::cmp::Reverse(*hits)));
     Some(out.into_iter().map(|(_, o)| o).collect())
 }
 
@@ -1375,32 +1570,27 @@ pub fn diagnose(heap: &Heap, at: &str) -> Vec<String> {
     if !rest.is_empty() {
         let Some(p) = AirPath::parse(&format!("air:{class}#{rest}")) else { return vec![format!("{at}: not a path")] };
         for s in &p.steps {
-            let next = air.traits_of(mem, o).and_then(|tr| match s {
-                Step::Field(name) => air.slots(mem, tr).and_then(|sl| match field(&sl, name).map(|f| air.val(mem, o, f)) {
-                    Some(Val::Obj(x)) => Some(x),
-                    _ => None,
-                }),
-                Step::Index(i) => air.elements(mem, o).into_iter().find(|(x, _)| x == i).map(|e| e.1),
-            });
-            let Some(x) = next else { return vec![format!("{at}: no object there")] };
+            let Some(Val::Obj(x)) = air.step(mem, o, s) else { return vec![format!("{at}: no object there")] };
             o = x;
         }
     }
     let Some(tr) = air.traits_of(mem, o) else { return vec![format!("{o:#x}: not an object")] };
+    out.push(format!("package {:?}, an engine's: {}", air.package_of(mem, tr), air.is_engine(mem, tr)));
     out.push(format!("{o:#x} {} (agrees with the VM's table: {:?})", air.class_name(mem, tr).unwrap_or_default(), air.agrees(mem, tr)));
+    let shown = |v: Val| match v {
+        Val::Num(a, "f64") => read(mem, a, 8).map(|b| f64::from_le_bytes(b.try_into().unwrap()).to_string()).unwrap_or_default(),
+        Val::Num(a, "as3") => read_slot(mem, a).map(|v| v.to_string()).unwrap_or_default(),
+        Val::Num(a, "as3bool") => read_bool(mem, a).map(|v| v.to_string()).unwrap_or_default(),
+        Val::Num(a, _) => u(mem, a).map(|v| (v as u32 as i32).to_string()).unwrap_or_default(),
+        Val::Obj(x) => format!("{x:#x} {}", air.traits_of(mem, x).and_then(|t| air.class_name(mem, t)).unwrap_or_default()),
+        Val::Other => String::new(),
+    };
     for s in air.slots(mem, tr).map(|s| s.to_vec()).unwrap_or_default() {
-        let v = match air.val(mem, o, &s) {
-            Val::Num(a, "f64") => read(mem, a, 8).map(|b| f64::from_le_bytes(b.try_into().unwrap()).to_string()).unwrap_or_default(),
-            Val::Num(a, _) => u(mem, a).map(|v| (v as u32 as i32).to_string()).unwrap_or_default(),
-            Val::Obj(x) => format!("{x:#x} {}", air.traits_of(mem, x).and_then(|t| air.class_name(mem, t)).unwrap_or_default()),
-            Val::Other => String::new(),
-        };
-        out.push(format!("{}{} {:?} +{:#x} {v}", if s.library { "(library) " } else { "" }, s.name, s.ty, s.off));
+        out.push(format!("{}{} {:?} +{:#x} {}", if s.library { "(library) " } else { "" }, s.name, s.ty, s.off, shown(air.val(mem, o, &s))));
     }
+    out.extend(air.dynamic(mem, o, tr).into_iter().map(|(n, v)| format!("{n:?} {}", shown(v))));
     if air.is_array(mem, tr) {
-        for (i, x) in air.elements(mem, o) {
-            out.push(format!("[{i}] {x:#x} {}", air.traits_of(mem, x).and_then(|t| air.class_name(mem, t)).unwrap_or_default()));
-        }
+        out.extend(air.elements(mem, o).into_iter().map(|(i, v)| format!("[{i}] {}", shown(v))));
     }
     out
 }
@@ -1411,7 +1601,7 @@ mod tests {
 
     #[test]
     fn paths_read_back() {
-        for text in ["air:com.wbwar.creeper.Creeper#instance.gameScreen.gameSpace.stash", "air:Main#game.units[3].hp", "air:G#grid[1][2]", "air:@Preloader/Main#_-5f._-Ld[0].player._-Fe"] {
+        for text in ["air:com.wbwar.creeper.Creeper#instance.gameScreen.gameSpace.stash", "air:Main#game.units[3].hp", "air:G#grid[1][2]", "air:@Preloader/Main#_-5f._-Ld[0].player._-Fe", "air:com.stencyl.Engine#engine.gameAttributes.h.Coins%20Won%2E[2]"] {
             assert_eq!(AirPath::parse(text).unwrap().text(), text, "{text}");
         }
         let p = AirPath::parse("air:a.b.Game#hero.items[3].hp").unwrap();
@@ -1422,10 +1612,23 @@ mod tests {
         let p = AirPath::parse("air:@Preloader/Main#screens[0].player.gold").unwrap();
         assert_eq!(p.class, "@Preloader/Main");
         assert_eq!(p.shown(), "Main.screens[0].player.gold");
+        let p = AirPath::parse("air:com.stencyl.Engine#engine.gameAttributes.h.Coins%20Won").unwrap();
+        assert_eq!(p.shown(), "Engine.engine.gameAttributes.h.Coins Won");
+        assert!(p.game_table());
+        assert_eq!(decode("50%_off"), "50%_off");
         assert!(AirPath::parse("air:Game").is_none());
         assert!(AirPath::parse("air:#x").is_none());
         assert!(AirPath::parse("air:G#a..b").is_none());
         assert!(AirPath::parse("air:G#a[x]").is_none());
+    }
+
+    #[test]
+    fn whole_numbers_as_atoms() {
+        assert_eq!(whole(15.0), Some(126));
+        assert_eq!(whole(-1.0), Some(0xffff_fffe));
+        assert_eq!(whole(0.5), None);
+        assert_eq!(whole(MOST), Some(0x7fff_fffe));
+        assert_eq!(whole(MOST + 1.0), None);
     }
 
     #[test]

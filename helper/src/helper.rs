@@ -716,6 +716,12 @@ pub(crate) enum Kind {
     As2,
     /// A Flash game's true or false (flash.rs), kept the same way.
     As2Bool,
+    /// An ActionScript 3 number without a declared type (air.rs): an entry of a table of names, an
+    /// Array's element or an untyped field, holding a whole number itself or pointing to a double.
+    /// Never searched for: the Browse tab lists them.
+    As3,
+    /// A true or false kept the same way.
+    As3Bool,
 }
 
 /// The names of `Kind::Bit`.
@@ -746,6 +752,8 @@ impl Kind {
             Kind::JsVar => "jsvar",
             Kind::As2 => "as2",
             Kind::As2Bool => "as2bool",
+            Kind::As3 => "as3",
+            Kind::As3Bool => "as3bool",
         }
     }
 
@@ -765,14 +773,14 @@ impl Kind {
         if let Some(n) = BITS.iter().position(|b| *b == s) {
             return Some(Kind::Bit(n as u8));
         }
-        Kind::ALL.into_iter().chain([Kind::Gm, Kind::Lua, Kind::Py, Kind::Smi, Kind::JsBool, Kind::LuaBool, Kind::PyBool, Kind::U8, Kind::I8, Kind::I64, Kind::JsVar, Kind::As2, Kind::As2Bool]).find(|k| k.name() == s)
+        Kind::ALL.into_iter().chain([Kind::Gm, Kind::Lua, Kind::Py, Kind::Smi, Kind::JsBool, Kind::LuaBool, Kind::PyBool, Kind::U8, Kind::I8, Kind::I64, Kind::JsVar, Kind::As2, Kind::As2Bool, Kind::As3, Kind::As3Bool]).find(|k| k.name() == s)
     }
 
     fn size(self) -> usize {
         match self {
             Kind::Bit(_) | Kind::U8 | Kind::I8 => 1,
             Kind::U16 => 2,
-            Kind::I32 | Kind::F32 | Kind::Smi | Kind::JsVar | Kind::As2 | Kind::As2Bool => 4,
+            Kind::I32 | Kind::F32 | Kind::Smi | Kind::JsVar | Kind::As2 | Kind::As2Bool | Kind::As3 | Kind::As3Bool => 4,
             Kind::F64 | Kind::Xor | Kind::Lua | Kind::Py | Kind::I64 | Kind::LuaBool | Kind::PyBool => 8,
             Kind::JsBool => js::bool_width(),
             Kind::Gm => 16,
@@ -791,7 +799,7 @@ impl Kind {
             Kind::Gm => gml::rvalue_number(b).unwrap_or(f64::NAN),
             Kind::Lua => lua::number(b).unwrap_or(f64::NAN),
             // Read through the slot (`read_value`).
-            Kind::Py | Kind::PyBool | Kind::JsVar | Kind::As2 | Kind::As2Bool => f64::NAN,
+            Kind::Py | Kind::PyBool | Kind::JsVar | Kind::As2 | Kind::As2Bool | Kind::As3 | Kind::As3Bool => f64::NAN,
             Kind::LuaBool => lua::boolean(b).map_or(f64::NAN, f64::from),
             Kind::Smi => match i32::from_le_bytes(b[..4].try_into().unwrap()) {
                 w if w & 1 == 0 => (w >> 1) as f64,
@@ -812,10 +820,10 @@ impl Kind {
     fn fits(self, lo: f64, hi: f64, n: Shown) -> bool {
         let (lo, hi) = (lo.min(hi), lo.max(hi));
         match self {
-            Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool | Kind::U8 | Kind::I8 | Kind::I64 => {
+            Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool | Kind::As3Bool | Kind::U8 | Kind::I8 | Kind::I64 => {
                 lo <= n.scaled && n.scaled <= hi
             }
-            Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::JsVar | Kind::As2 => lo < n.value + n.step && hi > n.value - n.step,
+            Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::JsVar | Kind::As2 | Kind::As3 => lo < n.value + n.step && hi > n.value - n.step,
         }
     }
 
@@ -864,6 +872,12 @@ fn read_value(mem: &Mem, addr: u64, kind: Kind) -> Option<f64> {
     }
     if kind == Kind::As2Bool {
         return flash::read_bool(mem, addr).map(f64::from);
+    }
+    if kind == Kind::As3 {
+        return air::read_slot(mem, addr);
+    }
+    if kind == Kind::As3Bool {
+        return air::read_bool(mem, addr).map(f64::from);
     }
     let mut b = [0u8; 16];
     mem.read_exact_at(&mut b[..kind.size()], addr).ok()?;
@@ -1110,6 +1124,8 @@ fn write_plain(mem: &Mem, addr: u64, kind: Kind, v: f64) -> io::Result<()> {
         Kind::JsVar => web::write_var(mem, addr, v),
         Kind::As2 => flash::write_slot(mem, addr, v),
         Kind::As2Bool => flash::write_bool(mem, addr, v != 0.0),
+        Kind::As3 => air::write_slot(mem, addr, v),
+        Kind::As3Bool => air::write_bool(mem, addr, v != 0.0),
         Kind::Smi => {
             let mut b = [0u8; 4];
             mem.read_exact_at(&mut b, addr)?;
@@ -1424,7 +1440,7 @@ fn named_doubt(heap: &Heap, leads: &[u64], roots: &[u64], kind: Kind, path: &Nam
     // A long may hold more (a Java game's gold in the billions), up to what a double holds exactly.
     // So may a JavaScript number, its only kind: an idle game counts in billions (Moss Farm's
     // bank of 3,000,000,000 was "not a number").
-    let script = matches!(path, Named::Js(_) | Named::Web(_) | Named::Flash(_)) && matches!(kind, Kind::F64 | Kind::JsVar | Kind::As2);
+    let script = matches!(path, Named::Js(_) | Named::Web(_) | Named::Flash(_) | Named::Air(_)) && matches!(kind, Kind::F64 | Kind::JsVar | Kind::As2 | Kind::As3);
     let most = if kind == Kind::I64 || script { 9.007e15 } else { 1e9 };
     let plausible = |v: f64| v.is_finite() && v.abs() < most && (v == 0.0 || v.abs() >= 1e-6);
     if !leads.iter().all(|&a| read_value(mem, a, kind).is_some_and(plausible)) {
@@ -2775,10 +2791,10 @@ impl MemScan<'_> {
                 // The scan runs after the screen was read: allow for a fraction
                 // that has moved on by up to 1 since.
                 let hit = match kind {
-                    Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool | Kind::U8 | Kind::I8 | Kind::I64 => {
+                    Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool | Kind::As3Bool | Kind::U8 | Kind::I8 | Kind::I64 => {
                         value == n.scaled
                     }
-                    Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::JsVar | Kind::As2 => kind.fits(value - n.step, value + n.step, n),
+                    Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::JsVar | Kind::As2 | Kind::As3 => kind.fits(value - n.step, value + n.step, n),
                 };
                 if hit {
                     self.hit(r, buf, len, addr, off, kind, value);
@@ -3080,7 +3096,7 @@ fn snap_step(out: &mut impl Write, s: &mut Session, step: &str, fits: &(dyn Fn(K
                         let step = match kind {
                             Kind::Bit(_) | Kind::U8 | Kind::I8 => 1,
                             Kind::U16 => 2,
-                            Kind::I32 | Kind::F32 | Kind::Xor | Kind::Smi | Kind::JsVar | Kind::As2 | Kind::As2Bool => 4,
+                            Kind::I32 | Kind::F32 | Kind::Xor | Kind::Smi | Kind::JsVar | Kind::As2 | Kind::As2Bool | Kind::As3 | Kind::As3Bool => 4,
                             Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::I64 => 8,
                         };
                         for o in (w..w + 8).step_by(step) {
