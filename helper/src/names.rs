@@ -10,7 +10,7 @@
 use crate::mem::Mem;
 use std::io;
 
-use crate::helper::{maps, scannable};
+use crate::helper::{maps, game_memory};
 use crate::pointers::Pointers;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -147,7 +147,7 @@ impl<'a> Heap<'a> {
     pub fn new(pid: u32, mem: &'a Mem, width: usize) -> io::Result<Self> {
         let regions = maps(pid)?;
         let fits = |r: &&crate::helper::Region| width == 8 || r.end <= 1 << 32;
-        let rw = regions.iter().filter(|r| scannable(r)).filter(fits).map(|r| (r.start, r.end)).collect();
+        let rw = game_memory(&regions, width).iter().map(|r| (r.start, r.end)).collect();
         // A file's own data section counts: older Unity builds (ULTRAKILL Prelude, non-PIE, no
         // RELRO) keep their C++ vtables in the program's writable data, and live objects there
         // were all taken for destroyed ones (2026-10-20).

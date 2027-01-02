@@ -1160,6 +1160,23 @@ pub fn scannable(r: &Region) -> bool {
         && !matches!(r.path.as_str(), "[vvar]" | "[vvar_vclock]" | "[vsyscall]")
 }
 
+/// The memory passes read: what is `scannable` and can be the game's own. Left out:
+/// - Above 4 GB in a 32-bit game: it can't reach there. Wine's 64-bit side is there (Takeover in
+///   Flash's player: 116 of 213 MB, and 572 of the 1406 places holding 100).
+/// - In a Windows game, what only Wine's Linux side uses: the Linux heap (graphics drivers, fonts),
+///   Linux libraries' data and stack, sound buffers and shared pictures. The game's own memory
+///   comes from Windows calls, which Wine maps without a name. (Brotato: 75 of 516 MB.) What
+///   Linux libraries map without a name can't be told apart in a 64-bit game and stays in.
+pub fn game_memory(regions: &[Region], width: usize) -> Vec<&Region> {
+    let name = |r: &Region| r.path.trim_end_matches(" (deleted)").rsplit('/').next().unwrap_or_default().to_ascii_lowercase();
+    let wine = regions.iter().any(|r| r.path.starts_with('/') && name(r) == "ntdll.dll");
+    let linux_side = |r: &Region| {
+        let n = name(r);
+        r.path == "[heap]" || r.path.starts_with("[stack") || n.ends_with(".so") || n.contains(".so.") || n.starts_with("memfd:pulseaudio") || n.starts_with("sysv")
+    };
+    regions.iter().filter(|r| scannable(r) && (width == 8 || r.end <= 1 << 32) && !(wine && linux_side(r))).collect()
+}
+
 // --- Limits: keep a value within a range, writing only when the game moves it out.
 
 struct Limit {
@@ -2520,7 +2537,7 @@ fn cmd_attach(out: &mut impl Write, s: &mut Session, limiter: &SharedLimiter, ar
             let java = is_java(pid);
             *s = Session { pid, mem: Some(f), exe: exe.clone(), width, doubles_only, java, ..Session::default() };
             let regions = maps(pid)?;
-            let rw: u64 = regions.iter().filter(|r| scannable(r)).map(|r| r.end - r.start).sum();
+            let rw: u64 = game_memory(&regions, width).iter().map(|r| r.end - r.start).sum();
             // Only the program: launchers pass login tokens as arguments (Heroic's Epic games get
             // -AUTH_PASSWORD=<code>), and the log is kept.
             writeln!(out, "attached to {pid}: {}", argv0(pid))?;
@@ -2653,10 +2670,8 @@ impl MemScan<'_> {
     /// out in address order all the same.
     fn run(&self, kinds: &[Kind], out: &mut impl Write) -> MemScanned {
         const CHUNK: usize = 4 << 20;
-        let chunks: Vec<(u64, usize)> = self
-            .regions
+        let chunks: Vec<(u64, usize)> = game_memory(self.regions, self.width)
             .iter()
-            .filter(|r| scannable(r))
             .flat_map(|r| (r.start..r.end).step_by(CHUNK).map(move |a| (a, ((r.end - a) as usize).min(CHUNK))))
             .collect();
         let seen = AtomicUsize::new(0);
@@ -2911,9 +2926,8 @@ fn cmd_snap(out: &mut impl Write, s: &mut Session, arg: &str) -> io::Result<()> 
     s.snap = None;
     let file = File::create(path)?;
     let regions = maps(s.pid)?;
-    let blocks: Vec<(u64, usize)> = regions
+    let blocks: Vec<(u64, usize)> = game_memory(&regions, s.width)
         .iter()
-        .filter(|r| scannable(r))
         .flat_map(|r| (r.start..r.end).step_by(SNAP_BLOCK).map(move |a| (a, ((r.end - a) as usize).min(SNAP_BLOCK))))
         .collect();
     // 64 blocks (4 MB) per job.
@@ -5461,7 +5475,31 @@ fn exit_untraced() -> ! {
 
 #[cfg(test)]
 mod tests {
-    use super::{dosbox_game, heap_block, nothing_to_play, parse_pattern, run_game, udk_game, unreal_project, wine_launcher, Kind, Patterns};
+    use super::{dosbox_game, game_memory, heap_block, Region, nothing_to_play, parse_pattern, run_game, udk_game, unreal_project, wine_launcher, Kind, Patterns};
+
+    #[test]
+    fn wines_own_memory_is_not_the_games() {
+        let r = |start: u64, perms: &str, path: &str| Region { start, end: start + 0x1000, perms: perms.into(), path: path.into() };
+        let high = 0x7f42_0000_0000;
+        let mut regions = vec![
+            r(0x10000, "rw-p", ""),
+            r(0x40_0000, "rw-p", "/games/a/game.exe"),
+            r(0x50_0000, "r--p", ""),
+            r(0x7bc0_0000, "rw-p", "/wine/lib/wine/i386-windows/ntdll.dll"),
+            r(0x5555_0000_0000, "rw-p", "[heap]"),
+            r(high, "rw-p", ""),
+            r(high + 0x1000, "rw-s", "/memfd:pulseaudio (deleted)"),
+            r(high + 0x2000, "rw-p", "/usr/lib/libnvidia-glcore.so.620.73.04"),
+            r(high + 0x3000, "rw-s", "/SYSV00000000 (deleted)"),
+            r(high + 0x4000, "rw-s", "/memfd:section (deleted)"),
+        ];
+        let at = |regions: &[Region], width| game_memory(regions, width).iter().map(|r| r.start).collect::<Vec<_>>();
+        assert_eq!(at(&regions, 4), [0x10000, 0x40_0000, 0x7bc0_0000]);
+        assert_eq!(at(&regions, 8), [0x10000, 0x40_0000, 0x7bc0_0000, high, high + 0x4000]);
+        // A Linux game's heap is its own.
+        regions.remove(3);
+        assert_eq!(at(&regions, 8).len(), 8);
+    }
 
     #[test]
     fn browsers_and_windowless_programs_are_not_games() {

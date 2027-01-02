@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 use crate::mem::Mem;
 use std::io;
 
-use crate::helper::{maps, scannable};
+use crate::helper::{maps, game_memory};
 
 /// A file mapped into the game: where its static data lives.
 pub struct Module {
@@ -430,10 +430,8 @@ impl Pointers {
 }
 
 pub fn collect_pointers(pid: u32, mem: &Mem, width: usize) -> io::Result<(Pointers, u64)> {
-    // A 32-bit game's own memory is all below 4 GiB (Wine's 64-bit parts may not be).
-    let rw: Vec<(u64, u64)> = maps(pid)?
+    let rw: Vec<(u64, u64)> = game_memory(&maps(pid)?, width)
         .iter()
-        .filter(|r| scannable(r) && (width == 8 || r.end <= 1 << 32))
         .map(|r| (r.start, r.end))
         .collect();
     let (lo, hi) = (rw.first().map_or(0, |r| r.0), rw.last().map_or(0, |r| r.1));
