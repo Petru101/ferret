@@ -90,7 +90,7 @@ else. Ferret finds values again by the game's own code, by the names Unreal, Uni
 IL2CPP), Godot, GameMaker, RPG Maker MV and MZ, Java, Python, Adobe AIR (32-bit), Flash, Lua (LuaJIT: LÖVE, Defold) and Electron web games give their objects and variables, or by pointer paths. Tried so far, among others:
 SuperTux, Terraria, Valheim, ULTRAKILL, Creeper World 4, Brotato, Lumencraft, Forager, Prey,
 Mass Effect: Andromeda, Starship Troopers: Ultimate Bug War!, Quake II RTX, Skyrim Special Edition,
-Shattered Pixel Dungeon (Java), Creeper World Anniversary Edition (Adobe AIR), Flash games in Ruffle, and Duck Life 4 and Takeover (Flash, in Flashpoint).
+Shattered Pixel Dungeon (Java), Creeper World Anniversary Edition (Adobe AIR), Flash games in Ruffle, and Duck Life 4, Takeover and Parasites United (Flash, in Flashpoint).
 
 Values a game hides (memory scramblers like CodeStage Anti-Cheat Toolkit in some Unity games)
 can't be found: Ferret says so when you open such a game.

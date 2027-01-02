@@ -62,6 +62,11 @@
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
   <releases>
+    <release version="1.0.6" date="2027-01-02">
+      <description>
+        <p>Browse now finds numbers it used to miss in newer Flash games (ActionScript 3): the ones kept in lists and in tables of names. Games made with Stencyl, such as Parasites United, now open with the game's own numbers first, instead of thousands of the engine's.</p>
+      </description>
+    </release>
     <release version="1.0.5" date="2027-01-02">
       <description>
         <p>Flash games in Adobe's player, as Flashpoint runs them, now list their numbers by name in Browse, and saved ones come back after the game restarts. When a number you type matches nothing in the game, Ferret says so and starts a new search, and before saving a number you typed it checks that the value really follows it. Searches in Windows games under Proton or Wine skip memory that belongs to Wine, so they are faster and find fewer wrong matches. Browsers running without a window no longer show up as games.</p>
