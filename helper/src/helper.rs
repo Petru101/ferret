@@ -1298,9 +1298,10 @@ impl Named {
     /// reused; Python makes a new number object at every change (`hp -= 1`) and frees the old
     /// one; a GameMaker array, list, map or grid that grows moves what it holds and frees the
     /// old block (a list element kept there crashed Snack Hoard 13 additions later); a Flash
-    /// object's table does the same.
+    /// object's table does the same; an ActionScript 3 game throws its objects away with each
+    /// battle or level (Takeover's gold).
     fn fresh(&self) -> bool {
-        matches!(self, Named::Java(_) | Named::Py(_) | Named::Js(_) | Named::Web(_) | Named::Cs(_) | Named::Flash(_)) || matches!(self, Named::Gml(p) if p.moves())
+        matches!(self, Named::Java(_) | Named::Py(_) | Named::Js(_) | Named::Web(_) | Named::Cs(_) | Named::Flash(_) | Named::Air(_)) || matches!(self, Named::Gml(p) if p.moves())
     }
 
     /// Walked again before a write only when one is due (the number at its last place is out
@@ -1308,7 +1309,7 @@ impl Named {
     /// the game's memory map each time). A number that moved and stayed in range waits for
     /// the next `LIMIT_FIND_EVERY` walk; a write always follows a walk.
     fn walk_when_due(&self) -> bool {
-        matches!(self, Named::Js(_) | Named::Web(_) | Named::Gml(_) | Named::Flash(_))
+        matches!(self, Named::Js(_) | Named::Web(_) | Named::Gml(_) | Named::Flash(_) | Named::Air(_))
     }
 
     /// Where it leads from the roots found before (no search).
@@ -4871,8 +4872,8 @@ fn cmd_names(out: &mut impl Write, s: &mut Session, arg: &str) -> io::Result<()>
         }
         return writeln!(out, "0 named paths in {} ms", t.elapsed().as_millis());
     }
-    // A field of an AIR game's ActionScript objects, by its path from a class's static field.
-    if is_air(s.pid) {
+    // A field of an AIR or Flash game's ActionScript 3 objects, by its path from a class's static field.
+    if is_air(s.pid) || is_flash(s) {
         if let Some((p, leads)) = air::discover(&heap, target) {
             writeln!(out, "named {} {} {}", p.text(), leads.len(), p.describe())?;
             return writeln!(out, "1 named paths in {} ms", t.elapsed().as_millis());
@@ -5087,16 +5088,16 @@ fn cmd_player(out: &mut impl Write, s: &Session) -> io::Result<()> {
                     None => writeln!(out, "none engine Java classes not found (only HotSpot JVMs are read)"),
                 };
             }
-            if is_air(s.pid) {
+            if is_air(s.pid) || is_flash(s) && air::has_game(&heap) {
                 return match air::player(&heap) {
                     Some(list) => print_player(out, s, &list, t),
-                    None => writeln!(out, "none engine ActionScript objects not found (only 32-bit AIR runtimes are read)"),
+                    None => writeln!(out, "none engine ActionScript objects not found (read: 32-bit AIR runtimes, and Flash in Adobe's player 32)"),
                 };
             }
             if is_flash(s) {
                 return match flash::player(&heap) {
                     Some(list) => print_player(out, s, &list, t),
-                    None => writeln!(out, "none engine Flash variables not found (only ActionScript 1 and 2 games are read)"),
+                    None => writeln!(out, "none engine Flash variables not found (players 14 to 32 are read)"),
                 };
             }
             if is_python_game(s.pid, &s.exe) && !mono::runs_csharp(s.pid) && !is_godot(s.pid) {
@@ -5160,7 +5161,7 @@ fn cmd_browsable(out: &mut impl Write, s: &Session) -> io::Result<()> {
         Err(_) if s.doubles_only && gml::is_runner(s.pid, program_of(s.pid).as_deref()) => "gamemaker",
         Err(_) if mono::runs_csharp(s.pid) => "unity",
         Err(_) if is_air(s.pid) && s.width == 4 => "air",
-        Err(_) if is_flash(s) && Heap::new(s.pid, mem, s.width).is_ok_and(|h| flash::shared(&h).is_some()) => "flash",
+        Err(_) if is_flash(s) && Heap::new(s.pid, mem, s.width).is_ok_and(|h| air::has_game(&h) || flash::shared(&h).is_some()) => "flash",
         Err(_) if is_python_game(s.pid, &s.exe) => "python",
         Err(_) if is_lua(s.pid) => "lua",
         Err(_) if s.java && java::shared(s.pid, mem).is_some() => "java",

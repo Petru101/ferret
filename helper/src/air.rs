@@ -15,6 +15,11 @@
 //! after the base class's fields. Where a table is alive it is compared (`agrees`); one that
 //! disagrees refuses the whole game.
 //!
+//! Flash games in ActionScript 3 (Adobe's stand-alone player, Flashpoint's) run on the same VM
+//! with a few places moved (`ENVS`). There a path may also start from the stage
+//! (`air:@Preloader/Main#screens[0].player.gold`, `on_stage`): many games keep everything in
+//! their main object and no class's static field leads to it.
+//!
 //! Where things start: a class's Traits points to itself among its supertypes (pass 1 finds
 //! them by that, and the VM core and bytecode pools from them); an AbcEnv points to a pool and
 //! to its DomainEnv (pass 2), whose map of scripts gives every initialised script's global
@@ -27,7 +32,7 @@ use crate::names::Heap;
 use crate::ue::{Listed, ListedObject, MAX_LISTED};
 use std::collections::{HashMap, HashSet, VecDeque};
 use crate::mem::Mem;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 /// Objects looked into for one list at most.
@@ -51,6 +56,7 @@ const W: u64 = 4;
 /// ScriptObject: {C++ vtable, composite, VTable*, delegate}, then its fields.
 const OBJ_VTABLE: u64 = 8;
 /// VTable: {C++ vtable, toplevel, init (MethodEnv), base, ivtable, traits}.
+const VT_INSTANCE: u64 = 16;
 const VT_TRAITS: u64 = 20;
 /// Traits.
 const TR_CORE: u64 = 4;
@@ -74,20 +80,42 @@ const STR_BUF: u64 = 8;
 const STR_EXTRA: u64 = 12;
 const STR_LEN: u64 = 16;
 const STR_FLAGS: u64 = 20;
-/// A ScriptEnv's global object.
-const SE_GLOBAL: u64 = 20;
-/// AbcEnv: {.., pool +4, DomainEnv +8, .., core +20}.
+/// AbcEnv: {.., pool +4, DomainEnv +8, .., core (`Env`)}.
 const AE_POOL: u64 = 4;
 const AE_DOMAINENV: u64 = 8;
-const AE_CORE: u64 = 20;
-/// DomainEnv: {.., script map +4, .., base count +32, bases +36 (itself first)}.
+/// DomainEnv: {.., script map +4, .., base count (`Env`), bases after it (itself first)}.
 const DE_MAP: u64 = 4;
-const DE_BASES: u64 = 32;
-/// ArrayObject: dense elements' list +20 ({.., count +4, atoms +8}), first dense index +28,
-/// dense count +32.
-const ARR_LIST: u64 = 20;
-const ARR_START: u64 = 28;
-const ARR_USED: u64 = 32;
+/// What differs between the runtimes: where AbcEnv has its core, DomainEnv its base count, a
+/// ScriptEnv its global object, and an Array its list of dense elements ({.., count +4, atoms
+/// +8}), the first one's index and how many there are.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Env {
+    core: u64,
+    bases: u64,
+    global: u64,
+    list: u64,
+    start: u64,
+    used: u64,
+    /// Flash Player's: a list's count is XORed with a number of the run's, the same for every
+    /// list; and a Vector of objects has such a list too (+24, its length +28).
+    flash: bool,
+}
+/// AIR 23, and Flash Player 32 (measured on Takeover).
+const ENVS: [Env; 2] = [
+    Env { core: 20, bases: 32, global: 20, list: 20, start: 28, used: 32, flash: false },
+    Env { core: 16, bases: 36, global: 20, list: 16, start: 24, used: 28, flash: true },
+];
+/// Flash Player 32's display list: a display object's node, and in a node its parent, the next
+/// one beside it, its first child and its object again.
+const DISPLAY_NODE: u64 = 0x24;
+const NODE_PARENT: u64 = 12;
+const NODE_NEXT: u64 = 16;
+const NODE_CHILD: u64 = 20;
+const NODE_OBJECT: u64 = 0x9c;
+/// How deep below the stage a path may start: the movie's own object, what its loader made.
+const STAGE_DEPTH: usize = 3;
+const VEC_LIST: u64 = 24;
+const VEC_LEN: u64 = 28;
 /// Traits position kinds (`TraitsPosType`).
 const POS_SCRIPT: u8 = 2;
 /// Atom tags.
@@ -371,6 +399,10 @@ impl Abc {
 
     /// How a field of this declared type is stored.
     fn slot_type(&self, m: u32) -> Ty {
+        // `Vector.<T>`: a class too (it has no plain name).
+        if matches!(self.mn.get(m as usize), Some(Mn::Type)) {
+            return Ty::Obj;
+        }
         match self.qname(m) {
             ("", "Number") => Ty::F64,
             ("", "int") => Ty::I32,
@@ -481,10 +513,15 @@ struct Class {
 /// The located VM: its core, the pools found, the domains, and the classes initialised so far.
 pub struct Air {
     core: u64,
+    env: Mutex<Env>,
+    /// What the lists' counts are XORed with (`Env::flash`), from the first Array read.
+    key: OnceLock<u64>,
     domains: Mutex<Vec<u64>>,
     pools: Mutex<HashMap<u64, Option<Arc<Abc>>>>,
     layouts: Mutex<HashMap<u64, Arc<Vec<Slot>>>>,
     classes: Mutex<(HashMap<String, Class>, Instant)>,
+    /// Flash Player's stage, and when it was last looked for (`on_stage`).
+    stage: Mutex<(Option<u64>, Option<Instant>)>,
     /// When the domains were last looked for (a SWF loaded later brings its own).
     domains_at: Mutex<Instant>,
 }
@@ -494,10 +531,8 @@ fn is_library(name: &str) -> bool {
 }
 
 impl Air {
-    fn locate(heap: &Heap) -> Option<Air> {
-        if heap.width() != 4 {
-            return None;
-        }
+    /// The VM's core and its bytecode pools.
+    fn find_pools(heap: &Heap) -> Option<(u64, Vec<u64>)> {
         let mem = heap.mem();
         // Pass 1: Traits, by pointing to themselves among their primary supertypes (the slot
         // for their own depth, after their base's), with a core and a pool.
@@ -530,8 +565,20 @@ impl Air {
         });
         let core = found.into_iter().max_by_key(|&(_, n)| n).filter(|&(_, n)| n >= 50)?.0;
         let pools: Vec<u64> = pools.into_iter().filter(|&(p, c)| c == core && u(mem, p + 4) == Some(core)).map(|(p, _)| p).collect();
+        Some((core, pools))
+    }
+
+    fn locate(heap: &Heap) -> Option<Air> {
+        if heap.width() != 4 {
+            return None;
+        }
+        let mem = heap.mem();
+        let (core, pools) = Air::find_pools(heap)?;
         let air = Air {
             core,
+            env: Mutex::new(ENVS[0]),
+            key: OnceLock::new(),
+            stage: Mutex::new((None, None)),
             domains: Mutex::new(Vec::new()),
             pools: Mutex::new(HashMap::new()),
             layouts: Mutex::new(HashMap::new()),
@@ -561,20 +608,24 @@ impl Air {
     /// its bases).
     fn find_domains(&self, heap: &Heap, pools: &[u64]) {
         let mem = heap.mem();
-        let mut out = Vec::new();
-        for at in heap.referrers(pools) {
-            let env = at - AE_POOL;
-            if u(mem, env + AE_CORE) != Some(self.core) {
-                continue;
+        let at = heap.referrers(pools);
+        for env in ENVS {
+            let mut out = Vec::new();
+            for e in at.iter().map(|at| at - AE_POOL) {
+                if u(mem, e + env.core) != Some(self.core) {
+                    continue;
+                }
+                let Some(de) = ptr(mem, e + AE_DOMAINENV) else { continue };
+                let n = u(mem, de + env.bases).unwrap_or(0);
+                if (1..=64).contains(&n) && u(mem, de + env.bases + W) == Some(de) && !out.contains(&de) {
+                    out.push(de);
+                }
             }
-            let Some(de) = ptr(mem, env + AE_DOMAINENV) else { continue };
-            let n = u(mem, de + DE_BASES).unwrap_or(0);
-            if (1..=64).contains(&n) && u(mem, de + DE_BASES + W) == Some(de) && !out.contains(&de) {
-                out.push(de);
+            if !out.is_empty() {
+                *self.env.lock().unwrap() = env;
+                *self.domains.lock().unwrap() = out;
+                break;
             }
-        }
-        if !out.is_empty() {
-            *self.domains.lock().unwrap() = out;
         }
         *self.domains_at.lock().unwrap() = Instant::now();
     }
@@ -743,6 +794,7 @@ impl Air {
     /// A domain's script globals: its map from script to ScriptEnv (an InlineHashtable of
     /// atom pairs, after one header word), each ScriptEnv's global (null until the script runs).
     fn globals(&self, mem: &Mem, de: u64) -> Vec<u64> {
+        let global = self.env.lock().unwrap().global;
         let Some(map) = ptr(mem, de + DE_MAP) else { return Vec::new() };
         let (Some(atoms), Some(size)) = (u(mem, map + 4), u(mem, map + 8)) else { return Vec::new() };
         let log = size >> 27;
@@ -756,7 +808,7 @@ impl Air {
             let key = u32::from_le_bytes(pair[..4].try_into().unwrap());
             let v = u64::from(u32::from_le_bytes(pair[4..].try_into().unwrap()));
             if key > 7 && v > 7 {
-                if let Some(g) = ptr(mem, (v & !7) + SE_GLOBAL) {
+                if let Some(g) = ptr(mem, (v & !7) + global) {
                     out.push(g);
                 }
             }
@@ -792,6 +844,99 @@ impl Air {
         known(self)
     }
 
+    /// A display object's node in the display list, checked: the node has the object too.
+    fn node(&self, mem: &Mem, o: u64) -> Option<u64> {
+        ptr(mem, o + DISPLAY_NODE).filter(|&n| u(mem, n + NODE_OBJECT) == Some(o))
+    }
+
+    /// Flash Player's stage (one per run), looked for again at most every 10 s.
+    fn stage(&self, heap: &Heap) -> Option<u64> {
+        let mem = heap.mem();
+        if !self.env.lock().unwrap().flash {
+            return None;
+        }
+        let mut kept = self.stage.lock().unwrap();
+        if let Some(o) = kept.0.filter(|&o| self.node(mem, o).is_some()) {
+            return Some(o);
+        }
+        if kept.1.is_some_and(|t| t.elapsed() < Duration::from_secs(10)) {
+            return None;
+        }
+        // From the game's own display objects (by their classes' VTables) up to the top.
+        let classes: Vec<Class> = self.classes.lock().unwrap().0.values().filter(|c| !c.library).cloned().collect();
+        let vtables: Vec<u64> = classes
+            .iter()
+            .filter_map(|c| ptr(mem, ptr(mem, ptr(mem, c.global + c.off)? + OBJ_VTABLE)? + VT_INSTANCE))
+            .filter(|&vt| ptr(mem, vt + VT_TRAITS).is_some_and(|tr| self.is_display(mem, tr)))
+            .collect();
+        let mut found: HashSet<u64> = HashSet::new();
+        let mut climbed = HashSet::new();
+        for o in heap.referrers(&vtables).into_iter().map(|at| at - OBJ_VTABLE) {
+            let Some(mut n) = self.node(mem, o) else { continue };
+            while climbed.insert(n) {
+                match ptr(mem, n + NODE_PARENT) {
+                    Some(up) => n = up,
+                    None => found.extend(ptr(mem, n + NODE_OBJECT).filter(|&o| self.node(mem, o) == Some(n))),
+                }
+            }
+        }
+        found.retain(|&o| self.traits_of(mem, o).and_then(|tr| self.class_name(mem, tr)).as_deref() == Some("Stage"));
+        // (Two would leave it open which one the game is on.)
+        let stage = found.iter().next().copied().filter(|_| found.len() == 1);
+        *kept = (stage, Some(Instant::now()));
+        stage
+    }
+
+    /// Whether objects of a class can be on the stage.
+    fn is_display(&self, mem: &Mem, tr: u64) -> bool {
+        let mut t = Some(tr);
+        for _ in 0..32 {
+            match t {
+                Some(x) if self.class_name(mem, x).as_deref() == Some("DisplayObject") => return true,
+                Some(x) => t = ptr(mem, x + TR_BASE),
+                None => return false,
+            }
+        }
+        false
+    }
+
+    /// The game's own display objects near the top of the stage, by their classes from there
+    /// (`@Preloader/Main`): a game often keeps everything in its main object and points to it
+    /// from nowhere else. One whose class isn't the only one of its kind beside it is left out.
+    fn on_stage(&self, heap: &Heap) -> Vec<(String, u64)> {
+        let mem = heap.mem();
+        let Some(top) = self.stage(heap).and_then(|o| self.node(mem, o)) else { return Vec::new() };
+        let mut out = Vec::new();
+        let mut level = vec![("@".to_owned(), top)];
+        for _ in 0..STAGE_DEPTH {
+            let mut below = Vec::new();
+            for (path, node) in level {
+                let mut beside: Vec<(String, u64, u64, bool)> = Vec::new();
+                let mut next = ptr(mem, node + NODE_CHILD);
+                let mut seen = HashSet::new();
+                while let Some(c) = next.filter(|&c| u(mem, c + NODE_PARENT) == Some(node) && seen.len() < 1000 && seen.insert(c)) {
+                    next = ptr(mem, c + NODE_NEXT);
+                    let Some(o) = ptr(mem, c + NODE_OBJECT).filter(|&o| self.node(mem, o) == Some(c)) else { continue };
+                    let Some(tr) = self.traits_of(mem, o) else { continue };
+                    let Some(name) = self.class_name(mem, tr) else { continue };
+                    beside.push((name, o, c, self.library_class(mem, tr)));
+                }
+                for (name, o, c, library) in &beside {
+                    if beside.iter().filter(|b| b.0 == *name).count() > 1 {
+                        continue;
+                    }
+                    let p = format!("{path}{}{name}", if path == "@" { "" } else { "/" });
+                    if !library {
+                        out.push((p.clone(), *o));
+                    }
+                    below.push((p, *c));
+                }
+            }
+            level = below;
+        }
+        out
+    }
+
     /// What a field of an object holds.
     fn val(&self, mem: &Mem, o: u64, s: &Slot) -> Val {
         let at = o + s.off;
@@ -809,10 +954,18 @@ impl Air {
         }
     }
 
-    /// An Array's elements (up to `MAX_ELEMENTS`) that are objects, by index.
+    /// An Array's or a Vector's elements (up to `MAX_ELEMENTS`) that are objects, by index.
     fn elements(&self, mem: &Mem, a: u64) -> Vec<(u32, u64)> {
-        let (Some(list), Some(start), Some(used)) = (ptr(mem, a + ARR_LIST), u(mem, a + ARR_START), u(mem, a + ARR_USED)) else { return Vec::new() };
-        if start != 0 || u(mem, list + 4) != Some(used) {
+        let env = *self.env.lock().unwrap();
+        let vector = env.flash && self.traits_of(mem, a).is_some_and(|tr| self.is_vector(mem, tr));
+        let (at, len) = if vector { (VEC_LIST, VEC_LEN) } else { (env.list, env.used) };
+        let (Some(list), Some(used)) = (ptr(mem, a + at), u(mem, a + len)) else { return Vec::new() };
+        if !vector && u(mem, a + env.start) != Some(0) {
+            return Vec::new();
+        }
+        let Some(count) = u(mem, list + 4) else { return Vec::new() };
+        let key = if env.flash { *self.key.get_or_init(|| count ^ used) } else { 0 };
+        if count ^ key != used {
             return Vec::new();
         }
         let n = used.min(u64::from(MAX_ELEMENTS)) as u32;
@@ -826,9 +979,17 @@ impl Air {
             .collect()
     }
 
-    /// Whether the object is an Array (Adobe's own `Array`).
+    /// Whether the object is an Array (Adobe's own `Array`), or a Vector of objects where those
+    /// are read.
     fn is_array(&self, mem: &Mem, tr: u64) -> bool {
         self.class_name(mem, tr).as_deref() == Some("Array") && self.declaration(mem, tr).is_some_and(|(a, _)| a.builtin)
+            || self.env.lock().unwrap().flash && self.is_vector(mem, tr)
+    }
+
+    /// A Vector of objects (`Vector.<battle::Unit>`): the ones of numbers keep them raw.
+    fn is_vector(&self, mem: &Mem, tr: u64) -> bool {
+        let name = self.class_name(mem, tr).unwrap_or_default();
+        name.starts_with("Vector.<") && name.ends_with('>') && !["Vector.<int>", "Vector.<uint>", "Vector.<Number>"].contains(&name.as_str())
     }
 }
 
@@ -848,9 +1009,13 @@ pub fn shared(heap: &Heap) -> Option<Arc<Air>> {
     air
 }
 
-/// The last part of a class name: `com.wbwar.creeper.GameSpace` -> `GameSpace`.
+/// The last part of a class name: `com.wbwar.creeper.GameSpace` -> `GameSpace`, and of a place
+/// on the stage: `@Preloader/Main` -> `Main`.
 fn short_name(class: &str) -> &str {
-    class.rsplit('.').next().unwrap_or(class)
+    match class.strip_prefix('@') {
+        Some(stage) => stage.rsplit('/').next().unwrap_or(stage),
+        None => class.rsplit('.').next().unwrap_or(class),
+    }
 }
 
 /// One step of a path: a field by name, or an Array's element.
@@ -863,13 +1028,15 @@ enum Step {
 /// A saved path from a class's static field to a number.
 #[derive(Clone, Debug, PartialEq)]
 pub struct AirPath {
-    /// The class, with its package (`com.wbwar.creeper.Creeper`).
+    /// The class, with its package (`com.wbwar.creeper.Creeper`), or an object on the stage
+    /// (`@Preloader/Main`, `Air::on_stage`).
     class: String,
     steps: Vec<Step>,
 }
 
 impl AirPath {
-    /// "air:<package.Class>#<static>[.<field>|[i]]...".
+    /// "air:<package.Class>#<static>[.<field>|[i]]...", or from the stage
+    /// "air:@<Class>[/<Class>]...#<field>...".
     pub fn parse(text: &str) -> Option<AirPath> {
         let (class, rest) = text.strip_prefix("air:")?.split_once('#')?;
         if class.is_empty() || class.contains([' ', '[', ']']) {
@@ -989,9 +1156,12 @@ fn constant(name: &str) -> bool {
     name.len() > 1 && name.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_') && name.chars().any(|c| c.is_ascii_uppercase())
 }
 
-/// The class the path starts from (its ClassClosure).
+/// The class the path starts from (its ClassClosure), or the object on the stage.
 pub fn find_roots(heap: &Heap, path: &AirPath) -> Vec<u64> {
     let Some(air) = shared(heap) else { return Vec::new() };
+    if path.class.starts_with('@') {
+        return air.on_stage(heap).into_iter().filter(|(p, _)| *p == path.class).map(|(_, o)| o).collect();
+    }
     air.class(heap, &path.class).into_iter().collect()
 }
 
@@ -1009,7 +1179,12 @@ fn field<'a>(slots: &'a [Slot], name: &str) -> Option<&'a Slot> {
 
 fn follow(air: &Air, mem: &Mem, closure: u64, path: &AirPath) -> Option<u64> {
     let tr = air.traits_of(mem, closure)?;
-    if air.class_name(mem, tr)? != format!("{}$", short_name(&path.class)) {
+    let (short, name) = (short_name(&path.class), air.class_name(mem, tr)?);
+    let right = match path.class.starts_with('@') {
+        true => name == short && air.node(mem, closure).is_some_and(|n| ptr(mem, n + NODE_PARENT).is_some()),
+        false => name.strip_suffix('$') == Some(short),
+    };
+    if !right {
         return None;
     }
     let mut cur = Val::Obj(closure);
@@ -1073,6 +1248,10 @@ fn groups(heap: &Heap) -> Option<Vec<Group>> {
         if !g.numbers.is_empty() {
             out.push(g);
         }
+    }
+    for (name, o) in air.on_stage(heap) {
+        let p = AirPath { class: name, steps: Vec::new() };
+        queues[queue_of(&p)].push_back((o, p, 1));
     }
     let mut visited = 0;
     let mut listed = 0;
@@ -1153,9 +1332,22 @@ pub fn player(heap: &Heap) -> Option<Vec<ListedObject>> {
     Some(out.into_iter().map(|(_, o)| o).collect())
 }
 
+/// Whether the VM runs a game's own classes: Flash's player has one in any case, for its
+/// own, also when the movie is ActionScript 1 or 2.
+pub fn has_game(heap: &Heap) -> bool {
+    let Some(air) = shared(heap) else { return false };
+    air.index(heap.mem());
+    let found = air.classes.lock().unwrap().0.values().any(|c| !c.library);
+    found
+}
+
 /// The path to a number the list has, checked by following it the way a restart does.
 pub fn discover(heap: &Heap, target: u64) -> Option<(AirPath, Vec<u64>)> {
     let path = groups(heap)?.into_iter().flat_map(|g| g.numbers).find(|n| n.1 == target)?.3;
+    // A scrambled name may hold anything: it has to read back from a saved line as it was.
+    if path.text().contains(char::is_whitespace) || AirPath::parse(&path.text()).as_ref() != Some(&path) {
+        return None;
+    }
     let leads = walk(heap, &find_roots(heap, &path), &path);
     leads.contains(&target).then_some((path, leads))
 }
@@ -1165,7 +1357,7 @@ pub fn discover(heap: &Heap, target: u64) -> Option<(AirPath, Vec<u64>)> {
 pub fn diagnose(heap: &Heap, at: &str) -> Vec<String> {
     let t = Instant::now();
     let mem = heap.mem();
-    let Some(air) = shared(heap) else { return vec!["no ActionScript VM found (only 32-bit AIR runtimes are read)".into()] };
+    let Some(air) = shared(heap) else { return vec!["no ActionScript 3 VM found (read: 32-bit AIR runtimes, and Flash in Adobe's player 32)".into()] };
     air.index(mem);
     let n = air.classes.lock().unwrap().0.len();
     let pools = air.pools.lock().unwrap().values().filter(|a| a.is_some()).count();
@@ -1174,10 +1366,12 @@ pub fn diagnose(heap: &Heap, at: &str) -> Vec<String> {
         let mut names: Vec<String> = air.classes.lock().unwrap().0.iter().filter(|(_, c)| !c.library).map(|(n, _)| n.clone()).collect();
         names.sort();
         out.extend(names.into_iter().map(|n| format!("class {n}")));
+        out.extend(air.stage(heap).map(|o| format!("stage {o:#x}")));
+        out.extend(air.on_stage(heap).into_iter().map(|(p, o)| format!("on stage {p} {o:#x}")));
         return out;
     }
     let (class, rest) = at.split_once('#').unwrap_or((at, ""));
-    let Some(mut o) = air.class(heap, class) else { return vec![format!("{class}: not initialised")] };
+    let Some(mut o) = find_roots(heap, &AirPath { class: class.to_owned(), steps: Vec::new() }).first().copied() else { return vec![format!("{class}: not initialised")] };
     if !rest.is_empty() {
         let Some(p) = AirPath::parse(&format!("air:{class}#{rest}")) else { return vec![format!("{at}: not a path")] };
         for s in &p.steps {
@@ -1217,7 +1411,7 @@ mod tests {
 
     #[test]
     fn paths_read_back() {
-        for text in ["air:com.wbwar.creeper.Creeper#instance.gameScreen.gameSpace.stash", "air:Main#game.units[3].hp", "air:G#grid[1][2]"] {
+        for text in ["air:com.wbwar.creeper.Creeper#instance.gameScreen.gameSpace.stash", "air:Main#game.units[3].hp", "air:G#grid[1][2]", "air:@Preloader/Main#_-5f._-Ld[0].player._-Fe"] {
             assert_eq!(AirPath::parse(text).unwrap().text(), text, "{text}");
         }
         let p = AirPath::parse("air:a.b.Game#hero.items[3].hp").unwrap();
@@ -1225,6 +1419,9 @@ mod tests {
         assert_eq!(p.steps, vec![Step::Field("hero".into()), Step::Field("items".into()), Step::Index(3), Step::Field("hp".into())]);
         assert_eq!(p.shown(), "Game.hero.items[3].hp");
         assert_eq!(p.player_part().unwrap().shown(), "Game.hero");
+        let p = AirPath::parse("air:@Preloader/Main#screens[0].player.gold").unwrap();
+        assert_eq!(p.class, "@Preloader/Main");
+        assert_eq!(p.shown(), "Main.screens[0].player.gold");
         assert!(AirPath::parse("air:Game").is_none());
         assert!(AirPath::parse("air:#x").is_none());
         assert!(AirPath::parse("air:G#a..b").is_none());

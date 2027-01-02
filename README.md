@@ -57,7 +57,7 @@ Feedback in its menu, or an issue here).
 6. **More like this**: found one power's timer or one unit's health? Find Them on its card
    watches the game's code that changes it while you use the others, and saves each one with
    the same range.
-7. **Browse by name** (Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV and MZ, Java, Python (Ren'Py, pygame), Adobe AIR, older Flash games (ActionScript 1 and 2, in Adobe's player, as Flashpoint runs them), Lua games such as LÖVE's, and web games in recent Electron versions: plain JavaScript, Phaser, GDevelop or Construct 2): the Browse tab lists your character's numbers by
+7. **Browse by name** (Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV and MZ, Java, Python (Ren'Py, pygame), Adobe AIR, Flash games (in Adobe's player, as Flashpoint runs them), Lua games such as LÖVE's, and web games in recent Electron versions: plain JavaScript, Phaser, GDevelop or Construct 2): the Browse tab lists your character's numbers by
    the names the game gives them (health, ammo, run speed, jump height; in RPG Maker games the
    party's gold and items, each hero's HP, MP and level, the game's variables), no search needed.
    In Unreal Engine, Unity, RPG Maker, Godot, Java, Lua, Python, Flash and web games it lists their on/off flags too, with a switch to
@@ -87,10 +87,10 @@ anti-cheat files.
 
 Native Linux games and Windows games under Proton or Wine, from Steam, Heroic, Lutris or anywhere
 else. Ferret finds values again by the game's own code, by the names Unreal, Unity (Mono and
-IL2CPP), Godot, GameMaker, RPG Maker MV and MZ, Java, Python, Adobe AIR (32-bit), Flash (ActionScript 1 and 2), Lua (LuaJIT: LÖVE, Defold) and Electron web games give their objects and variables, or by pointer paths. Tried so far, among others:
+IL2CPP), Godot, GameMaker, RPG Maker MV and MZ, Java, Python, Adobe AIR (32-bit), Flash, Lua (LuaJIT: LÖVE, Defold) and Electron web games give their objects and variables, or by pointer paths. Tried so far, among others:
 SuperTux, Terraria, Valheim, ULTRAKILL, Creeper World 4, Brotato, Lumencraft, Forager, Prey,
 Mass Effect: Andromeda, Starship Troopers: Ultimate Bug War!, Quake II RTX, Skyrim Special Edition,
-Shattered Pixel Dungeon (Java), Creeper World Anniversary Edition (Adobe AIR), Flash games in Ruffle, and Duck Life 4 (Flash, in Flashpoint).
+Shattered Pixel Dungeon (Java), Creeper World Anniversary Edition (Adobe AIR), Flash games in Ruffle, and Duck Life 4 and Takeover (Flash, in Flashpoint).
 
 Values a game hides (memory scramblers like CodeStage Anti-Cheat Toolkit in some Unity games)
 can't be found: Ferret says so when you open such a game.

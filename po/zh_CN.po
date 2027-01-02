@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:04+0000\n"
+"POT-Creation-Date: 2027-01-02 02:07+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
@@ -622,9 +622,9 @@ msgstr "你的角色现在不在游戏中（菜单或加载画面？）。开始
 #: src/core.rs:4672
 msgid ""
 "Ferret can list a game's numbers by name only in Unreal Engine, Unity, "
-"Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash "
-"(ActionScript 1 and 2, in Adobe's player) and Adobe AIR games so far."
-msgstr "目前 Ferret 只能在 Unreal Engine、Unity、Godot、GameMaker、RPG Maker MV/MZ、Lua（LuaJIT）、Java、Python、Flash（ActionScript 1 和 2，在 Adobe 播放器中）和 Adobe AIR 游戏中按名称列出游戏的数字。"
+"Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash (in "
+"Adobe's player) and Adobe AIR games so far."
+msgstr "目前 Ferret 只能在 Unreal Engine、Unity、Godot、GameMaker、RPG Maker MV/MZ、Lua（LuaJIT）、Java、Python、Flash（在 Adobe 播放器中）和 Adobe AIR 游戏中按名称列出游戏的数字。"
 
 #: src/core.rs:4752
 msgid "This tweak can't be used right now. Is your character in the game?"

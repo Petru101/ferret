@@ -4669,7 +4669,7 @@ impl Core {
         }
         if let Some(why) = reply.iter().find_map(|l| l.strip_prefix("none engine ")) {
             self.say(&format!("no list by name: {why}"));
-            return Err(tr!("Ferret can list a game's numbers by name only in Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash (ActionScript 1 and 2, in Adobe's player) and Adobe AIR games so far."));
+            return Err(tr!("Ferret can list a game's numbers by name only in Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash (in Adobe's player) and Adobe AIR games so far."));
         }
         let mut list: Vec<PlayerObject> = Vec::new();
         for l in &reply {
