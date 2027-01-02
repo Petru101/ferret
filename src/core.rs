@@ -364,10 +364,10 @@ impl Helper {
 }
 
 /// A named path through the engine's own names (Unreal objects, Unity classes, Godot scripts and
-/// dictionaries, RPG Maker's globals, GameMaker's variables, Lua tables, Java's, Python's and
-/// ActionScript's objects): nothing better to upgrade it to.
+/// dictionaries, RPG Maker's globals, GameMaker's variables, Lua tables, Java's, Python's,
+/// Flash's and Adobe AIR's objects): nothing better to upgrade it to.
 fn engine_path(text: &str) -> bool {
-    ["ue:", "mono:", "il2cpp:", "gd:", "cs:", "js:", "gml:", "lua:", "java:", "py:", "air:", "web:", "{"].iter().any(|p| text.starts_with(p))
+    ["ue:", "mono:", "il2cpp:", "gd:", "cs:", "js:", "gml:", "lua:", "java:", "py:", "air:", "as2:", "web:", "{"].iter().any(|p| text.starts_with(p))
 }
 
 /// A name the helper lists in Ferret's words rather than the game's ("@gold": RPG Maker's
@@ -404,7 +404,7 @@ fn backed_by_code(text: &str) -> bool {
 /// float are mostly huge or tiny (a pattern that matches in the wrong place after an update).
 fn plausible(kind: Kind, v: f64) -> bool {
     match kind {
-        Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py => v == 0.0 || (1e-9..1e15).contains(&v.abs()),
+        Kind::F32 | Kind::F64 | Kind::Gm | Kind::Lua | Kind::Py | Kind::As2 => v == 0.0 || (1e-9..1e15).contains(&v.abs()),
         _ => true,
     }
 }
@@ -672,6 +672,10 @@ pub enum Kind {
     /// A web game's scope variable (the helper's web.rs): read and written by what its slot
     /// holds then (a small integer, a double's box, a ContextCell). Listed by the Browse tab.
     JsVar,
+    /// A Flash game's variable (the helper's flash.rs), a number or a true/false: read and
+    /// written by what its entry holds then. Listed by the Browse tab; never searched for.
+    As2,
+    As2Bool,
 }
 
 /// The names of `Kind::Bit`, as the helper takes them.
@@ -700,6 +704,8 @@ impl Kind {
             Kind::I8 => "i8",
             Kind::I64 => "i64",
             Kind::JsVar => "jsvar",
+            Kind::As2 => "as2",
+            Kind::As2Bool => "as2bool",
         }
     }
 
@@ -707,12 +713,12 @@ impl Kind {
         if let Some(n) = BITS.iter().position(|b| *b == s) {
             return Some(Kind::Bit(n as u8));
         }
-        Kind::ALL.into_iter().chain([Kind::Gm, Kind::Lua, Kind::Py, Kind::Smi, Kind::JsBool, Kind::LuaBool, Kind::PyBool, Kind::U8, Kind::I8, Kind::I64, Kind::JsVar]).find(|k| k.name() == s)
+        Kind::ALL.into_iter().chain([Kind::Gm, Kind::Lua, Kind::Py, Kind::Smi, Kind::JsBool, Kind::LuaBool, Kind::PyBool, Kind::U8, Kind::I8, Kind::I64, Kind::JsVar, Kind::As2, Kind::As2Bool]).find(|k| k.name() == s)
     }
 
     /// On or off (1 or 0), not a number: the window shows a switch.
     pub fn flag(self) -> bool {
-        matches!(self, Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool)
+        matches!(self, Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool)
     }
 
     fn with_article(self) -> String {
@@ -722,7 +728,7 @@ impl Kind {
 
     /// Whole numbers in memory (a game may still show them with decimals: 12 as "1.2").
     pub fn whole(self) -> bool {
-        matches!(self, Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::U8 | Kind::I8 | Kind::I64)
+        matches!(self, Kind::I32 | Kind::Xor | Kind::U16 | Kind::Smi | Kind::Bit(_) | Kind::JsBool | Kind::LuaBool | Kind::PyBool | Kind::As2Bool | Kind::U8 | Kind::I8 | Kind::I64)
     }
 
     pub fn describe(self) -> &'static str {
@@ -743,6 +749,8 @@ impl Kind {
             Kind::U8 | Kind::I8 => "1-byte whole number",
             Kind::I64 => "8-byte whole number",
             Kind::JsVar => "JavaScript number",
+            Kind::As2 => "Flash number",
+            Kind::As2Bool => "Flash on/off flag",
         }
     }
 }
@@ -4643,7 +4651,7 @@ impl Core {
     }
 
     /// Whether the Browse tab can list this game's numbers by name (an Unreal game whose objects
-    /// Ferret reads, a Unity, Godot, RPG Maker MV/MZ, GameMaker or Lua game).
+    /// Ferret reads, a Unity, Godot, RPG Maker MV/MZ, GameMaker, Lua or Flash game).
     pub fn browsable(&mut self) -> bool {
         self.game.is_some() && self.helper.call("browsable").iter().any(|l| l.starts_with("browsable ") && l != "browsable no")
     }
@@ -4661,7 +4669,7 @@ impl Core {
         }
         if let Some(why) = reply.iter().find_map(|l| l.strip_prefix("none engine ")) {
             self.say(&format!("no list by name: {why}"));
-            return Err(tr!("Ferret can list a game's numbers by name only in Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python and Adobe AIR games so far."));
+            return Err(tr!("Ferret can list a game's numbers by name only in Unreal Engine, Unity, Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash (ActionScript 1 and 2, in Adobe's player) and Adobe AIR games so far."));
         }
         let mut list: Vec<PlayerObject> = Vec::new();
         for l in &reply {

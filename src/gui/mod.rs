@@ -1712,6 +1712,8 @@ fn kind_text(kind: crate::core::Kind) -> String {
         Kind::U8 | Kind::I8 => tr!("1-byte whole number"),
         Kind::I64 => tr!("8-byte whole number"),
         Kind::JsVar => tr!("JavaScript number"),
+        Kind::As2 => tr!("Flash number"),
+        Kind::As2Bool => tr!("Flash on/off flag"),
     }
 }
 

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ferret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 08:51+0000\n"
+"POT-Creation-Date: 2027-01-01 14:04+0000\n"
 "Last-Translator: Claude (AI)\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -103,23 +103,23 @@ msgstr "Timer"
 msgid "Frames left"
 msgstr "Verbleibende Frames"
 
-#: src/core.rs:876
+#: src/core.rs:884
 msgid "To allow it until the next restart, run this in a terminal:"
 msgstr ""
 "Um es bis zum nächsten Neustart zu erlauben, führe das in einem Terminal aus:"
 
-#: src/core.rs:878
+#: src/core.rs:886
 msgid ""
 "This lets any program you run read and change your other programs' memory."
 msgstr ""
 "Damit kann jedes Programm, das du startest, den Speicher deiner anderen "
 "Programme lesen und ändern."
 
-#: src/core.rs:879
+#: src/core.rs:887
 msgid "To keep it that way:"
 msgstr "Um es dauerhaft so zu lassen:"
 
-#: src/core.rs:880
+#: src/core.rs:888
 msgid ""
 "With your password, Ferret allows it for itself until you close it. The rest "
 "of your system stays as it is."
@@ -127,7 +127,7 @@ msgstr ""
 "Mit deinem Passwort erlaubt Ferret es nur sich selbst, bis du es schließt. "
 "Der Rest deines Systems bleibt, wie er ist."
 
-#: src/core.rs:885
+#: src/core.rs:893
 msgid ""
 "Your system only lets programs change the memory of programs they started "
 "themselves (kernel.yama.ptrace_scope is 1). Windows games running through "
@@ -137,7 +137,7 @@ msgstr ""
 "die sie selbst gestartet haben (kernel.yama.ptrace_scope ist 1). Windows-"
 "Spiele über Proton oder Wine funktionieren trotzdem."
 
-#: src/core.rs:891
+#: src/core.rs:899
 msgid ""
 "Your system only lets administrators change other programs' memory "
 "(kernel.yama.ptrace_scope is 2)."
@@ -145,7 +145,7 @@ msgstr ""
 "Dein System erlaubt nur Administratoren, den Speicher anderer Programme zu "
 "ändern (kernel.yama.ptrace_scope ist 2)."
 
-#: src/core.rs:896
+#: src/core.rs:904
 #, rust-format
 msgid ""
 "Your system has turned off changing other programs' memory until it restarts "
@@ -154,11 +154,11 @@ msgstr ""
 "Dein System hat das Ändern des Speichers anderer Programme bis zum Neustart "
 "abgeschaltet (kernel.yama.ptrace_scope ist {scope})."
 
-#: src/core.rs:899
+#: src/core.rs:907
 msgid "To allow it, run this in a terminal and restart:"
 msgstr "Um es zu erlauben, führe das in einem Terminal aus und starte neu:"
 
-#: src/core.rs:1472
+#: src/core.rs:1480
 msgid ""
 "Java game: Ferret only shows this value. Java moves its objects around, so a "
 "later write could land in another object and crash the game. Save it from "
@@ -171,28 +171,35 @@ msgstr ""
 "erneut und speichere ihn: Werte, die das Spiel benennt, werden sicher "
 "geändert."
 
-#: src/core.rs:1555
+#: src/core.rs:1563
 #, rust-format
 msgid ""
 "Again nothing in the game went from {from} to {n}. The game probably doesn't "
 "store this number the way it shows it, so Ferret may not be able to find it."
-msgstr "Wieder ist nichts im Spiel von {from} auf {n} gegangen. Das Spiel speichert diese Zahl wahrscheinlich nicht so, wie es sie anzeigt, deshalb kann Ferret sie vielleicht nicht finden."
+msgstr ""
+"Wieder ist nichts im Spiel von {from} auf {n} gegangen. Das Spiel speichert "
+"diese Zahl wahrscheinlich nicht so, wie es sie anzeigt, deshalb kann Ferret "
+"sie vielleicht nicht finden."
 
-#: src/core.rs:1559
+#: src/core.rs:1567
 #, rust-format
 msgid ""
 "Nothing in the game went from {from} to {n}, so Ferret started a new search "
 "for {n}."
-msgstr "Nichts im Spiel ist von {from} auf {n} gegangen, deshalb hat Ferret eine neue Suche nach {n} gestartet."
+msgstr ""
+"Nichts im Spiel ist von {from} auf {n} gegangen, deshalb hat Ferret eine "
+"neue Suche nach {n} gestartet."
 
-#: src/core.rs:1560
+#: src/core.rs:1568
 #, rust-format
 msgid ""
 "None of the places Ferret followed holds {n}, so it started a new search for "
 "{n}."
-msgstr "Keine der Stellen, denen Ferret gefolgt ist, enthält {n}, deshalb hat es eine neue Suche nach {n} gestartet."
+msgstr ""
+"Keine der Stellen, denen Ferret gefolgt ist, enthält {n}, deshalb hat es "
+"eine neue Suche nach {n} gestartet."
 
-#: src/core.rs:1670
+#: src/core.rs:1678
 #, rust-format
 msgid ""
 "its pointer paths disagree ({agree} of {total} lead to one place, "
@@ -201,14 +208,14 @@ msgstr ""
 "seine Zeigerpfade sind sich uneinig ({agree} von {total} führen zu einer "
 "Stelle, {elsewhere} zu einer anderen)"
 
-#: src/core.rs:1677
+#: src/core.rs:1685
 #, rust-format
 msgid "only {agree} of its {n} pointer path leads anywhere"
 msgid_plural "only {agree} of its {n} pointer paths leads anywhere"
 msgstr[0] "nur {agree} von seinem {n} Zeigerpfad führt irgendwohin"
 msgstr[1] "nur {agree} von seinen {n} Zeigerpfaden führen irgendwohin"
 
-#: src/core.rs:1714
+#: src/core.rs:1722
 msgid ""
 "The one place left put a test value back at once, like a copy the game "
 "redraws its display from; the game may keep the value in a form Ferret can't "
@@ -219,25 +226,25 @@ msgstr ""
 "Wert in einer Form, nach der Ferret noch nicht suchen kann (eine 2-Byte-Zahl "
 "oder eine verschlüsselte)."
 
-#: src/core.rs:1971
+#: src/core.rs:1979
 msgid "attach to a game first"
 msgstr "öffne zuerst ein Spiel"
 
-#: src/core.rs:2141 src/core.rs:2154
+#: src/core.rs:2149 src/core.rs:2162
 #, rust-format
 msgid "Ferret couldn't get permission: {why}"
 msgstr "Ferret hat keine Erlaubnis bekommen: {why}"
 
-#: src/core.rs:2148
+#: src/core.rs:2156
 msgid "The password dialog was closed before Ferret got permission."
 msgstr ""
 "Der Passwortdialog wurde geschlossen, bevor Ferret die Erlaubnis bekam."
 
-#: src/core.rs:2151
+#: src/core.rs:2159
 msgid "Ferret didn't get permission."
 msgstr "Ferret hat keine Erlaubnis bekommen."
 
-#: src/core.rs:2152
+#: src/core.rs:2160
 msgid ""
 "On a Steam Deck, set a password first: open Konsole in desktop mode and run "
 "this, then try again."
@@ -245,15 +252,15 @@ msgstr ""
 "Auf einem Steam Deck lege zuerst ein Passwort fest: Öffne im Desktop-Modus "
 "Konsole, führe das hier aus und versuche es dann noch einmal."
 
-#: src/core.rs:2293 src/core.rs:2316 src/core.rs:3161
+#: src/core.rs:2301 src/core.rs:2324 src/core.rs:3169
 msgid "the value needs a name"
 msgstr "der Wert braucht einen Namen"
 
-#: src/core.rs:2297
+#: src/core.rs:2305
 msgid "narrow down to exactly one address first"
 msgstr "grenze zuerst auf genau eine Adresse ein"
 
-#: src/core.rs:2346
+#: src/core.rs:2354
 msgid ""
 "Ferret can't find this number again by its name, so it isn't saved. Find it "
 "with a search instead."
@@ -261,36 +268,36 @@ msgstr ""
 "Ferret kann diese Zahl nicht über ihren Namen wiederfinden, darum ist sie "
 "nicht gespeichert. Finde sie stattdessen mit einer Suche."
 
-#: src/core.rs:2416
+#: src/core.rs:2424
 #, rust-format
 msgid "Ferret can't find it again by code or by name, and {why}"
 msgstr ""
 "Ferret kann ihn weder über Code noch über einen Namen wiederfinden, und {why}"
 
-#: src/core.rs:2582
+#: src/core.rs:2590
 msgid "no pointer from the game's own memory leads to it"
 msgstr "kein Zeiger aus dem eigenen Speicher des Spiels führt dorthin"
 
-#: src/core.rs:2591
+#: src/core.rs:2599
 msgid "every pointer path to it changed within seconds"
 msgstr "jeder Zeigerpfad dorthin hat sich innerhalb von Sekunden geändert"
 
-#: src/core.rs:2602
+#: src/core.rs:2610
 #, rust-format
 msgid "the pointer scan failed: {e}"
 msgstr "die Zeigersuche ist fehlgeschlagen: {e}"
 
-#: src/core.rs:2707 src/core.rs:2771
+#: src/core.rs:2715 src/core.rs:2779
 #, rust-format
 msgid "{name} isn't saved"
 msgstr "{name} ist nicht gespeichert"
 
-#: src/core.rs:2712
+#: src/core.rs:2720
 #, rust-format
 msgid "{name} is confirmed already"
 msgstr "{name} ist schon bestätigt"
 
-#: src/core.rs:2716
+#: src/core.rs:2724
 #, rust-format
 msgid ""
 "{name} was saved in this run of the game, where all its pointer paths lead "
@@ -300,36 +307,36 @@ msgstr ""
 "Zeigerpfade dorthin führen: Das beweist noch nichts. Bestätige ihn nach "
 "einem Neustart des Spiels"
 
-#: src/core.rs:2731
+#: src/core.rs:2739
 #, rust-format
 msgid "none of {name}'s pointer paths lead anywhere now"
 msgstr "keiner der Zeigerpfade von {name} führt gerade irgendwohin"
 
-#: src/core.rs:2734 src/core.rs:2769
+#: src/core.rs:2742 src/core.rs:2777
 #, rust-format
 msgid "{name} can't be confirmed: {why}"
 msgstr "{name} kann nicht bestätigt werden: {why}"
 
-#: src/core.rs:2754
+#: src/core.rs:2762
 #, rust-format
 msgid "{name} confirmed: Ferret finds it this way from now on"
 msgstr "{name} bestätigt: Ferret findet ihn ab jetzt auf diesem Weg"
 
-#: src/core.rs:2763
+#: src/core.rs:2771
 #, rust-format
 msgid "{name} isn't in the game right now: load a save, then check it again"
 msgstr ""
 "{name} ist gerade nicht im Spiel: Lade einen Spielstand und prüfe ihn dann "
 "erneut"
 
-#: src/core.rs:2766
+#: src/core.rs:2774
 #, rust-format
 msgid "{name} can't be confirmed: its name doesn't lead to one value ({why})"
 msgstr ""
 "{name} kann nicht bestätigt werden: Sein Name führt nicht zu einem einzigen "
 "Wert ({why})"
 
-#: src/core.rs:2853
+#: src/core.rs:2861
 msgid ""
 "it was imported and isn't checked yet. If the game shows the number Ferret "
 "reads, say so in the Values tab"
@@ -337,19 +344,19 @@ msgstr ""
 "er wurde importiert und ist noch nicht geprüft. Wenn das Spiel die Zahl "
 "zeigt, die Ferret liest, sag es im Tab „Werte“"
 
-#: src/core.rs:2856
+#: src/core.rs:2864
 #, rust-format
 msgid "its name doesn't lead to one value ({why})"
 msgstr "sein Name führt nicht zu einem einzigen Wert ({why})"
 
-#: src/core.rs:2860
+#: src/core.rs:2868
 msgid ""
 "its pointer paths are guesses until a later run of the game confirms them"
 msgstr ""
 "seine Zeigerpfade sind Vermutungen, bis ein späterer Lauf des Spiels sie "
 "bestätigt"
 
-#: src/core.rs:2977
+#: src/core.rs:2985
 #, rust-format
 msgid ""
 "{name}: it was imported and isn't checked yet. If the game shows the number "
@@ -358,7 +365,7 @@ msgstr ""
 "{name}: Er wurde importiert und ist noch nicht geprüft. Wenn das Spiel die "
 "Zahl zeigt, die Ferret liest, sag es im Tab „Werte“"
 
-#: src/core.rs:2983
+#: src/core.rs:2991
 #, rust-format
 msgid ""
 "its pointer paths aren't confirmed yet: confirm it in the Values tab if the "
@@ -368,22 +375,22 @@ msgstr ""
 "wenn das Spiel seine Zahl zeigt, oder finde ihn erneut und speichere ihn als "
 "{name}"
 
-#: src/core.rs:3030
+#: src/core.rs:3038
 msgid "Nothing is kept in range in this game"
 msgstr "In diesem Spiel wird nichts im Bereich gehalten"
 
-#: src/core.rs:3113 src/core.rs:3141 src/core.rs:3143 src/core.rs:3166
-#: src/core.rs:3224 src/core.rs:3527 src/core.rs:4184
+#: src/core.rs:3121 src/core.rs:3149 src/core.rs:3151 src/core.rs:3174
+#: src/core.rs:3232 src/core.rs:3535 src/core.rs:4192
 #, rust-format
 msgid "no saved value called {name}"
 msgstr "kein gespeicherter Wert namens {name}"
 
-#: src/core.rs:3172
+#: src/core.rs:3180
 #, rust-format
 msgid "{name} is the name of another saved value already"
 msgstr "{name} ist schon der Name eines anderen gespeicherten Werts"
 
-#: src/core.rs:3228
+#: src/core.rs:3236
 #, rust-format
 msgid ""
 "Ferret finds others like {name} through the game's code that changes it, and "
@@ -394,7 +401,7 @@ msgstr ""
 "ändert, und kennt diesen Code nicht: Finde {name} erneut und speichere den "
 "Wert, während er sich im Spiel ändert"
 
-#: src/core.rs:3233
+#: src/core.rs:3241
 #, rust-format
 msgid ""
 "{name} isn't found in this run yet: let it change in the game once, then try "
@@ -403,7 +410,7 @@ msgstr ""
 "{name} wurde in dieser Sitzung noch nicht gefunden: Lass den Wert sich "
 "einmal im Spiel ändern und versuch es dann noch mal"
 
-#: src/core.rs:3266
+#: src/core.rs:3274
 #, rust-format
 msgid ""
 "Nothing else ran the code that changes {name} while Ferret watched. Use the "
@@ -414,7 +421,7 @@ msgstr ""
 "{name} ändert. Benutze die anderen im Spiel, während Ferret zusieht (deine "
 "anderen Kräfte, andere Einheiten), und klick dann auf Fertig."
 
-#: src/core.rs:3273
+#: src/core.rs:3281
 #, rust-format
 msgid ""
 "Ferret found {n} more like {name}, but nothing next to the two tells them "
@@ -431,12 +438,12 @@ msgstr[1] ""
 "unterscheidet sie, also könnte Ferret sie nicht einzeln wiederfinden: nicht "
 "gespeichert"
 
-#: src/core.rs:3333
+#: src/core.rs:3341
 #, rust-format
 msgid "The others like {name} are saved already"
 msgstr "Die anderen wie {name} sind schon gespeichert"
 
-#: src/core.rs:3335
+#: src/core.rs:3343
 #, rust-format
 msgid "Found {n} more like {name}: {names}. It's kept in range like {name}."
 msgid_plural ""
@@ -448,7 +455,7 @@ msgstr[1] ""
 "{n} weitere Werte wie {name} gefunden: {names}. Jeder wird wie {name} im "
 "Bereich gehalten."
 
-#: src/core.rs:3342
+#: src/core.rs:3350
 #, rust-format
 msgid "Found {n} more like {name}: {names}. It's in the Values tab."
 msgid_plural "Found {n} more like {name}: {names}. They're in the Values tab."
@@ -457,7 +464,7 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} weitere Werte wie {name} gefunden: {names}. Sie stehen im Tab „Werte“."
 
-#: src/core.rs:3366
+#: src/core.rs:3374
 #, rust-format
 msgid ""
 "{name}: imported and not checked yet. On its card in the Values tab, click "
@@ -466,7 +473,7 @@ msgstr ""
 "{name}: importiert und noch nicht geprüft. Klicke auf seiner Karte im Tab "
 "„Werte“ auf „Ja, es zeigt …“, wenn das Spiel diese Zahl zeigt"
 
-#: src/core.rs:3373
+#: src/core.rs:3381
 #, rust-format
 msgid ""
 "{name}: its name is longer than 32 letters (save it again with a shorter one)"
@@ -474,7 +481,7 @@ msgstr ""
 "{name}: Sein Name ist länger als 32 Zeichen (speichere ihn mit einem "
 "kürzeren erneut)"
 
-#: src/core.rs:3380
+#: src/core.rs:3388
 #, rust-format
 msgid ""
 "{name}: its pointer paths start in files that differ between computers "
@@ -483,7 +490,7 @@ msgstr ""
 "{name}: Seine Zeigerpfade beginnen in Dateien, die sich zwischen Computern "
 "unterscheiden (Grafiktreiber, Wine, Steam)"
 
-#: src/core.rs:3384
+#: src/core.rs:3392
 #, rust-format
 msgid ""
 "{name}: its pointer paths aren't confirmed yet (restart the game and check "
@@ -492,27 +499,27 @@ msgstr ""
 "{name}: Seine Zeigerpfade sind noch nicht bestätigt (starte das Spiel neu "
 "und prüfe ihn)"
 
-#: src/core.rs:3386
+#: src/core.rs:3394
 #, rust-format
 msgid "{name}: Ferret has no way to find it that works on other computers"
 msgstr ""
 "{name}: Ferret hat keinen Weg, ihn zu finden, der auf anderen Computern "
 "funktioniert"
 
-#: src/core.rs:3404
+#: src/core.rs:3412
 msgid "Nothing is saved for this game yet"
 msgstr "Für dieses Spiel ist noch nichts gespeichert"
 
-#: src/core.rs:3405
+#: src/core.rs:3413
 msgid "Nothing to export."
 msgstr "Nichts zu exportieren."
 
-#: src/core.rs:3434
+#: src/core.rs:3442
 #, rust-format
 msgid "These values are for {theirs}, not {exe}"
 msgstr "Diese Werte sind für {theirs}, nicht für {exe}"
 
-#: src/core.rs:3439
+#: src/core.rs:3447
 #, rust-format
 msgid ""
 "These values are for another game with a program called {exe} (Steam app "
@@ -521,21 +528,21 @@ msgstr ""
 "Diese Werte sind für ein anderes Spiel mit einem Programm namens {exe} "
 "(Steam-App {theirs}, dieses ist {ours})"
 
-#: src/core.rs:3454
+#: src/core.rs:3462
 #, rust-format
 msgid "{name}: you have it already, as {mine}"
 msgstr "{name}: hast du schon, als {mine}"
 
-#: src/core.rs:3496
+#: src/core.rs:3504
 msgid "Nothing imported."
 msgstr "Nichts importiert."
 
-#: src/core.rs:3519
+#: src/core.rs:3527
 #, rust-format
 msgid "At most ({max}) is lower than at least ({min}): nothing changed"
 msgstr "Höchstens ({max}) ist kleiner als mindestens ({min}): Nichts geändert"
 
-#: src/core.rs:4136
+#: src/core.rs:4144
 #, rust-format
 msgid ""
 "{name} not written: a tweak in the Browse tab keeps this place while it's "
@@ -544,7 +551,7 @@ msgstr ""
 "{name} nicht geschrieben: Eine Anpassung im Tab „Durchsuchen“ hält diese "
 "Stelle, solange sie an ist. Schalte sie dort zuerst aus."
 
-#: src/core.rs:4142
+#: src/core.rs:4150
 #, rust-format
 msgid ""
 "{name} not written: it was imported and isn't checked yet. If the game shows "
@@ -553,12 +560,12 @@ msgstr ""
 "{name} nicht geschrieben: Er wurde importiert und ist noch nicht geprüft. "
 "Wenn das Spiel die Zahl zeigt, die Ferret liest, sag es im Tab „Werte“"
 
-#: src/core.rs:4165
+#: src/core.rs:4173
 #, rust-format
 msgid "{name} isn't in the game right now (is a save loaded?)"
 msgstr "{name} ist gerade nicht im Spiel (ist ein Spielstand geladen?)"
 
-#: src/core.rs:4168
+#: src/core.rs:4176
 #, rust-format
 msgid ""
 "{name} not written: its name doesn't lead to one value ({why}). Find it "
@@ -567,12 +574,12 @@ msgstr ""
 "{name} nicht geschrieben: Sein Name führt nicht zu einem einzigen Wert "
 "({why}). Finde ihn erneut und speichere ihn als {name}."
 
-#: src/core.rs:4186
+#: src/core.rs:4194
 #, rust-format
 msgid "{name} can't be found right now (is a save loaded?)"
 msgstr "{name} ist gerade nicht zu finden (ist ein Spielstand geladen?)"
 
-#: src/core.rs:4190
+#: src/core.rs:4198
 #, rust-format
 msgid ""
 "not written: {why}, so it could land in the wrong place. Find it again and "
@@ -582,7 +589,7 @@ msgstr ""
 "Finde ihn erneut und speichere ihn als {name}: Das bestätigt den richtigen "
 "Pfad"
 
-#: src/core.rs:4262
+#: src/core.rs:4270
 msgid ""
 "The game's picture was black. Capture again, then go back to the game for a "
 "moment."
@@ -590,46 +597,46 @@ msgstr ""
 "Das Bild des Spiels war schwarz. Nimm es noch einmal auf und wechsle dann "
 "kurz ins Spiel zurück."
 
-#: src/core.rs:4409
+#: src/core.rs:4417
 msgid "a move of the bar"
 msgstr "eine Bewegung des Balkens"
 
-#: src/core.rs:4410
+#: src/core.rs:4418
 msgid "a reading while it moved"
 msgstr "eine Messung, während er sich bewegte"
 
-#: src/core.rs:4411
+#: src/core.rs:4419
 msgid "a reading while it stayed still"
 msgstr "eine Messung, während er stillstand"
 
-#: src/core.rs:4412
+#: src/core.rs:4420
 msgid "copying the game's memory"
 msgstr "das Kopieren des Spielspeichers"
 
-#: src/core.rs:4413
+#: src/core.rs:4421
 #, rust-format
 msgid "the search for {n}"
 msgstr "die Suche nach {n}"
 
-#: src/core.rs:4414
+#: src/core.rs:4422
 #, rust-format
 msgid "ruling out {place}"
 msgstr "das Ausschließen von {place}"
 
-#: src/core.rs:4415
+#: src/core.rs:4423
 #, rust-format
 msgid "picking {place}"
 msgstr "die Wahl von {place}"
 
-#: src/core.rs:4416
+#: src/core.rs:4424
 msgid "starting over"
 msgstr "den Neuanfang"
 
-#: src/core.rs:4480
+#: src/core.rs:4488
 msgid "The number is back in the box."
 msgstr "Die Zahl ist wieder im Rahmen."
 
-#: src/core.rs:4482
+#: src/core.rs:4490
 msgid ""
 "The game's picture is black while it's minimized. Go back to the game: "
 "Ferret goes on by itself."
@@ -637,7 +644,7 @@ msgstr ""
 "Das Bild des Spiels ist schwarz, solange es minimiert ist. Wechsle zurück "
 "ins Spiel: Ferret macht von selbst weiter."
 
-#: src/core.rs:4485
+#: src/core.rs:4493
 msgid ""
 "The box keeps changing: it may take in something that moves or blinks around "
 "the number. Pick the number again with a box around its digits only."
@@ -646,7 +653,7 @@ msgstr ""
 "Zahl herum bewegt oder blinkt. Wähle die Zahl erneut mit einem Rahmen nur um "
 "ihre Ziffern."
 
-#: src/core.rs:4490
+#: src/core.rs:4498
 msgid ""
 "The box doesn't show the number now (it looks different from when you picked "
 "it: a menu or the inventory closed?). Ferret waits until it's back."
@@ -655,7 +662,7 @@ msgstr ""
 "Auswählen: Wurde ein Menü oder das Inventar geschlossen?). Ferret wartet, "
 "bis sie wieder da ist."
 
-#: src/core.rs:4521
+#: src/core.rs:4529
 msgid ""
 "The box is outside the game picture now (the window got smaller?): capture "
 "again and pick it again."
@@ -663,12 +670,12 @@ msgstr ""
 "Der Rahmen liegt jetzt außerhalb des Spielbilds (ist das Fenster kleiner "
 "geworden?): Nimm das Bild neu auf und wähle ihn erneut."
 
-#: src/core.rs:4636
+#: src/core.rs:4644
 #, rust-format
 msgid "saved as {names}"
 msgstr "gespeichert als {names}"
 
-#: src/core.rs:4660
+#: src/core.rs:4668
 msgid ""
 "Your character isn't in the game right now (a menu or a loading screen?). "
 "Try again once you're playing."
@@ -676,32 +683,29 @@ msgstr ""
 "Deine Figur ist gerade nicht im Spiel (ein Menü oder ein Ladebildschirm?). "
 "Versuch es noch mal, sobald du spielst."
 
-#: src/core.rs:4664
+#: src/core.rs:4672
 msgid ""
 "Ferret can list a game's numbers by name only in Unreal Engine, Unity, "
-"Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python and Adobe AIR "
-"games so far."
-msgstr ""
-"Ferret kann die Zahlen eines Spiels bisher nur in Unreal-Engine-, Unity-, "
-"Godot-, GameMaker-, RPG-Maker-MV/MZ-, Lua- (LuaJIT), Java-, Python- und "
-"Adobe-AIR-Spielen nach Namen auflisten."
+"Godot, GameMaker, RPG Maker MV/MZ, Lua (LuaJIT), Java, Python, Flash "
+"(ActionScript 1 and 2, in Adobe's player) and Adobe AIR games so far."
+msgstr "Ferret kann die Zahlen eines Spiels bisher nur in Unreal-Engine-, Unity-, Godot-, GameMaker-, RPG-Maker-MV/MZ-, Lua- (LuaJIT), Java-, Python-, Flash- (ActionScript 1 und 2, in Adobes Player) und Adobe-AIR-Spielen nach Namen auflisten."
 
-#: src/core.rs:4744
+#: src/core.rs:4752
 msgid "This tweak can't be used right now. Is your character in the game?"
 msgstr "Diese Anpassung geht gerade nicht. Ist deine Figur im Spiel?"
 
-#: src/core.rs:4777
+#: src/core.rs:4785
 msgid "Ferret couldn't find what this tweak changes by its name, so it's off."
 msgstr ""
 "Ferret hat nicht über den Namen gefunden, was diese Anpassung ändert, daher "
 "ist sie aus."
 
-#: src/core.rs:4825
+#: src/core.rs:4833
 #, rust-format
 msgid "not a number: {value}"
 msgstr "keine Zahl: {value}"
 
-#: src/core.rs:4844
+#: src/core.rs:4852
 #, rust-format
 msgid ""
 "The game put {n} back at once, so that place isn't where it keeps the value: "
@@ -710,11 +714,11 @@ msgstr ""
 "Das Spiel hat sofort {n} zurückgesetzt, dort hält es den Wert also nicht: "
 "Stelle entfernt."
 
-#: src/core.rs:4849
+#: src/core.rs:4857
 msgid "No places are left: press Start Over and search again."
 msgstr "Keine Stellen mehr übrig: Drücke „Neu anfangen“ und suche erneut."
 
-#: src/core.rs:4856
+#: src/core.rs:4864
 #, rust-format
 msgid ""
 "It kept {n}. If the game shows it too, press Use This One (some games only "
@@ -723,7 +727,7 @@ msgstr ""
 "Sie hat {n} behalten. Wenn das Spiel es auch zeigt, drücke „Diese nehmen“ "
 "(manche Spiele zeichnen eine Zahl erst neu, wenn sie sie selbst ändern)."
 
-#: src/core.rs:4898
+#: src/core.rs:4906
 msgid ""
 "The number is 0, like most of the game's memory: change it in the game and "
 "Ferret searches from there."
@@ -731,12 +735,12 @@ msgstr ""
 "Die Zahl ist 0, wie fast alles im Speicher des Spiels: Ändere sie im Spiel, "
 "dann sucht Ferret von dort aus."
 
-#: src/core.rs:4901
+#: src/core.rs:4909
 msgid "The number stayed at 0. Change it in the game, then search again."
 msgstr ""
 "Die Zahl ist bei 0 geblieben. Ändere sie im Spiel und suche dann erneut."
 
-#: src/core.rs:4935
+#: src/core.rs:4943
 msgid ""
 "Stopped before the scan was done. Type the number again, or press Start, to "
 "search for it."
@@ -744,7 +748,7 @@ msgstr ""
 "Angehalten, bevor die Suche fertig war. Gib die Zahl noch einmal ein oder "
 "drücke auf Start, um danach zu suchen."
 
-#: src/core.rs:4940
+#: src/core.rs:4948
 #, rust-format
 msgid ""
 "{n} is in too many places in the game's memory to search for: search once "
@@ -753,12 +757,12 @@ msgstr ""
 "{n} steht an zu vielen Stellen im Speicher des Spiels, um danach zu suchen: "
 "Suche, sobald das Spiel eine größere Zahl zeigt."
 
-#: src/core.rs:5068
+#: src/core.rs:5076
 #, rust-format
 msgid "{place} isn't among the matches any more"
 msgstr "{place} ist nicht mehr unter den Treffern"
 
-#: src/core.rs:5402
+#: src/core.rs:5410
 msgid ""
 "Now change the number in the game once (use some or pick some up): Ferret "
 "watches which of the game's code does it, the surest way to find it again. "
@@ -768,7 +772,7 @@ msgstr ""
 "ein): Ferret beobachtet, welcher Code des Spiels das tut – der sicherste "
 "Weg, ihn wiederzufinden. „Abbrechen“ speichert ihn auf andere Art."
 
-#: src/core.rs:5410
+#: src/core.rs:5418
 msgid ""
 "Ferret is checking the code that changed it. A few more seconds: don't "
 "change anything in the game."
@@ -776,11 +780,11 @@ msgstr ""
 "Ferret prüft den Code, der ihn geändert hat. Noch ein paar Sekunden: Ändere "
 "nichts im Spiel."
 
-#: src/core.rs:5427
+#: src/core.rs:5435
 msgid "Saving it. Don't change anything in the game."
 msgstr "Wird gespeichert. Ändere nichts im Spiel."
 
-#: src/core.rs:5458
+#: src/core.rs:5466
 #, rust-format
 msgid ""
 "Now change the number in the game once (pick some up or use some): Ferret "
@@ -799,7 +803,7 @@ msgstr[1] ""
 "etwas): Ferret wartet und beobachtet, von welcher der {n} Stellen das Spiel "
 "weiterzählt. „Nicht mehr warten“ listet sie stattdessen zum Ausprobieren auf."
 
-#: src/core.rs:5645
+#: src/core.rs:5653
 msgid ""
 "The game undid Ferret's test. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -807,7 +811,7 @@ msgstr ""
 "Das Spiel hat Ferrets Test rückgängig gemacht. Ferret sucht eine Prüfkopie, "
 "die es von dieser Zahl hält: Lass sie sich im Spiel ändern."
 
-#: src/core.rs:5676
+#: src/core.rs:5684
 msgid ""
 "The game undid Ferret's tests. Looking for a check copy it keeps of this "
 "number: let it change in the game."
@@ -815,24 +819,24 @@ msgstr ""
 "Das Spiel hat Ferrets Tests rückgängig gemacht. Ferret sucht eine Prüfkopie, "
 "die es von dieser Zahl hält: Lass sie sich im Spiel ändern."
 
-#: src/core.rs:5756
+#: src/core.rs:5764
 #, rust-format
 msgid "The one place left holds {held}, not the {n} on screen."
 msgstr "Die letzte Stelle enthält {held}, nicht die {n} auf dem Bildschirm."
 
-#: src/core.rs:5781
+#: src/core.rs:5789
 msgid "could not read the number"
 msgstr "die Zahl konnte nicht gelesen werden"
 
-#: src/core.rs:6017
+#: src/core.rs:6025
 msgid "The icons are all empty, hidden or keep changing."
 msgstr "Die Symbole sind alle leer, verdeckt oder ändern sich ständig."
 
-#: src/core.rs:6018
+#: src/core.rs:6026
 msgid "The bar is empty, hidden or keeps moving."
 msgstr "Der Balken ist leer, verdeckt oder bewegt sich ständig."
 
-#: src/core.rs:6114
+#: src/core.rs:6122
 msgid ""
 "Stopped before the icons changed. Press Start again and let them change in "
 "the game."
@@ -840,7 +844,7 @@ msgstr ""
 "Angehalten, bevor sich die Symbole geändert haben. Drücke erneut „Start“ und "
 "lass sie sich im Spiel ändern."
 
-#: src/core.rs:6115
+#: src/core.rs:6123
 msgid ""
 "Stopped before the bar moved. Press Start again and let the bar change in "
 "the game."
@@ -848,31 +852,31 @@ msgstr ""
 "Angehalten, bevor sich der Balken bewegt hat. Drücke erneut „Start“ und lass "
 "den Balken sich im Spiel ändern."
 
-#: src/core.rs:6148
+#: src/core.rs:6156
 msgid "The one place left kept a test value, but the icons didn't show it."
 msgstr ""
 "Die letzte Stelle hat einen Testwert behalten, aber die Symbole haben ihn "
 "nicht gezeigt."
 
-#: src/core.rs:6149
+#: src/core.rs:6157
 msgid "The one place left kept a test value, but the bar didn't show it."
 msgstr ""
 "Die letzte Stelle hat einen Testwert behalten, aber der Balken hat ihn nicht "
 "gezeigt."
 
-#: src/core.rs:6225
+#: src/core.rs:6233
 msgid ""
 "Nothing to narrow down yet: press Start or type the number the game shows."
 msgstr ""
 "Noch nichts einzugrenzen: Drücke „Start“ oder tippe die Zahl ein, die das "
 "Spiel zeigt."
 
-#: src/core.rs:6228
+#: src/core.rs:6236
 msgid "No number picked: type the number the game shows instead."
 msgstr ""
 "Keine Zahl ausgewählt: Tippe stattdessen die Zahl ein, die das Spiel zeigt."
 
-#: src/core.rs:6236
+#: src/core.rs:6244
 msgid ""
 "The icons are all empty, hidden or changing: try again while they show and "
 "stay still."
@@ -880,14 +884,14 @@ msgstr ""
 "Die Symbole sind alle leer, verdeckt oder ändern sich: Versuche es erneut, "
 "während sie sichtbar sind und still stehen."
 
-#: src/core.rs:6237
+#: src/core.rs:6245
 msgid ""
 "The bar is empty, hidden or moving: try again while it shows and stays still."
 msgstr ""
 "Der Balken ist leer, verdeckt oder bewegt sich: Versuche es erneut, während "
 "er sichtbar ist und still steht."
 
-#: src/core.rs:6241
+#: src/core.rs:6249
 msgid ""
 "Nothing in the game's memory changed like the icons did. Press Start Over "
 "and search again."
@@ -895,7 +899,7 @@ msgstr ""
 "Nichts im Speicher des Spiels hat sich wie die Symbole geändert. Drücke „Neu "
 "anfangen“ und suche erneut."
 
-#: src/core.rs:6242
+#: src/core.rs:6250
 msgid ""
 "Nothing in the game's memory moved like the bar did. Press Start Over and "
 "search again."
@@ -903,23 +907,23 @@ msgstr ""
 "Nichts im Speicher des Spiels hat sich wie der Balken bewegt. Drücke „Neu "
 "anfangen“ und suche erneut."
 
-#: src/core.rs:6257
+#: src/core.rs:6265
 msgid "Can't read the number now (is it on screen?). Type it below instead."
 msgstr ""
 "Die Zahl ist gerade nicht lesbar (ist sie auf dem Bildschirm?). Tippe sie "
 "stattdessen unten ein."
 
-#: src/core.rs:6300 src/core.rs:6341
+#: src/core.rs:6308 src/core.rs:6349
 msgid "Nothing to compare with yet. Choose Something with no number first."
 msgstr "Noch nichts zum Vergleichen. Wähle zuerst „Etwas ohne Zahl“."
 
-#: src/core.rs:6317 src/core.rs:6349
+#: src/core.rs:6325 src/core.rs:6357
 msgid "The copy of the game's memory is gone. Start Over to make a new one."
 msgstr ""
 "Die Kopie des Spielspeichers ist weg. Wähle „Neu anfangen“, um eine neue "
 "anzulegen."
 
-#: src/core.rs:6404
+#: src/core.rs:6412
 msgid ""
 "Stopped before anything was narrowed down. Press It's Moving while it "
 "changes on its own."
@@ -927,18 +931,20 @@ msgstr ""
 "Gestoppt, bevor etwas eingegrenzt war. Drücke „Bewegt sich“, während er sich "
 "von selbst ändert."
 
-#: src/core.rs:6405
+#: src/core.rs:6413
 msgid "Ferret only knows that it moved when you said it did."
 msgstr "Ferret weiß nur, dass er sich bewegte, wenn du es gesagt hast."
 
-#: src/core.rs:6460
+#: src/core.rs:6468
 #, rust-format
 msgid ""
 "{n} isn't in the places Ferret looks in first, so it started a new search "
 "everywhere."
-msgstr "{n} ist nicht an den Stellen, an denen Ferret zuerst sucht, deshalb hat es überall eine neue Suche gestartet."
+msgstr ""
+"{n} ist nicht an den Stellen, an denen Ferret zuerst sucht, deshalb hat es "
+"überall eine neue Suche gestartet."
 
-#: src/core.rs:6471
+#: src/core.rs:6479
 msgid ""
 "Almost everything in the game's memory is 0: type the number once the game "
 "shows another one."
@@ -946,14 +952,17 @@ msgstr ""
 "Fast alles im Speicher des Spiels ist 0: Tippe die Zahl ein, sobald das "
 "Spiel eine andere zeigt."
 
-#: src/core.rs:6488
+#: src/core.rs:6496
 #, rust-format
 msgid ""
 "{n} is nowhere in the game's memory. The game probably doesn't store this "
 "number the way it shows it, so Ferret may not be able to find it."
-msgstr "{n} ist nirgends im Speicher des Spiels. Das Spiel speichert diese Zahl wahrscheinlich nicht so, wie es sie anzeigt, deshalb kann Ferret sie vielleicht nicht finden."
+msgstr ""
+"{n} ist nirgends im Speicher des Spiels. Das Spiel speichert diese Zahl "
+"wahrscheinlich nicht so, wie es sie anzeigt, deshalb kann Ferret sie "
+"vielleicht nicht finden."
 
-#: src/core.rs:6491
+#: src/core.rs:6499
 #, rust-format
 msgid "{n} is nowhere in the game's memory"
 msgstr "{n} ist nirgends im Speicher des Spiels"
@@ -3389,7 +3398,9 @@ msgstr "Welche Zahl zeigt das Spiel jetzt?"
 msgid ""
 "The game changed one of the places. Type the new number below: Ferret checks "
 "that this place changed the same way."
-msgstr "Das Spiel hat eine der Stellen geändert. Gib unten die neue Zahl ein: Ferret prüft, ob sich diese Stelle genauso geändert hat."
+msgstr ""
+"Das Spiel hat eine der Stellen geändert. Gib unten die neue Zahl ein: Ferret "
+"prüft, ob sich diese Stelle genauso geändert hat."
 
 #: src/gui/guide.rs:746
 msgid "Got it: one of the places changed"
@@ -3412,7 +3423,9 @@ msgstr "Nichts gefunden: neue Suche"
 msgid ""
 "{why} You can go on with the new search ({count}): change the number in the "
 "game and type the new one. Or try another number."
-msgstr "{why} Du kannst mit der neuen Suche weitermachen ({count}): Ändere die Zahl im Spiel und gib die neue ein. Oder versuche es mit einer anderen Zahl."
+msgstr ""
+"{why} Du kannst mit der neuen Suche weitermachen ({count}): Ändere die Zahl "
+"im Spiel und gib die neue ein. Oder versuche es mit einer anderen Zahl."
 
 #: src/gui/guide.rs:763
 #, rust-format
@@ -3787,7 +3800,9 @@ msgstr "Gespeichert"
 #: src/gui/mod.rs:989
 #, rust-format
 msgid "{name} wasn't saved: you went on before Ferret was done."
-msgstr "{name} wurde nicht gespeichert: Du hast weitergemacht, bevor Ferret fertig war."
+msgstr ""
+"{name} wurde nicht gespeichert: Du hast weitergemacht, bevor Ferret fertig "
+"war."
 
 #: src/gui/mod.rs:994
 msgid "More like this"
@@ -3915,51 +3930,59 @@ msgstr "8-Byte-Ganzzahl"
 msgid "JavaScript number"
 msgstr "JavaScript-Zahl"
 
-#: src/gui/mod.rs:1721
+#: src/gui/mod.rs:1715
+msgid "Flash number"
+msgstr "Flash-Zahl"
+
+#: src/gui/mod.rs:1716
+msgid "Flash on/off flag"
+msgstr "Flash-An/Aus-Flag"
+
+#: src/gui/mod.rs:1723
 msgid "On"
 msgstr "An"
 
-#: src/gui/mod.rs:1722 src/gui/values.rs:114 src/gui/values.rs:139
+#: src/gui/mod.rs:1724 src/gui/values.rs:114 src/gui/values.rs:139
 #: src/gui/values.rs:645
 msgid "Off"
 msgstr "Aus"
 
-#: src/gui/mod.rs:1731
+#: src/gui/mod.rs:1733
 #, rust-format
 msgid "at most {max}"
 msgstr "höchstens {max}"
 
-#: src/gui/mod.rs:1732
+#: src/gui/mod.rs:1734
 #, rust-format
 msgid "at least {min}"
 msgstr "mindestens {min}"
 
-#: src/gui/mod.rs:1733
+#: src/gui/mod.rs:1735
 #, rust-format
 msgid "between {min} and {max}"
 msgstr "zwischen {min} und {max}"
 
-#: src/gui/mod.rs:1734
+#: src/gui/mod.rs:1736
 msgid "unlimited"
 msgstr "unbegrenzt"
 
-#: src/gui/mod.rs:1740
+#: src/gui/mod.rs:1742
 #, rust-format
 msgid "one kind of place"
 msgid_plural "{n} kinds of places"
 msgstr[0] "eine Art von Stelle"
 msgstr[1] "{n} Arten von Stellen"
 
-#: src/gui/mod.rs:1747
+#: src/gui/mod.rs:1749
 msgid "It can be played with other people."
 msgstr "Man kann es mit anderen Leuten spielen."
 
-#: src/gui/mod.rs:1750
+#: src/gui/mod.rs:1752
 #, rust-format
 msgid "It comes with {anticheat}, which isn't running now."
 msgstr "Es bringt {anticheat} mit, das gerade nicht läuft."
 
-#: src/gui/mod.rs:1754
+#: src/gui/mod.rs:1756
 msgid ""
 "Its publisher marks accounts whose saves were changed: a marked account may "
 "be kept off leaderboards, events or co-op."
@@ -3968,11 +3991,11 @@ msgstr ""
 "markiertes Konto kann von Bestenlisten, Events oder Koop ausgeschlossen "
 "werden."
 
-#: src/gui/mod.rs:1759
+#: src/gui/mod.rs:1761
 msgid "Its scores go on online leaderboards that other players see."
 msgstr "Die Punkte landen in Online-Bestenlisten, die andere Spieler sehen."
 
-#: src/gui/mod.rs:1763
+#: src/gui/mod.rs:1765
 #, rust-format
 msgid ""
 "{anticheat} runs on your computer all the time, for other games. It may take "
